@@ -210,3 +210,15 @@ Improves the current `Preloader.tsx` (multilingual "Hello" + curved curtain exit
 Exact easing curves and durations, card geometry and materials, synth chords and timbre within the
 mood above, exact boot log wording (truthful), internal component structure, and whether a small
 helper beats a dependency in a given spot.
+
+## Owner revisions after launch (2026-12-03)
+
+These replace the matching rules above.
+
+- Boot gate: a single "ENTER" button that starts the sound (no silent option). One click is still
+  required because browsers block audio until a user gesture. The nav toggle still mutes.
+- The boot loader shows on every page load; the per-session skip was removed.
+- Tablet (768-1023px): card grids show 4 cards when collapsed (desktop 6); the Personal & Open
+  Source tab has the same SHOW ALL / SHOW LESS collapse as Work; featured work blocks sit side by
+  side like desktop.
+- Stack categories: Mobile, Backend, AI Engineering, Data & DevOps, Web, Game Dev.
