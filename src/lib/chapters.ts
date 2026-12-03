@@ -2,7 +2,7 @@ export const CHAPTERS = [
   { id: "identity", label: "IDENTITY" },
   { id: "discipline", label: "DISCIPLINE" },
   { id: "experience", label: "EXPERIENCE" },
-  { id: "work", label: "SELECTED WORK" },
+  { id: "work", label: "PROJECTS" },
   { id: "services", label: "SERVICES" },
   { id: "stack", label: "STACK" },
   { id: "contact", label: "CONTACT" },

@@ -13,8 +13,9 @@ export type NavProps = {
 };
 
 const NAV_LINKS: readonly NavLinkItem[] = [
-  { id: "work", code: "04", label: "WORK" },
+  { id: "discipline", code: "02", label: "ABOUT" },
   { id: "experience", code: "03", label: "EXPERIENCE" },
+  { id: "work", code: "04", label: "PROJECTS" },
   { id: "services", code: "05", label: "SERVICES" },
   { id: "contact", code: "07", label: "CONTACT" },
 ];

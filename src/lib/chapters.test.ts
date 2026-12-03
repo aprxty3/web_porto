@@ -20,7 +20,7 @@ describe("chapters", () => {
       "IDENTITY",
       "DISCIPLINE",
       "EXPERIENCE",
-      "SELECTED WORK",
+      "PROJECTS",
       "SERVICES",
       "STACK",
       "CONTACT",
@@ -43,7 +43,7 @@ describe("chapters", () => {
 
   test("formatChapter formats zero-padded index and clamps out-of-range values", () => {
     expect(formatChapter(0)).toBe("SYS 01 / 07 - IDENTITY");
-    expect(formatChapter(3)).toBe("SYS 04 / 07 - SELECTED WORK");
+    expect(formatChapter(3)).toBe("SYS 04 / 07 - PROJECTS");
     expect(formatChapter(99)).toBe("SYS 07 / 07 - CONTACT");
     expect(formatChapter(-5)).toBe("SYS 01 / 07 - IDENTITY");
   });
