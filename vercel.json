@@ -3,6 +3,10 @@
   "installCommand": "bun install --frozen-lockfile",
   "buildCommand": "bun run build",
   "bunVersion": "1.x",
+  "redirects": [
+    { "source": "/experiences", "destination": "/experience", "permanent": true },
+    { "source": "/project", "destination": "/projects", "permanent": true }
+  ],
   "headers": [
     {
       "source": "/(.*)",
