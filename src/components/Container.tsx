@@ -1,11 +1,10 @@
 import Head from "next/head";
 import Link from "next/link";
-import {motion, AnimatePresence} from "framer-motion";
+import {AnimatePresence, LazyMotion} from "motion/react";
+import * as m from "motion/react-m";
 import {cn, scrollTo} from "@/lib/utils";
 import {useState, useEffect} from "react";
 import Footer from "@/components/Footer";
-import {useRouter} from "next/router";
-import Preloader from "@/components/Preloader";
 import styles from "@/styles/Container.module.css";
 
 type IconProps = {
@@ -36,6 +35,11 @@ const variants = {
     hidden: {opacity: 0},
 };
 
+const loadMotionFeatures = () =>
+    import("@/lib/motion-features").then((mod) => mod.default);
+
+const SITE_URL = "https://aprxty.site";
+
 const navLinks = [
     {href: "#home", text: "Home"},
     {href: "#about", text: "About"},
@@ -48,7 +52,7 @@ const navLinks = [
 function handleClick(e: React.MouseEvent<HTMLAnchorElement, MouseEvent>) {
     const href = e.currentTarget.getAttribute("href");
 
-    if (href && href.startsWith("#")) {
+    if (href?.startsWith("#")) {
         e.preventDefault();
         const section = document.querySelector(href);
         scrollTo(section);
@@ -57,7 +61,7 @@ function handleClick(e: React.MouseEvent<HTMLAnchorElement, MouseEvent>) {
 
 function NavItem(props: NavProps) {
     return (
-        <motion.li
+        <m.li
             className={props.className}
             variants={variants}
             custom={props.i}
@@ -72,21 +76,19 @@ function NavItem(props: NavProps) {
             >
                 {props.text}
             </a>
-        </motion.li>
+        </m.li>
     );
 }
 
 export default function Container(props: ContainerProps) {
     const [isOpen, setIsOpen] = useState<boolean>(false);
     const [isScrolled, setIsScrolled] = useState<boolean>(false);
-    const [isLoading, setIsLoading] = useState<boolean>(true);
 
     const {children, ...customMeta} = props;
-    const router = useRouter();
     const meta = {
         title: "Aprxty",
-        description: `Mobile Dev Engineer with FLutter and Kotlin.`,
-        image: "/assets/logo.webp",
+        description: "Software Engineer (Mobile & Backend Developer)",
+        image: `${SITE_URL}/assets/logo.webp`,
         type: "website",
         ...customMeta,
     };
@@ -104,22 +106,15 @@ export default function Container(props: ContainerProps) {
         };
     }, []);
 
-    // preloader effect
-    useEffect(() => {
-        setTimeout(() => {
-            setIsLoading(false);
-            document.body.style.cursor = "default";
-            window.scrollTo(0, 0);
-        }, 2000);
-    }, []);
-
     return (
-        <>
+        <LazyMotion features={loadMotionFeatures} strict>
             <Head>
                 <title>{meta.title}</title>
                 <meta name="robots" content="follow, index"/>
                 <meta name="theme-color" content="#7B82FE"/>
                 <meta content={meta.description} name="description"/>
+                <link rel="canonical" href={`${SITE_URL}/`}/>
+                <meta property="og:url" content={`${SITE_URL}/`}/>
                 <meta property="og:type" content={meta.type}/>
                 <meta property="og:site_name" content="Aprxty"/>
                 <meta property="og:description" content={meta.description}/>
@@ -131,13 +126,20 @@ export default function Container(props: ContainerProps) {
                 <meta name="twitter:description" content={meta.description}/>
                 <meta name="twitter:image" content={meta.image}/>
                 <link rel="manifest" href="/manifest.json"/>
+                <link
+                    rel="preload"
+                    href="/fonts/ClashGrotesk-Variable.woff2"
+                    as="font"
+                    type="font/woff2"
+                    crossOrigin="anonymous"
+                />
                 <link rel="apple-touch-icon" href="/icon-192x192.png"/>
             </Head>
             <nav
                 className={cn(
                     styles.nav,
                     isScrolled
-                        ? "bg-gradient-to-br from-background to-transparent shadow-md backdrop-blur transition"
+                        ? "bg-linear-to-br from-background to-transparent shadow-md backdrop-blur-sm transition"
                         : "bg-transparent",
                 )}
             >
@@ -146,7 +148,7 @@ export default function Container(props: ContainerProps) {
                         onClick={() => setIsOpen(!isOpen)}
                         className={cn(
                             styles.burger,
-                            "inline-flex transform items-center justify-center rounded-md p-2 transition-all duration-300 focus:outline-none",
+                            "inline-flex transform items-center justify-center rounded-md p-2 transition-all duration-300 focus:outline-hidden",
                         )}
                         aria-controls="mobile-menu"
                         aria-expanded="false"
@@ -176,7 +178,7 @@ export default function Container(props: ContainerProps) {
                 {/* Mobile menu */}
                 <AnimatePresence key="menu">
                     {isOpen && (
-                        <motion.div
+                        <m.div
                             className="fixed right-0 top-0 z-40 flex h-screen w-full flex-col justify-start overflow-y-hidden bg-background"
                             initial={{x: "100%"}}
                             animate={{x: 0}}
@@ -219,7 +221,7 @@ export default function Container(props: ContainerProps) {
                   </span>
                                 </div>
                             </div>
-                        </motion.div>
+                        </m.div>
                     )}
                 </AnimatePresence>
                 <style jsx global>{`
@@ -234,15 +236,10 @@ export default function Container(props: ContainerProps) {
                 `}</style>
             </nav>
 
-            {/* Preloader */}
-            <AnimatePresence mode="wait">
-                {isLoading && <Preloader/>}
-            </AnimatePresence>
-
             {/* Main content */}
             <main className={cn("container", props.className)}>{children}</main>
             <Footer/>
-        </>
+        </LazyMotion>
     );
 }
 

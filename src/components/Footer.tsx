@@ -23,11 +23,11 @@ export default function Footer() {
   }, []);
 
   return (
-    <footer className="w-full bg-gradient-to-t from-primary/[1%] to-transparent">
+    <footer className="w-full bg-linear-to-t from-primary/1 to-transparent">
       <div className="container mx-auto flex flex-row items-center justify-between py-6">
         <span className="flex flex-row items-center space-x-4">
           <p className="text-xs text-muted-foreground">
-            Made with ❤️ by{" "}
+            Made by{" "}
             <Link
               href="https://github.com/aprxty3"
               target="_blank"

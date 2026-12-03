@@ -1,7 +1,6 @@
-import { type AppType } from "next/dist/shared/lib/utils";
+import type { AppProps } from "next/app";
 
 import "@/styles/globals.css";
-import "@/styles/locomotive-scroll.css";
 
 import { DM_Sans } from "next/font/google";
 
@@ -10,12 +9,10 @@ const dmSans = DM_Sans({
   subsets: ["latin"],
 });
 
-const MyApp: AppType = ({ Component, pageProps }) => {
+export default function MyApp({ Component, pageProps }: AppProps) {
   return (
     <div lang={"en"} className={dmSans.className}>
       <Component {...pageProps} />
     </div>
   );
-};
-
-export default MyApp;
+}

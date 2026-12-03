@@ -43,4 +43,10 @@ yarn-error.log*
 
 # webstorm
 .idea
-```
+
+# service worker artifacts from the former next-pwa setup
+/public/sw.js*
+/public/service-worker.js*
+/public/workbox-*.js*
+/public/worker-*.js*
+/public/fallback-*.js*
