@@ -5,6 +5,7 @@ import * as m from "motion/react-m";
 import {cn, scrollTo} from "@/lib/utils";
 import {useState, useEffect} from "react";
 import Footer from "@/components/Footer";
+import Preloader from "@/components/Preloader";
 import styles from "@/styles/Container.module.css";
 
 type IconProps = {
@@ -83,6 +84,7 @@ function NavItem(props: NavProps) {
 export default function Container(props: ContainerProps) {
     const [isOpen, setIsOpen] = useState<boolean>(false);
     const [isScrolled, setIsScrolled] = useState<boolean>(false);
+    const [isLoading, setIsLoading] = useState<boolean>(true);
 
     const {children, ...customMeta} = props;
     const meta = {
@@ -104,6 +106,14 @@ export default function Container(props: ContainerProps) {
         return () => {
             window.removeEventListener("scroll", handleScroll);
         };
+    }, []);
+
+    useEffect(() => {
+        const timer = setTimeout(() => {
+            setIsLoading(false);
+            window.scrollTo(0, 0);
+        }, 2000);
+        return () => clearTimeout(timer);
     }, []);
 
     return (
@@ -235,6 +245,10 @@ export default function Container(props: ContainerProps) {
                     }
                 `}</style>
             </nav>
+
+            <AnimatePresence mode="wait">
+                {isLoading && <Preloader/>}
+            </AnimatePresence>
 
             {/* Main content */}
             <main className={cn("container", props.className)}>{children}</main>
