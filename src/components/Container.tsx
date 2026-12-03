@@ -71,11 +71,12 @@ function ChromeShell({
   const activeChapter = useActiveChapter();
   const isInverted = CHAPTERS[activeChapter]?.id === "discipline";
   const reducedMotion = useReducedMotion();
-  const { enable } = useSound();
+  const { enable, state: soundState } = useSound();
 
   const [bootPhase, setBootPhase] = useState<BootPhase>("active");
   const [bootReady, setBootReady] = useState(false);
   const revealTimerRef = useRef<number | null>(null);
+  const autoSoundPendingRef = useRef(true);
 
   const readiness = useMemo(() => createBootReadiness(), []);
 
@@ -89,7 +90,6 @@ function ChromeShell({
 
   const handleBootEnter = useCallback(
     () => {
-      void enable();
       setBootPhase("exiting");
 
       const delayMs = reducedMotion ? 80 : 260;
@@ -97,8 +97,36 @@ function ChromeShell({
         setBootReady(true);
       }, delayMs);
     },
-    [enable, reducedMotion],
+    [reducedMotion],
   );
+
+  // Browsers only allow audio after a user gesture, so sound starts on the first click or key
+  // after boot. Clicks on the sound toggle are left to the toggle itself.
+  useEffect(() => {
+    if (!autoSoundPendingRef.current) return;
+    // Once sound has started (or the visitor used the toggle), a later mute must stay muted.
+    if (soundState !== "off") {
+      autoSoundPendingRef.current = false;
+      return;
+    }
+    if (bootPhase === "active") return;
+
+    const start = (event: Event) => {
+      const target = event.target as Element | null;
+      if (target?.closest("[data-sound-toggle]")) return;
+      autoSoundPendingRef.current = false;
+      void enable();
+      remove();
+    };
+    const remove = () => {
+      window.removeEventListener("pointerdown", start, true);
+      window.removeEventListener("keydown", start, true);
+    };
+
+    window.addEventListener("pointerdown", start, true);
+    window.addEventListener("keydown", start, true);
+    return remove;
+  }, [bootPhase, soundState, enable]);
 
   const handleExitComplete = useCallback(() => {
     setBootPhase("done");

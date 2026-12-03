@@ -34,6 +34,7 @@ export function SoundToggle({ inverted = false }: SoundToggleProps) {
   return (
     <button
       type="button"
+      data-sound-toggle=""
       aria-pressed={isOn}
       onClick={handleClick}
       className={cn(

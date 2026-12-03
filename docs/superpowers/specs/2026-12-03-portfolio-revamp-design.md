@@ -215,8 +215,9 @@ helper beats a dependency in a given spot.
 
 These replace the matching rules above.
 
-- Boot gate: a single "ENTER" button that starts the sound (no silent option). One click is still
-  required because browsers block audio until a user gesture. The nav toggle still mutes.
+- No boot gate: the loader enters the site on its own once loading completes. Browsers block audio
+  until a user gesture, so the sound starts on the visitor's first click or key press (clicks on
+  the sound toggle excepted); after that a mute from the toggle stays muted.
 - The boot loader shows on every page load; the per-session skip was removed.
 - Tablet (768-1023px): card grids show 4 cards when collapsed (desktop 6); the Personal & Open
   Source tab has the same SHOW ALL / SHOW LESS collapse as Work; featured work blocks sit side by

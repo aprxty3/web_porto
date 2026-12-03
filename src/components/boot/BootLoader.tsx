@@ -19,7 +19,6 @@ import {
 import {
   bootProgress,
 } from "@/lib/boot";
-import { Button } from "@/components/ui/button";
 import { useSmoothScroll } from "@/components/providers/SmoothScroll";
 import { useSound } from "@/components/providers/SoundProvider";
 import { cn } from "@/lib/utils";
@@ -37,6 +36,8 @@ export type BootLoaderProps = {
   readiness: Promise<unknown>[];
 };
 
+const AUTO_ENTER_DELAY_MS = 450;
+
 const GREETINGS = [
   "Hello",
   "Halo",
@@ -49,8 +50,6 @@ const GREETINGS = [
 ] as const;
 
 const CURTAIN_EASE = [0.76, 0, 0.24, 1] as const;
-const REVEAL_EASE = [0.22, 1, 0.36, 1] as const;
-
 const TOTAL_PROJECTS =
   workProjects.length + personalProjects.length + games.length;
 const TOTAL_ROLES = experiences.length;
@@ -105,7 +104,6 @@ export function BootLoader({ onEnter, readiness }: BootLoaderProps) {
   const [runtimeReady, setRuntimeReady] = useState(false);
 
   const enteredRef = useRef(false);
-  const primaryButtonRef = useRef<HTMLButtonElement>(null);
 
   const isComplete = progress >= 100;
   const uptime = pad2(yearsActive());
@@ -212,22 +210,17 @@ export function BootLoader({ onEnter, readiness }: BootLoaderProps) {
     };
   }, [greetingIndex, reducedMotion]);
 
-  // Focus the primary action once the sound gate opens so keyboard users can press Enter directly.
+  // Hand off on its own once loading completes; a short hold lets the 100% state register.
   useEffect(() => {
-    if (!isComplete) return;
-    const frameId = window.requestAnimationFrame(() => {
-      primaryButtonRef.current?.focus();
-    });
+    if (!isComplete || enteredRef.current) return;
+    const timer = window.setTimeout(() => {
+      enteredRef.current = true;
+      onEnter();
+    }, AUTO_ENTER_DELAY_MS);
     return () => {
-      window.cancelAnimationFrame(frameId);
+      window.clearTimeout(timer);
     };
-  }, [isComplete]);
-
-  function handleEnter() {
-    if (enteredRef.current) return;
-    enteredRef.current = true;
-    onEnter();
-  }
+  }, [isComplete, onEnter]);
 
   const initialPath = `M0 0 L${width} 0 L${width} ${height} Q${width / 2} ${height + 260} 0 ${height} L0 0`;
   const targetPath = `M0 0 L${width} 0 L${width} ${height} Q${width / 2} ${height} 0 ${height} L0 0`;
@@ -383,35 +376,10 @@ export function BootLoader({ onEnter, readiness }: BootLoaderProps) {
             </ul>
           </div>
 
-          {/* Enter gate at 100: the click is the user gesture that starts the audio. */}
-          <div className="mt-8 flex flex-col gap-3 sm:mt-10">
-            {/* Fixed-height slot so the gate appears without shifting the hint below it. */}
-            <div className="min-h-12">
-              {isComplete && (
-                <m.div
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={
-                    reducedMotion
-                      ? { opacity: { duration: 0.2 }, y: { duration: 0 } }
-                      : { duration: 0.35, ease: REVEAL_EASE }
-                  }
-                  className="flex flex-col gap-3 motion-reduce:transform-none! sm:flex-row sm:items-center"
-                >
-                  <Button
-                    ref={primaryButtonRef}
-                    type="button"
-                    onClick={handleEnter}
-                    className="h-12 w-full rounded-[2px] bg-primary px-10 hud-label font-medium text-primary-foreground hover:bg-primary/90 sm:w-auto"
-                  >
-                    ENTER
-                  </Button>
-                </m.div>
-              )}
-            </div>
+          <div className="mt-8 sm:mt-10">
             {/* Painted from the first frame so it never becomes a late LCP candidate. */}
             <p className="hud-label text-[10px] text-muted-foreground">
-              CLICK TO ENTER · SOUND ON · MUTE ANYTIME FROM THE NAV
+              SOUND STARTS ON YOUR FIRST CLICK OR KEY · MUTE ANYTIME FROM THE NAV
             </p>
           </div>
         </div>
@@ -421,7 +389,7 @@ export function BootLoader({ onEnter, readiness }: BootLoaderProps) {
           <div className="flex items-center justify-between gap-4">
             <span className="hud-label text-[10.5px] text-muted-foreground">
               {isComplete
-                ? "READY // AWAITING INPUT"
+                ? "READY // ENTERING"
                 : "LOADING // SYSTEM CONSOLE"}
             </span>
             <span className="font-mono text-sm font-medium tracking-[0.14em] text-foreground tabular-nums">
