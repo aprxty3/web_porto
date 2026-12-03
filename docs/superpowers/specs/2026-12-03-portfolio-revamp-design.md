@@ -255,3 +255,5 @@ These replace the matching rules above.
 - The boot shows on fresh loads and reloads only; returning to home from /projects (client
   navigation or browser back) skips it, and sound then starts on the first gesture.
 - Featured work blocks no longer have a VIEW PROJECT button; the LINKS row already links out.
+- Experience follows the same pattern: the home page shows the latest roles (2 on phones, 4 on
+  tablet and desktop) and links to `/experience`, which lists all entries.
