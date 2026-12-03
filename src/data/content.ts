@@ -49,60 +49,108 @@ const CALLINK = "https://callink.id/";
 
 export const experiences: Experience[] = [
   {
+    companyName: "Make it in Munich",
+    jobType: "Program",
+    jobTitle: "Program Participant",
+    duration: "Dec 2025 - Present",
+    description:
+      "Taking part in the Make it in Munich program to prepare for a career in Germany: learning how the German job market and workplace work, and joining its professional development activities.",
+  },
+  {
     companyName: DSI,
     jobType: "Full-time",
-    jobTitle: "Software Engineer (Mobile & Backend)",
-    duration: "2022 - Present",
+    jobTitle: "Back End & AI Engineer",
+    duration: "Apr 2025 - Present",
     description:
-      "I build the Flutter apps AI Care, AI Care Partners and Callink, plus a native Kotlin Jetpack Compose rewrite of Callink with the Matrix SDK. On the backend I write Go microservices such as the AICare Marketplace API and the User API for a sports ticketing platform. I also built the LLM fine-tuning infrastructure for Project Dexter.",
+      "Architected a distributed LLM fine-tuning platform: a Go controller on Linux drives Python and Apple MLX workers on Apple Silicon over Server-Sent Events. Automated the pipeline from data preparation and Hugging Face weights to LoRA fine-tuning, model fusion, GGUF quantization and benchmarking, and cut training cost by moving work off cloud GPUs. Also built Go, PostgreSQL and Redis services for a healthcare marketplace and a sports media platform.",
+  },
+  {
+    companyName: DSI,
+    jobType: "Full-time",
+    jobTitle: "Mobile Dev Engineer",
+    duration: "Dec 2021 - Present",
+    description:
+      "Built and published the AI Care healthcare apps for users and doctors in Flutter with GetX and DDD. Developed the Callink messaging app in Flutter, then rebuilt its Android client in Kotlin Jetpack Compose with the Matrix SDK. Created the Katherine STT and TTS speech module and open-sourced Flutter DDD starter boilerplates.",
+  },
+  {
+    companyName: "Muslim Fasting",
+    jobType: "Freelance",
+    jobTitle: "Mobile Engineer",
+    duration: "Jun 2025 - Nov 2025",
+    description:
+      "Built the Muslim Fasting mobile app in Flutter for Android and iOS: fasting schedule calendar, donations, onboarding and user profile.",
   },
   {
     companyName: "PT Maju Berkah Adikarya",
     jobType: "Freelance",
-    jobTitle: "Flutter Developer",
-    duration: "Oct 2024 - Dec 2024",
+    jobTitle: "Mobile Developer",
+    duration: "May 2024 - Dec 2024",
     description:
-      "Migrated the Juber PPOB super app from React Native to Flutter with a DDD Clean Architecture, cutting memory use by about 40% and shrinking the APK. Integrated Firebase Auth, FCM and Remote Config.",
+      "Led the migration of the Juber PPOB app from React Native to Flutter with DDD Clean Architecture. Integrated Firebase Auth, FCM and Remote Config, and improved rendering while reducing APK size and memory use.",
+  },
+  {
+    companyName: "Checkervisor (PT. Kiely Inovasi Pratama)",
+    jobType: "Freelance",
+    jobTitle: "Mobile Application Developer",
+    duration: "Feb 2024 - May 2024",
+    description:
+      "Refactored the legacy Flutter codebase and resolved outdated dependencies to meet current Google Play and App Store rules, then shipped production builds of the sneaker and luxury goods authentication app.",
   },
   {
     companyName: "CV. Karomap Semesta",
     jobType: "Freelance",
-    jobTitle: "Flutter Developer",
-    duration: "Aug 2023 - Jan 2024",
+    jobTitle: "Mobile Developer",
+    duration: "Sep 2023 - Feb 2024",
     description:
-      "Built Padat Karya Mangrove, an app for monitoring mangroves in Indonesia, from scratch to production: offline-first with background sync, Google Maps polygon tagging and a camera with timestamp and GPS watermark.",
+      "Developed Padat Karya Mangrove, a GIS mobile app built with Flutter, GetX and Floor (SQLite): offline-first sync, Google Maps polygon drawing and geotagged camera captures with timestamp overlays.",
   },
   {
     companyName: "SWUSHD Kitchens Ltd, London",
     jobType: "Freelance",
-    jobTitle: "Flutter Developer",
-    duration: "Mar - July 2023",
+    jobTitle: "Mobile Developer",
+    duration: "Mar 2023 - Jul 2023",
     description:
-      "Fixed bugs in the SWUSHD Kitchens app, set up GitHub Actions for CI/CD, and integrated Stripe payments with 3D Secure in GBP and EUR.",
+      "Built multi-vendor food ordering, table reservation and delivery flows in Flutter, integrated Stripe for multi-currency payments, and set up GitHub Actions CI for unit and widget tests.",
   },
   {
     companyName: "Axar School",
     jobType: "Full-time",
     jobTitle: "Research and Development",
-    duration: "Nov 2020 - Nov 2021",
+    duration: "May 2021 - Nov 2021",
     description:
-      "Researched and analysed IoT and Flutter mobile app modules, and developed the modules for students.",
+      "Researched and wrote teaching material for IoT and Flutter mobile development modules, taught them in class, and coordinated a team of four building the modules.",
+  },
+  {
+    companyName: "Axar School",
+    jobType: "Contract",
+    jobTitle: "Academic Researcher",
+    duration: "Nov 2020 - Apr 2021",
+    description:
+      "Created learning modules for web development and Internet of Things programming classes.",
   },
   {
     companyName: "Diponegoro University",
     jobType: "Part-time",
-    jobTitle: "IT Engineer (SEO)",
-    duration: "May - Dec 2020",
+    jobTitle: "SPV SEO Team & IT Engineer",
+    duration: "Aug 2020 - Dec 2020",
     description:
-      "Optimized the university website for SEO, developed the website and helped standardize it.",
+      "Supported the Directorate of Information Systems: optimized SEO for the university website, standardized the web presence of every faculty and department, migrated data to the new system and guided the next batch of interns.",
+  },
+  {
+    companyName: "Diponegoro University",
+    jobType: "Part-time",
+    jobTitle: "SEO & IT Engineer",
+    duration: "May 2020 - Dec 2020",
+    description:
+      "Optimized SEO for the university website and helped Public Relations create articles, videos and podcasts for the Undip TV YouTube channel.",
   },
   {
     companyName: "Gets id",
     jobType: "Part-time",
     jobTitle: "UX Researcher",
-    duration: "Jul - Dec 2020",
+    duration: "Jul 2020 - Dec 2020",
     description:
-      "Researched and identified UI/UX improvements in the application, created social media content, worked out win-win solutions with business partners and researched competitors.",
+      "Researched competitor products to define unique value, reviewed the UI/UX of the product, and created flow designs and stories for social media.",
   },
 ];
 
@@ -200,7 +248,15 @@ export const workProjects: Project[] = [
       "Migrated from React Native to Flutter with DDD Clean Architecture, using about 40% less memory with a smaller APK.",
     tech: ["Flutter", "DDD", "Firebase Auth", "FCM", "Remote Config"],
     links: [],
+  },  {
+    title: "Muslim Fasting",
+    company: "Muslim Fasting",
+    description:
+      "Flutter app for Android and iOS to plan Muslim fasting: schedule calendar, donations, onboarding and user profile.",
+    tech: ["Flutter", "Dart", "table_calendar"],
+    links: [],
   },
+
   {
     title: "Padat Karya Mangrove",
     company: "CV. Karomap Semesta",

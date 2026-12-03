@@ -150,7 +150,7 @@ export default function Home() {
             <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-2">
               {experiences.map((experience) => (
                 <div
-                  key={experience.companyName}
+                  key={`${experience.companyName}-${experience.jobTitle}`}
                   className="flex flex-col items-start rounded-md bg-white/5 p-14 shadow-md backdrop-blur-sm transition duration-300 hover:-translate-y-0.5 hover:bg-white/10 hover:shadow-md"
                 >
                   <h3 className="text-lg tracking-tight text-foreground">
