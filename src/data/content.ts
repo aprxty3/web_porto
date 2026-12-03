@@ -264,6 +264,18 @@ export const workProjects: Project[] = [
     links: [{ label: "Dashboard", href: "https://dexter.torcons.ai/" }],
   },
   {
+    title: "Torcons",
+    company: DSI,
+    description:
+      "Private AI assistant platform: chat with LLMs, web search, thinking mode, image and video generation, and notes in one workspace, with a business edition for teams.",
+    tech: ["LLM", "Web search", "Image generation", "Video generation"],
+    image: "/assets/torcons_web.webp",
+    links: [
+      { label: "Website", href: "https://torcons.ai/id/" },
+      { label: "Chat", href: "https://chat.torcons.ai/" },
+    ],
+  },
+  {
     title: "Valgonic",
     company: DSI,
     description:
@@ -280,18 +292,6 @@ export const workProjects: Project[] = [
     image: "/assets/valgonic_dashboard.webp",
     status: "Closed source",
     links: [],
-  },
-  {
-    title: "Torcons",
-    company: DSI,
-    description:
-      "Private AI assistant platform: chat with LLMs, web search, thinking mode, image and video generation, and notes in one workspace, with a business edition for teams.",
-    tech: ["LLM", "Web search", "Image generation", "Video generation"],
-    image: "/assets/torcons_web.webp",
-    links: [
-      { label: "Website", href: "https://torcons.ai/id/" },
-      { label: "Chat", href: "https://chat.torcons.ai/" },
-    ],
   },
   {
     title: "AICare Marketplace API",
