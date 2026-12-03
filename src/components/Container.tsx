@@ -18,6 +18,7 @@ import { StatusBar } from "@/components/chrome/StatusBar";
 import { Cursor } from "@/components/chrome/Cursor";
 import { useActiveChapter } from "@/components/chrome/useActiveChapter";
 import { CHAPTERS } from "@/lib/chapters";
+import { BOOT_KEY, shouldSkipBoot } from "@/lib/boot";
 import { canRunHeroScene, readDeviceEnv } from "@/lib/device";
 import { preloadHeroScene } from "@/components/scene/HeroScene";
 import { cn } from "@/lib/utils";
@@ -40,6 +41,24 @@ const loadMotionFeatures = () =>
   import("@/lib/motion-features").then((mod) => mod.default);
 
 const SITE_URL = "https://aprxty.site";
+
+// Survives client-side navigation (e.g. /projects back to /), unlike component state.
+let bootedThisTab = false;
+
+function readNavigationType(): string | undefined {
+  const entry = performance.getEntriesByType("navigation")[0] as
+    | PerformanceNavigationTiming
+    | undefined;
+  return entry?.type;
+}
+
+function readBootedEarlier(): boolean {
+  try {
+    return window.sessionStorage.getItem(BOOT_KEY) !== null;
+  } catch {
+    return false;
+  }
+}
 
 function createBootReadiness(): Promise<unknown>[] {
   if (typeof window === "undefined") return [];
@@ -80,8 +99,10 @@ function ChromeShell({
   const reducedMotion = useReducedMotion();
   const { enable } = useSound();
 
-  const [bootPhase, setBootPhase] = useState<BootPhase>(isHome ? "active" : "done");
-  const [bootReady, setBootReady] = useState(!isHome);
+  const [bootPhase, setBootPhase] = useState<BootPhase>(
+    isHome && !bootedThisTab ? "active" : "done",
+  );
+  const [bootReady, setBootReady] = useState(!isHome || bootedThisTab);
   const revealTimerRef = useRef<number | null>(null);
 
   const readiness = useMemo(() => createBootReadiness(), []);
@@ -94,8 +115,41 @@ function ChromeShell({
     };
   }, []);
 
+  // Coming back to home from inside the site skips the intro; sound then starts on the first gesture.
+  useEffect(() => {
+    if (!isHome) return;
+    const skip = shouldSkipBoot({
+      bootedThisTab,
+      bootedEarlier: readBootedEarlier(),
+      navigationType: readNavigationType(),
+    });
+    if (!skip) return;
+    bootedThisTab = true;
+    queueMicrotask(() => {
+      setBootPhase("done");
+      setBootReady(true);
+    });
+    const start = () => {
+      void enable();
+      window.removeEventListener("pointerdown", start, true);
+      window.removeEventListener("keydown", start, true);
+    };
+    window.addEventListener("pointerdown", start, true);
+    window.addEventListener("keydown", start, true);
+    return () => {
+      window.removeEventListener("pointerdown", start, true);
+      window.removeEventListener("keydown", start, true);
+    };
+  }, [isHome, enable]);
+
   const handleBootEnter = useCallback(
     () => {
+      bootedThisTab = true;
+      try {
+        window.sessionStorage.setItem(BOOT_KEY, "1");
+      } catch {
+        // Storage can be blocked (private mode); the boot simply shows again next time.
+      }
       setBootPhase("exiting");
 
       const delayMs = reducedMotion ? 80 : 260;

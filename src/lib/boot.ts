@@ -29,3 +29,18 @@ export function bootProgress({
 
   return Math.max(0, Math.min(100, Math.round(100 * Math.min(timeRatio, readyRatio))));
 }
+
+/** sessionStorage key set once the boot has run in this tab. */
+export const BOOT_KEY = "ap:booted";
+
+/**
+ * The boot loader is the intro to a visit: it shows on fresh loads and reloads, but not when the
+ * visitor comes back to the home page from inside the site (client navigation or browser back).
+ */
+export function shouldSkipBoot(input: {
+  bootedThisTab: boolean;
+  bootedEarlier: boolean;
+  navigationType: string | undefined;
+}): boolean {
+  return input.bootedThisTab || (input.bootedEarlier && input.navigationType === "back_forward");
+}

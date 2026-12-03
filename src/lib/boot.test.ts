@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { bootProgress } from "./boot";
+import { bootProgress, shouldSkipBoot } from "./boot";
 
 describe("boot helpers", () => {
   test("bootProgress enforces minimum duration, readiness gating, and hard cap", () => {
@@ -57,5 +57,19 @@ describe("boot helpers", () => {
         maxMs: 4000,
       }),
     ).toBe(100);
+  });
+  test("shouldSkipBoot shows the boot on fresh loads and reloads", () => {
+    expect(shouldSkipBoot({ bootedThisTab: false, bootedEarlier: false, navigationType: "navigate" })).toBe(false);
+    expect(shouldSkipBoot({ bootedThisTab: false, bootedEarlier: true, navigationType: "reload" })).toBe(false);
+    expect(shouldSkipBoot({ bootedThisTab: false, bootedEarlier: true, navigationType: "navigate" })).toBe(false);
+  });
+
+  test("shouldSkipBoot skips when returning inside the site", () => {
+    // Client-side navigation back from /projects keeps the JS module alive.
+    expect(shouldSkipBoot({ bootedThisTab: true, bootedEarlier: false, navigationType: "navigate" })).toBe(true);
+    // Browser back/forward after the boot already ran in this tab.
+    expect(shouldSkipBoot({ bootedThisTab: false, bootedEarlier: true, navigationType: "back_forward" })).toBe(true);
+    // Back/forward without an earlier boot (e.g. landed on /projects first) still boots.
+    expect(shouldSkipBoot({ bootedThisTab: false, bootedEarlier: false, navigationType: "back_forward" })).toBe(false);
   });
 });
