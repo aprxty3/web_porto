@@ -1,3 +1,5 @@
+@reference "./globals.css";
+
 /* navbar */
 .nav {
   @apply fixed top-0 z-40 flex w-full flex-row items-center justify-between px-[1rem] py-8 2xl:px-[17rem];

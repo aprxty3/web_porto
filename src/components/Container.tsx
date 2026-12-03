@@ -135,7 +135,7 @@ export default function Container(props: ContainerProps) {
                 className={cn(
                     styles.nav,
                     isScrolled
-                        ? "bg-gradient-to-br from-background to-transparent shadow-md backdrop-blur transition"
+                        ? "bg-linear-to-br from-background to-transparent shadow-md backdrop-blur-sm transition"
                         : "bg-transparent",
                 )}
             >
@@ -144,7 +144,7 @@ export default function Container(props: ContainerProps) {
                         onClick={() => setIsOpen(!isOpen)}
                         className={cn(
                             styles.burger,
-                            "inline-flex transform items-center justify-center rounded-md p-2 transition-all duration-300 focus:outline-none",
+                            "inline-flex transform items-center justify-center rounded-md p-2 transition-all duration-300 focus:outline-hidden",
                         )}
                         aria-controls="mobile-menu"
                         aria-expanded="false"

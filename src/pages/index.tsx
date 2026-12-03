@@ -395,7 +395,7 @@ export default function Home() {
                             aria-hidden="true"
                         >
                             <div
-                                className="relative left-[calc(50%-11rem)] aspect-[1155/678] w-[36.125rem] -translate-x-1/2 rotate-[30deg] bg-gradient-to-tr from-primary via-primary to-secondary opacity-10 sm:left-[calc(50%-30rem)] sm:w-[72.1875rem]"
+                                className="relative left-[calc(50%-11rem)] aspect-1155/678 w-144.5 -translate-x-1/2 rotate-30 bg-linear-to-tr from-primary via-primary to-secondary opacity-10 sm:left-[calc(50%-30rem)] sm:w-288.75"
                                 style={{
                                     clipPath:
                                         "polygon(74.1% 44.1%, 100% 61.6%, 97.5% 26.9%, 85.5% 0.1%, 80.7% 2%, 72.5% 32.5%, 60.2% 62.4%, 52.4% 68.1%, 47.5% 58.3%, 45.2% 34.5%, 27.5% 76.7%, 0.1% 64.9%, 17.9% 100%, 27.6% 76.8%, 76.1% 97.7%, 74.1% 44.1%)",
@@ -417,7 +417,7 @@ export default function Home() {
                             {experiences.map((experience, index) => (
                                 <div
                                     key={index}
-                                    className="flex flex-col items-start rounded-md bg-white/5 p-14 shadow-md backdrop-blur transition duration-300 hover:-translate-y-0.5 hover:bg-white/10 hover:shadow-md"
+                                    className="flex flex-col items-start rounded-md bg-white/5 p-14 shadow-md backdrop-blur-sm transition duration-300 hover:-translate-y-0.5 hover:bg-white/10 hover:shadow-md"
                                 >
                                     <h3 className="text-lg tracking-tight text-foreground">
                                         {experience.jobTitle}
@@ -442,7 +442,7 @@ export default function Home() {
                             aria-hidden="true"
                         >
                             <div
-                                className="relative left-[calc(50%-11rem)] aspect-[1155/678] w-[36.125rem] -translate-x-1/2 rotate-[30deg] bg-gradient-to-tr from-primary via-primary to-secondary opacity-10 sm:left-[calc(50%-30rem)] sm:w-[72.1875rem]"
+                                className="relative left-[calc(50%-11rem)] aspect-1155/678 w-144.5 -translate-x-1/2 rotate-30 bg-linear-to-tr from-primary via-primary to-secondary opacity-10 sm:left-[calc(50%-30rem)] sm:w-288.75"
                                 style={{
                                     clipPath:
                                         "polygon(74.1% 44.1%, 100% 61.6%, 97.5% 26.9%, 85.5% 0.1%, 80.7% 2%, 72.5% 32.5%, 60.2% 62.4%, 52.4% 68.1%, 47.5% 58.3%, 45.2% 34.5%, 27.5% 76.7%, 0.1% 64.9%, 17.9% 100%, 27.6% 76.8%, 76.1% 97.7%, 74.1% 44.1%)",
@@ -511,7 +511,7 @@ export default function Home() {
                             aria-hidden="true"
                         >
                             <div
-                                className="relative left-[calc(50%-11rem)] aspect-[1155/678] w-[36.125rem] -translate-x-1/2 rotate-[30deg] bg-gradient-to-tr from-primary via-primary to-secondary opacity-10 sm:left-[calc(50%-30rem)] sm:w-[72.1875rem]"
+                                className="relative left-[calc(50%-11rem)] aspect-1155/678 w-144.5 -translate-x-1/2 rotate-30 bg-linear-to-tr from-primary via-primary to-secondary opacity-10 sm:left-[calc(50%-30rem)] sm:w-288.75"
                                 style={{
                                     clipPath:
                                         "polygon(74.1% 44.1%, 100% 61.6%, 97.5% 26.9%, 85.5% 0.1%, 80.7% 2%, 72.5% 32.5%, 60.2% 62.4%, 52.4% 68.1%, 47.5% 58.3%, 45.2% 34.5%, 27.5% 76.7%, 0.1% 64.9%, 17.9% 100%, 27.6% 76.8%, 76.1% 97.7%, 74.1% 44.1%)",
@@ -589,7 +589,7 @@ export default function Home() {
                             {services.map((service) => (
                                 <div
                                     key={service.service}
-                                    className="flex flex-col items-start rounded-md bg-white/5 p-14 shadow-md backdrop-blur transition duration-300 hover:-translate-y-0.5 hover:bg-white/10 hover:shadow-md"
+                                    className="flex flex-col items-start rounded-md bg-white/5 p-14 shadow-md backdrop-blur-sm transition duration-300 hover:-translate-y-0.5 hover:bg-white/10 hover:shadow-md"
                                 >
                                     <service.icon className="my-6 text-primary" size={20}/>
                                     <span className="text-lg tracking-tight text-foreground">
@@ -610,7 +610,7 @@ export default function Home() {
                         data-scroll
                         data-scroll-speed=".4"
                         data-scroll-position="top"
-                        className="flex flex-col items-center justify-center rounded-lg bg-gradient-to-br from-primary/[6.5%] to-white/5 px-8 py-16 text-center xl:py-24"
+                        className="flex flex-col items-center justify-center rounded-lg bg-linear-to-br from-primary/6.5 to-white/5 px-8 py-16 text-center xl:py-24"
                     >
                         <h2 className="text-4xl font-medium tracking-tighter xl:text-6xl">
                             Let&apos;s work{" "}
@@ -663,7 +663,7 @@ function Gradient() {
             {/* Upper gradient */}
             <div className="absolute -top-40 right-0 -z-10 transform-gpu overflow-hidden blur-3xl sm:-top-80">
                 <svg
-                    className="relative left-[calc(50%-11rem)] -z-10 h-[21.1875rem] max-w-none -translate-x-1/2 rotate-[30deg] sm:left-[calc(50%-30rem)] sm:h-[42.375rem]"
+                    className="relative left-[calc(50%-11rem)] -z-10 h-84.75 max-w-none -translate-x-1/2 rotate-30 sm:left-[calc(50%-30rem)] sm:h-169.5"
                     viewBox="0 0 1155 678"
                 >
                     <path
@@ -691,7 +691,7 @@ function Gradient() {
             <div
                 className="absolute inset-x-0 top-[calc(100%-13rem)] -z-10 transform-gpu overflow-hidden blur-3xl sm:top-[calc(100%-30rem)]">
                 <svg
-                    className="relative left-[calc(50%+3rem)] h-[21.1875rem] max-w-none -translate-x-1/2 sm:left-[calc(50%+36rem)] sm:h-[42.375rem]"
+                    className="relative left-[calc(50%+3rem)] h-84.75 max-w-none -translate-x-1/2 sm:left-[calc(50%+36rem)] sm:h-169.5"
                     viewBox="0 0 1155 678"
                 >
                     <path
