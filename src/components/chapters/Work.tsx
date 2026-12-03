@@ -23,7 +23,8 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { DecodeText } from "@/components/motion/DecodeText";
 import { RevealText } from "@/components/motion/RevealText";
 import { RollLabel } from "@/components/motion/RollLabel";
-import { useSmoothScroll } from "@/components/providers/SmoothScroll";
+import { useScrollAnchor, useSmoothScroll } from "@/components/providers/SmoothScroll";
+import { ClampText } from "@/components/ClampText";
 import { useSound } from "@/components/providers/SoundProvider";
 
 // Collapsed card grids show 6 cards on 3-column desktop and 4 on 2-column tablet / 1-column mobile.
@@ -85,12 +86,12 @@ function FeaturedWorkBlock({
     <article
       id={workItemId(workIndex)}
       data-work-index={workIndex}
-      className="scroll-mt-24 grid grid-cols-1 items-center gap-7 border-b border-line py-8 sm:py-10 md:grid-cols-12 md:gap-8 lg:gap-12 lg:py-14"
+      className="scroll-mt-24 grid grid-cols-1 items-start gap-7 border-b border-line py-8 sm:py-10 md:grid-cols-12 md:gap-8 lg:items-center lg:gap-12 lg:py-14"
     >
       {/* Figure column: first on mobile, alternates from tablet up */}
       <div
         className={cn(
-          "order-1 md:col-span-7",
+          "order-1 md:col-span-6 lg:col-span-7",
           reversed ? "md:order-1" : "md:order-2",
         )}
       >
@@ -133,7 +134,7 @@ function FeaturedWorkBlock({
       {/* Metadata & copy column */}
       <div
         className={cn(
-          "order-2 flex flex-col md:col-span-5",
+          "order-2 flex flex-col md:col-span-6 lg:col-span-5",
           reversed ? "md:order-2" : "md:order-1",
         )}
       >
@@ -204,9 +205,10 @@ function FeaturedWorkBlock({
           </div>
         </dl>
 
-        <p className="mt-6 text-sm leading-relaxed text-foreground/80 sm:text-[15px]">
-          {project.description}
-        </p>
+        <ClampText
+          text={project.description}
+          className="mt-6 text-sm leading-relaxed text-foreground/80 sm:text-[15px]"
+        />
 
         {primary && (
           <div className="mt-7">
@@ -252,6 +254,9 @@ function GridToggle({
   expanded: boolean;
   onToggle: () => void;
 }) {
+  const anchorRef = useRef<HTMLButtonElement>(null);
+  const keepAnchored = useScrollAnchor();
+
   if (total <= GRID_COLLAPSED_COMPACT) return null;
 
   return (
@@ -281,8 +286,9 @@ function GridToggle({
       <Button
         type="button"
         variant="outline"
+        ref={anchorRef}
         aria-expanded={expanded}
-        onClick={onToggle}
+        onClick={() => (expanded ? keepAnchored(anchorRef.current, onToggle) : onToggle())}
         className="group h-11 w-full shrink-0 rounded-[2px] border-line bg-transparent px-6 hud-label font-normal text-foreground hover:border-primary/60 hover:bg-surface hover:text-foreground sm:w-auto"
       >
         <RollLabel text={expanded ? "SHOW LESS" : buttonLabel} />
@@ -353,9 +359,12 @@ function ProjectCard({
           </p>
         )}
 
-        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-          {item.description}
-        </p>
+        <div className="mt-3">
+          <ClampText
+            text={item.description}
+            className="text-sm leading-relaxed text-muted-foreground"
+          />
+        </div>
 
         {showTech && item.tech && item.tech.length > 0 && (
           <div className="mt-4 flex flex-wrap gap-1.5 pt-1">
@@ -517,7 +526,7 @@ export function Work() {
                   className="h-1.5 w-1.5 shrink-0 bg-primary"
                 />
                 <DecodeText
-                  text="04 // SELECTED WORK"
+                  text="04 // PROJECTS"
                   className="hud-label text-muted-foreground"
                 />
               </div>
