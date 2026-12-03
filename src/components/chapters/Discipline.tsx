@@ -119,11 +119,11 @@ export function Discipline() {
 
           <div className="md:col-span-8">
             <p className="text-base leading-relaxed text-inverted-foreground/90 sm:text-lg md:text-[19px] md:leading-relaxed">
-              I&apos;m a software engineer working on mobile and backend. On
-              mobile I use Flutter and Kotlin with Jetpack Compose. On the
-              backend I write Go, Python and Rust. I also build infrastructure
-              for fine-tuning and running large language models. I have been
-              working professionally since 2020, at startups, mid-sized
+              I&apos;m a software and AI engineer working on backend and
+              mobile. On mobile I use Flutter and Kotlin with Jetpack Compose;
+              on the backend I write Go, Python and Rust. On the AI side I
+              fine-tune, quantize and benchmark large language models. I have
+              been working professionally since 2020, at startups, mid-sized
               companies and as a freelancer.
             </p>
           </div>
