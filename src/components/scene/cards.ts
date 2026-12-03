@@ -77,14 +77,14 @@ export const MOBILE_CARD_SLOTS: Record<
   string,
   { position: [number, number, number]; rotation: [number, number, number] }
 > = {
-  KOTLIN: { position: [-1.9, 0.74, -0.6], rotation: [0.05, 0.22, -0.07] },
-  FLUTTER: { position: [-0.64, 0.8, 0.25], rotation: [0.04, 0.1, -0.04] },
-  RUST: { position: [0.62, 0.72, 0.55], rotation: [0.04, -0.08, 0.04] },
-  GO: { position: [1.88, 0.78, -0.4], rotation: [0.05, -0.2, 0.06] },
-  DOCKER: { position: [-2.5, -0.7, -1.05], rotation: [-0.04, 0.26, 0.06] },
-  TYPESCRIPT: { position: [-1.26, -0.74, 0.1], rotation: [-0.05, 0.12, -0.04] },
-  PYTHON: { position: [0.02, -0.68, 0.45], rotation: [-0.04, -0.04, 0.05] },
-  POSTGRESQL: { position: [1.28, -0.76, -0.2], rotation: [-0.05, -0.16, -0.06] },
+  KOTLIN: { position: [-1.9, 0.61, -0.6], rotation: [0.05, 0.22, -0.07] },
+  FLUTTER: { position: [-0.64, 0.66, 0.25], rotation: [0.04, 0.1, -0.04] },
+  RUST: { position: [0.62, 0.59, 0.55], rotation: [0.04, -0.08, 0.04] },
+  GO: { position: [1.88, 0.64, -0.4], rotation: [0.05, -0.2, 0.06] },
+  DOCKER: { position: [-2.5, -0.57, -1.05], rotation: [-0.04, 0.26, 0.06] },
+  TYPESCRIPT: { position: [-1.26, -0.61, 0.1], rotation: [-0.05, 0.12, -0.04] },
+  PYTHON: { position: [0.02, -0.56, 0.45], rotation: [-0.04, -0.04, 0.05] },
+  POSTGRESQL: { position: [1.28, -0.62, -0.2], rotation: [-0.05, -0.16, -0.06] },
 };
 
 export const CARD_TIER_STYLE: Record<

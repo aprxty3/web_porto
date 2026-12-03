@@ -23,7 +23,8 @@ export function StatusBar({ activeChapter, inverted = false }: StatusBarProps) {
       role="status"
       aria-live="off"
       className={cn(
-        "fixed right-2.5 bottom-2.5 left-2.5 z-40 h-10 border-t backdrop-blur-md transition-colors duration-300 md:right-4 md:bottom-4 md:left-4",
+        // Hidden on phones: on a ~375px-wide screen the fixed bar would cover content for little gain.
+        "fixed right-2.5 bottom-2.5 left-2.5 z-40 h-10 border-t max-sm:hidden backdrop-blur-md transition-colors duration-300 md:right-4 md:bottom-4 md:left-4",
         inverted
           ? "border-inverted-foreground/15 bg-inverted-background/85 text-inverted-foreground"
           : "border-line bg-background/80 text-foreground",

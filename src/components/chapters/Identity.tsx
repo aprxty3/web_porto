@@ -70,13 +70,13 @@ export function Identity() {
         ref={sectionRef}
         id="identity"
         aria-labelledby="identity-heading"
-        className="relative flex min-h-svh flex-col justify-between overflow-x-clip pt-20 pb-16 md:pt-28 md:pb-16 lg:sticky lg:top-0 lg:h-svh motion-reduce:lg:static motion-reduce:lg:h-auto"
+        className="relative flex min-h-svh flex-col justify-between overflow-x-clip pt-16 pb-10 sm:pt-20 sm:pb-16 md:pt-28 md:pb-16 lg:sticky lg:top-0 lg:h-svh motion-reduce:lg:static motion-reduce:lg:h-auto"
       >
         {/* Mobile and narrow tablets stack the scene slot above hero copy; desktop layers it behind the text in clear zones */}
         <div
           data-hero-scene
           aria-hidden="true"
-          className="relative z-0 h-[260px] w-full shrink-0 sm:h-[300px] md:h-[340px] lg:pointer-events-none lg:absolute lg:inset-0 lg:h-auto"
+          className="relative z-0 h-[clamp(180px,32svh,260px)] w-full shrink-0 sm:h-[300px] md:h-[340px] lg:pointer-events-none lg:absolute lg:inset-0 lg:h-auto"
         >
           <HeroScene eventSourceRef={sectionRef} />
         </div>
@@ -137,26 +137,27 @@ export function Identity() {
           </h1>
 
           <m.div style={{ opacity: copyOpacity, y: copyY }}>
-            <p className="text-foreground/90 mt-6 max-w-xl text-base leading-relaxed sm:text-lg md:mt-7 md:text-xl">
+            <p className="text-foreground/90 mt-4 max-w-xl sm:mt-6 text-base leading-relaxed sm:text-lg md:mt-7 md:text-xl">
               {heroTagline}
             </p>
 
-            <div className="mt-6 flex flex-wrap items-center gap-2">
+            <div className="mt-4 flex flex-wrap sm:mt-6 items-center gap-2">
               {heroStack.map((tech) => (
                 <Badge
                   key={tech}
                   variant="outline"
-                  className="border-line bg-surface/80 hud-label text-foreground/90 rounded-[2px] px-3 py-1.5 text-[11px] font-normal"
+                  className="border-line bg-surface/80 hud-label text-foreground/90 rounded-[2px] px-2.5 py-1 text-[10px] font-normal sm:px-3 sm:py-1.5 sm:text-[11px]"
                 >
                   {tech}
                 </Badge>
               ))}
             </div>
 
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-3.5">
+            {/* Side by side even on small phones so both actions stay above the fold. */}
+            <div className="mt-5 grid grid-cols-2 gap-3 sm:mt-8 sm:flex sm:items-center sm:gap-3.5">
               <Button
                 asChild
-                className="group bg-primary hud-label text-primary-foreground hover:bg-primary/90 h-12 w-full rounded-[2px] px-7 font-medium sm:w-auto"
+                className="group bg-primary hud-label text-primary-foreground hover:bg-primary/90 h-12 w-full rounded-[2px] px-3 font-medium sm:w-auto sm:px-7"
               >
                 <a href="#work" onClick={(e) => handleScrollLink(e, "work")}>
                   <RollLabel text="SEE THE WORK ↓" />
@@ -166,7 +167,7 @@ export function Identity() {
               <Button
                 asChild
                 variant="outline"
-                className="group border-foreground/20 hud-label text-foreground hover:border-primary/60 hover:bg-surface/60 hover:text-foreground h-12 w-full rounded-[2px] bg-transparent px-7 font-normal sm:w-auto"
+                className="group border-foreground/20 hud-label text-foreground hover:border-primary/60 hover:bg-surface/60 hover:text-foreground h-12 w-full rounded-[2px] bg-transparent px-3 font-normal sm:w-auto sm:px-7"
               >
                 <a
                   href="#contact"
