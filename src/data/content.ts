@@ -65,14 +65,6 @@ export const experiences: Experience[] = [
       "Migrated the Juber PPOB super app from React Native to Flutter with a DDD Clean Architecture, cutting memory use by about 40% and shrinking the APK. Integrated Firebase Auth, FCM and Remote Config.",
   },
   {
-    companyName: "PT. Kiely Inovasi Pratama (Checkervisor)",
-    jobType: "TODO",
-    jobTitle: "Flutter Developer",
-    duration: "TODO",
-    description:
-      "Maintained Checkervisor, a legit-check app for sneakers and luxury goods: refactored legacy dependencies, fixed Gradle and Xcode build conflicts, and shipped Play Store and App Store releases.",
-  },
-  {
     companyName: "CV. Karomap Semesta",
     jobType: "Freelance",
     jobTitle: "Flutter Developer",
@@ -284,8 +276,9 @@ export const personalProjects: Project[] = [
   },
   {
     title: "Raksaka Finance",
-    description: "Personal finance project (private)",
-    tech: ["Python"],
+    description:
+      "Quantitative stock research and portfolio engine for the Indonesian market: GMM-based market regime detection, multi-factor scoring, Kelly position sizing, backtesting and LLM-assisted screening, with Telegram alerts.",
+    tech: ["Python", "FastAPI", "scikit-learn", "pandas", "React 19", "Vite"],
     links: [],
   },
   {
