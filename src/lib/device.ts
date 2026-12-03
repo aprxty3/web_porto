@@ -15,12 +15,14 @@ export function canRunHeroScene(env: DeviceEnv): boolean {
   if (env.reducedMotion || env.saveData || !env.webgl) {
     return false;
   }
-  if (typeof env.deviceMemory === "number" && env.deviceMemory <= 4) {
+  // Only clearly weak hardware falls back to the poster. iPhone Safari reports 4 cores and no
+  // deviceMemory, so a "<= 4" rule would wrongly send every iPhone to the static image.
+  if (typeof env.deviceMemory === "number" && env.deviceMemory <= 2) {
     return false;
   }
   if (
     typeof env.hardwareConcurrency === "number" &&
-    env.hardwareConcurrency <= 4
+    env.hardwareConcurrency <= 2
   ) {
     return false;
   }

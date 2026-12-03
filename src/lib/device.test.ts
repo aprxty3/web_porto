@@ -26,26 +26,20 @@ describe("canRunHeroScene", () => {
     expect(canRunHeroScene({ ...BASE_ENV, webgl: false })).toBe(false);
   });
 
-  test("returns false when deviceMemory is 4 GB or lower", () => {
-    expect(canRunHeroScene({ ...BASE_ENV, deviceMemory: 4 })).toBe(false);
+  test("returns false when deviceMemory is 2 GB or lower", () => {
     expect(canRunHeroScene({ ...BASE_ENV, deviceMemory: 2 })).toBe(false);
+    expect(canRunHeroScene({ ...BASE_ENV, deviceMemory: 1 })).toBe(false);
   });
 
-  test("returns false when hardwareConcurrency is 4 cores or fewer", () => {
-    expect(canRunHeroScene({ ...BASE_ENV, hardwareConcurrency: 4 })).toBe(
-      false,
-    );
-    expect(canRunHeroScene({ ...BASE_ENV, hardwareConcurrency: 2 })).toBe(
-      false,
-    );
+  test("returns false when hardwareConcurrency is 2 cores or fewer", () => {
+    expect(canRunHeroScene({ ...BASE_ENV, hardwareConcurrency: 2 })).toBe(false);
   });
 
-  test("allows undefined deviceMemory or hardwareConcurrency when other checks pass", () => {
-    expect(canRunHeroScene({ ...BASE_ENV, deviceMemory: undefined })).toBe(
-      true,
-    );
+  // Regression: iPhone Safari reports 4 cores and no deviceMemory, and must get the live scene.
+  test("allows an iPhone-like environment (4 cores, no deviceMemory)", () => {
     expect(
-      canRunHeroScene({ ...BASE_ENV, hardwareConcurrency: undefined }),
+      canRunHeroScene({ ...BASE_ENV, deviceMemory: undefined, hardwareConcurrency: 4 }),
     ).toBe(true);
+    expect(canRunHeroScene({ ...BASE_ENV, deviceMemory: 4 })).toBe(true);
   });
 });
