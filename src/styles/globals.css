@@ -178,3 +178,38 @@
     paint-order: stroke fill;
   }
 }
+
+/* Cursor-reactive background: a 48px grid shown only inside a spotlight around the pointer. */
+.reactive-grid {
+  --grid-x: 50vw;
+  --grid-y: 40vh;
+}
+.reactive-grid__lines {
+  background-image:
+    linear-gradient(to right, rgb(155 135 245 / 0.18) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(155 135 245 / 0.18) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(
+    280px circle at var(--grid-x) var(--grid-y),
+    #000 0%,
+    rgb(0 0 0 / 0.35) 45%,
+    transparent 100%
+  );
+}
+.reactive-grid__glow {
+  background: radial-gradient(
+    420px circle at var(--grid-x) var(--grid-y),
+    rgb(155 135 245 / 0.07),
+    transparent 70%
+  );
+}
+.reactive-grid__noise {
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+@media (pointer: coarse) {
+  .reactive-grid__lines,
+  .reactive-grid__glow {
+    display: none;
+  }
+}

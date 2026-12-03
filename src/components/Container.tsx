@@ -12,6 +12,7 @@ import { SmoothScrollProvider } from "@/components/providers/SmoothScroll";
 import { SoundProvider, useSound } from "@/components/providers/SoundProvider";
 import { BootLoader, BootReadyProvider } from "@/components/boot/BootLoader";
 import { HudFrame } from "@/components/chrome/HudFrame";
+import { ReactiveGrid } from "@/components/chrome/ReactiveGrid";
 import { Nav } from "@/components/chrome/Nav";
 import { StatusBar } from "@/components/chrome/StatusBar";
 import { Cursor } from "@/components/chrome/Cursor";
@@ -118,6 +119,7 @@ function ChromeShell({
         Skip to content
       </a>
 
+      <ReactiveGrid />
       <HudFrame inverted={isInverted} />
       <Nav
         activeChapter={activeChapter}
