@@ -81,11 +81,11 @@ export function Magnetic({
   return (
     <m.div
       ref={ref}
-      style={reducedMotion ? undefined : { x, y }}
+      style={{ x, y }}
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerReset}
       onPointerCancel={handlePointerReset}
-      className={cn("inline-block", className)}
+      className={cn("inline-block motion-reduce:transform-none!", className)}
     >
       {children}
     </m.div>

@@ -23,9 +23,9 @@ export default function MyApp({ Component, pageProps }: AppProps) {
     >
       <style jsx global>{`
         :root {
-          --font-body: ${geist.style.fontFamily};
-          --font-jetbrains-mono: ${jetbrainsMono.style.fontFamily};
-          --font-mono: ${jetbrainsMono.style.fontFamily};
+          --font-body: ${geist.style.fontFamily}, system-ui, -apple-system, sans-serif;
+          --font-jetbrains-mono: ${jetbrainsMono.style.fontFamily}, ui-monospace, SFMono-Regular, Menlo, monospace;
+          --font-mono: ${jetbrainsMono.style.fontFamily}, ui-monospace, SFMono-Regular, Menlo, monospace;
           --font-display: var(--font-clash-grotesk);
         }
       `}</style>

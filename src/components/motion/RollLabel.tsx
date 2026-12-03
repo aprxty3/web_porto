@@ -1,4 +1,3 @@
-import { useReducedMotion } from "motion/react";
 import { cn } from "@/lib/utils";
 
 export type RollLabelProps = {
@@ -10,12 +9,6 @@ const CHAR_STAGGER_MS = 18;
 const MAX_STAGGER_MS = 220;
 
 export function RollLabel({ text, className }: RollLabelProps) {
-  const reducedMotion = useReducedMotion();
-
-  if (reducedMotion) {
-    return <span className={cn("inline-block", className)}>{text}</span>;
-  }
-
   const chars = Array.from(text);
 
   return (
