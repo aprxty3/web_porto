@@ -43,8 +43,7 @@ export type Game = {
 };
 
 const DSI = "PT. Digital Sekuriti Indonesia";
-const AI_CARE_PLAY_STORE =
-  "https://play.google.com/store/apps/details?id=net.atmatech.hcp";
+const AI_CARE = "https://ai-care.id/";
 const CALLINK = "https://callink.id/";
 
 export const experiences: Experience[] = [
@@ -171,7 +170,7 @@ export const workProjects: Project[] = [
       "Backend for a healthcare marketplace: medicine purchase, lab test booking and pharmacy fulfillment. Modular Clean Architecture with sub-100 ms catalog queries.",
     tech: ["Go 1.24", "PostgreSQL", "Redis", "RabbitMQ", "sql-migrate", "Docker Compose"],
     image: "/assets/aicare_marketplace_api.webp",
-    links: [{ label: "AI Care on Play Store", href: AI_CARE_PLAY_STORE }],
+    links: [{ label: "AI Care", href: AI_CARE }],
   },
   {
     title: "Callink (Native Kotlin Compose version)",
@@ -198,7 +197,7 @@ export const workProjects: Project[] = [
       "Healthcare app with teleconsultation, medicine purchase, BMI calculator, menstrual tracking and health guides. DDD modular architecture with 50+ screens.",
     tech: ["Flutter", "GetX", "DDD"],
     image: "/assets/ai_care_user.webp",
-    links: [{ label: "Play Store", href: AI_CARE_PLAY_STORE }],
+    links: [{ label: "Website", href: AI_CARE }],
   },
   {
     title: "Ai Care Partners",
@@ -207,12 +206,7 @@ export const workProjects: Project[] = [
       "App for doctors, pharmacists, clinics and hospitals: schedules, digital prescriptions, consultation queues and EMR review.",
     tech: ["Flutter", "GetX", "DDD"],
     image: "/assets/aicare_partner.webp",
-    links: [
-      {
-        label: "Play Store",
-        href: "https://play.google.com/store/apps/details?id=net.atmatech.hcp.doctor",
-      },
-    ],
+    links: [{ label: "Website", href: AI_CARE }],
   },
   {
     title: "Katherine STT and TTS Speech AI SDK",
