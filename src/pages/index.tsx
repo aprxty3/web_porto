@@ -22,6 +22,7 @@ import {
 } from "@/data/content";
 
 const INITIAL_VISIBLE_PROJECTS = 6;
+const INITIAL_VISIBLE_EXPERIENCES = 4;
 
 export default function Home() {
   const [isScrolled, setIsScrolled] = useState<boolean>(false);
@@ -147,28 +148,7 @@ export default function Home() {
               title="Work experiences."
               subtitle="I've worked on a variety of jobs, from:"
             />
-            <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-2">
-              {experiences.map((experience) => (
-                <div
-                  key={`${experience.companyName}-${experience.jobTitle}`}
-                  className="flex flex-col items-start rounded-md bg-white/5 p-14 shadow-md backdrop-blur-sm transition duration-300 hover:-translate-y-0.5 hover:bg-white/10 hover:shadow-md"
-                >
-                  <h3 className="text-lg tracking-tight text-foreground">
-                    {experience.jobTitle}
-                    <span className="ml-2 text-gray-500">({experience.jobType})</span>
-                  </h3>
-                  <p className="mt-2 tracking-tighter text-muted-foreground">
-                    {experience.companyName}
-                  </p>
-                  <p className="mt-2 tracking-tighter text-muted-foreground">
-                    {experience.duration}
-                  </p>
-                  <p className="mt-2 tracking-tighter text-muted-foreground">
-                    {experience.description}
-                  </p>
-                </div>
-              ))}
-            </div>
+            <ExperienceList />
           </div>
         </section>
 
@@ -299,6 +279,63 @@ function SectionHeading(props: { label: string; title: string; subtitle: string 
   );
 }
 
+function ExperienceList() {
+  const [expanded, setExpanded] = useState(false);
+  const visible = expanded ? experiences : experiences.slice(0, INITIAL_VISIBLE_EXPERIENCES);
+
+  return (
+    <>
+      <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-2">
+        {visible.map((experience) => (
+          <div
+            key={`${experience.companyName}-${experience.jobTitle}`}
+            className="flex flex-col items-start rounded-md bg-white/5 p-14 shadow-md backdrop-blur-sm transition duration-300 hover:-translate-y-0.5 hover:bg-white/10 hover:shadow-md"
+          >
+            <h3 className="text-lg tracking-tight text-foreground">
+              {experience.jobTitle}
+              <span className="ml-2 text-gray-500">({experience.jobType})</span>
+            </h3>
+            <p className="mt-2 tracking-tighter text-muted-foreground">
+              {experience.companyName}
+            </p>
+            <p className="mt-2 tracking-tighter text-muted-foreground">
+              {experience.duration}
+            </p>
+            <p className="mt-2 tracking-tighter text-muted-foreground">
+              {experience.description}
+            </p>
+          </div>
+        ))}
+      </div>
+      {experiences.length > INITIAL_VISIBLE_EXPERIENCES && (
+        <ShowAllButton
+          expanded={expanded}
+          total={experiences.length}
+          onToggle={() => setExpanded(!expanded)}
+        />
+      )}
+    </>
+  );
+}
+
+function ShowAllButton({
+  expanded,
+  total,
+  onToggle,
+}: {
+  expanded: boolean;
+  total: number;
+  onToggle: () => void;
+}) {
+  return (
+    <div className="mt-6 flex justify-center">
+      <Button variant="outline" aria-expanded={expanded} onClick={onToggle}>
+        {expanded ? "Show less" : `Show all ${total}`}
+      </Button>
+    </div>
+  );
+}
+
 function ProjectGroup({ title, projects }: { title: string; projects: Project[] }) {
   const [expanded, setExpanded] = useState(false);
   const visible = expanded ? projects : projects.slice(0, INITIAL_VISIBLE_PROJECTS);
@@ -315,15 +352,11 @@ function ProjectGroup({ title, projects }: { title: string; projects: Project[] 
         ))}
       </div>
       {projects.length > INITIAL_VISIBLE_PROJECTS && (
-        <div className="mt-6 flex justify-center">
-          <Button
-            variant="outline"
-            aria-expanded={expanded}
-            onClick={() => setExpanded(!expanded)}
-          >
-            {expanded ? "Show less" : `Show all ${projects.length}`}
-          </Button>
-        </div>
+        <ShowAllButton
+          expanded={expanded}
+          total={projects.length}
+          onToggle={() => setExpanded(!expanded)}
+        />
       )}
     </div>
   );
