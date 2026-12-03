@@ -53,8 +53,8 @@ export default function ExperiencePage() {
         />
 
         <p className="text-muted-foreground mt-6 mb-10 max-w-xl text-sm leading-relaxed md:text-base">
-          Every role and internship: startups, mid-sized engineering teams and
-          freelance work. Open a row for what I built there.
+          Full-time roles, freelance work and internships, newest first. Open a
+          row to see what I worked on.
         </p>
 
         <h2 className="sr-only">All roles</h2>

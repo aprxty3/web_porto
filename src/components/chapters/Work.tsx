@@ -11,12 +11,7 @@ import {
   type Link,
   type Project,
 } from "@/data/content";
-import {
-  formatLinkHost,
-  linkCaption,
-  primaryLink,
-  splitWork,
-} from "@/lib/projects";
+import { linkCaption, linkText, primaryLink, splitWork } from "@/lib/projects";
 import { cn } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -25,9 +20,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { DecodeText } from "@/components/motion/DecodeText";
 import { RevealText } from "@/components/motion/RevealText";
 import { RollLabel } from "@/components/motion/RollLabel";
-import {
-  useSmoothScroll,
-} from "@/components/providers/SmoothScroll";
+import { useSmoothScroll } from "@/components/providers/SmoothScroll";
 import { ClampText } from "@/components/ClampText";
 import { collapseClass, type CollapseLimits } from "@/components/Collapse";
 import { DecodeIn } from "@/components/motion/DecodeIn";
@@ -206,7 +199,7 @@ function FeaturedWorkBlock({
                     rel="noopener noreferrer"
                     className="text-primary hover:text-foreground focus-visible:ring-ring inline-flex min-h-11 items-center gap-1 transition-colors focus-visible:ring-2 focus-visible:outline-hidden md:min-h-0"
                   >
-                    <span>{formatLinkHost(link.href)}</span>
+                    <span>{linkText(link)}</span>
                     <span aria-hidden="true">↗</span>
                   </a>
                 ))
@@ -221,17 +214,31 @@ function FeaturedWorkBlock({
           text={project.description}
           className="text-foreground/80 mt-6 text-sm leading-relaxed sm:text-[15px]"
         />
-
       </div>
     </article>
   );
 }
 
-function ViewAllLink({ hash, label }: { hash: string; label: string }) {
+function ViewAllLink({
+  hash,
+  label,
+  className,
+}: {
+  hash: string;
+  label: string;
+  className?: string;
+}) {
   return (
-    <div className="border-line mt-7 flex flex-col gap-4 border-t pt-6 sm:flex-row sm:items-center sm:justify-between">
+    <div
+      className={cn(
+        "border-line mt-7 flex flex-col gap-4 border-t pt-6 sm:flex-row sm:items-center sm:justify-between",
+        className,
+      )}
+    >
       <p className="hud-label text-muted-foreground text-[10px] md:text-[11px]">
-        FULL ARCHIVE // {pad2(workProjects.length + personalProjects.length + games.length)} PROJECTS
+        FULL ARCHIVE //{" "}
+        {pad2(workProjects.length + personalProjects.length + games.length)}{" "}
+        PROJECTS
       </p>
       <Button
         asChild
@@ -358,7 +365,7 @@ export function ProjectCard({
                 rel="noopener noreferrer"
                 className="hud-label text-muted-foreground hover:text-foreground focus-visible:ring-ring inline-flex min-h-11 items-center gap-1 text-[10px] transition-colors focus-visible:ring-2 focus-visible:outline-hidden md:min-h-8"
               >
-                <span>{link.label}</span>
+                <span>{linkText(link)}</span>
                 <span aria-hidden="true">↗</span>
               </a>
             ))}
@@ -474,34 +481,40 @@ export function Work() {
 
             <div className="flex w-full flex-col gap-5 lg:w-auto lg:max-w-xl lg:items-start">
               <p className="text-muted-foreground max-w-lg text-sm leading-relaxed md:text-base">
-                Production software across mobile apps, backend APIs, and AI
+                Production software across mobile apps, backend APIs and AI
                 engineering.
               </p>
 
               <TabsList className="border-line bg-surface/70 grid h-auto w-full grid-cols-3 rounded-[2px] border p-1 lg:inline-flex lg:w-auto">
                 <TabsTrigger
                   value="work"
-                  className="hud-label text-muted-foreground hover:text-foreground data-[state=active]:bg-primary data-[state=active]:text-primary-foreground min-h-11 gap-1.5 rounded-[2px] px-3 py-2 text-[10.5px] font-medium transition-colors data-[state=active]:shadow-none sm:px-4"
+                  className="hud-label text-muted-foreground hover:text-foreground data-[state=active]:bg-primary data-[state=active]:text-primary-foreground min-h-11 gap-2 rounded-[2px] px-3 py-2 text-[10.5px] font-medium transition-colors data-[state=active]:shadow-none sm:px-4"
                 >
                   <span>WORK</span>
-                  <span>{pad2(workProjects.length)}</span>
+                  <span className="tabular-nums opacity-60">
+                    {pad2(workProjects.length)}
+                  </span>
                 </TabsTrigger>
                 <TabsTrigger
                   value="personal"
-                  className="hud-label text-muted-foreground hover:text-foreground data-[state=active]:bg-primary data-[state=active]:text-primary-foreground min-h-11 gap-1.5 rounded-[2px] px-2.5 py-2 text-[10.5px] font-medium transition-colors data-[state=active]:shadow-none sm:px-4"
+                  className="hud-label text-muted-foreground hover:text-foreground data-[state=active]:bg-primary data-[state=active]:text-primary-foreground min-h-11 gap-2 rounded-[2px] px-2.5 py-2 text-[10.5px] font-medium transition-colors data-[state=active]:shadow-none sm:px-4"
                 >
                   <span className="hidden sm:inline">
                     PERSONAL &amp; OPEN SOURCE
                   </span>
                   <span className="sm:hidden">OSS</span>
-                  <span>{pad2(personalProjects.length)}</span>
+                  <span className="tabular-nums opacity-60">
+                    {pad2(personalProjects.length)}
+                  </span>
                 </TabsTrigger>
                 <TabsTrigger
                   value="games"
-                  className="hud-label text-muted-foreground hover:text-foreground data-[state=active]:bg-primary data-[state=active]:text-primary-foreground min-h-11 gap-1.5 rounded-[2px] px-3 py-2 text-[10.5px] font-medium transition-colors data-[state=active]:shadow-none sm:px-4"
+                  className="hud-label text-muted-foreground hover:text-foreground data-[state=active]:bg-primary data-[state=active]:text-primary-foreground min-h-11 gap-2 rounded-[2px] px-3 py-2 text-[10.5px] font-medium transition-colors data-[state=active]:shadow-none sm:px-4"
                 >
                   <span>GAMES</span>
-                  <span>{pad2(games.length)}</span>
+                  <span className="tabular-nums opacity-60">
+                    {pad2(games.length)}
+                  </span>
                 </TabsTrigger>
               </TabsList>
             </div>
@@ -589,10 +602,7 @@ export function Work() {
                 </div>
 
                 {/* Compact grid for remaining work */}
-                <div
-                  id="work-compact-grid"
-                  className="scroll-mt-24 pt-12 md:pt-14"
-                >
+                <div id="work-compact-grid" className="scroll-mt-24 md:pt-14">
                   {/* Phones only show the featured pair, so the grid heading would sit over nothing. */}
                   <div className="mb-6 flex flex-col gap-2 max-md:hidden sm:flex-row sm:items-center sm:justify-between">
                     <div className="inline-flex items-center gap-2.5">
@@ -601,7 +611,7 @@ export function Work() {
                         className="bg-primary h-1.5 w-1.5 shrink-0"
                       />
                       <span className="hud-label text-foreground/85 text-[11px]">
-                        MORE WORK PROJECTS // COMPACT GRID
+                        MORE WORK PROJECTS
                       </span>
                     </div>
                     <span className="hud-label text-muted-foreground text-[10px]">
@@ -609,7 +619,7 @@ export function Work() {
                     </span>
                   </div>
 
-                  <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+                  <div className="grid grid-cols-1 gap-5 max-md:hidden md:grid-cols-2 lg:grid-cols-3">
                     {visibleRestWork.map((project, idx) => {
                       const workIndex =
                         WORK_INDEX_BY_TITLE.get(project.title) ?? idx;
@@ -620,13 +630,21 @@ export function Work() {
                           workIndex={workIndex}
                           item={project}
                           indexLabel={`${pad2(workIndex + 1)} / ${pad2(workProjects.length)}`}
-                          className={collapseClass(idx, false, WORK_GRID_LIMITS)}
+                          className={collapseClass(
+                            idx,
+                            false,
+                            WORK_GRID_LIMITS,
+                          )}
                         />
                       );
                     })}
                   </div>
 
-                  <ViewAllLink hash="work" label="VIEW ALL PROJECTS" />
+                  <ViewAllLink
+                    hash="work"
+                    label="VIEW ALL PROJECTS"
+                    className="max-md:mt-0 max-md:border-t-0"
+                  />
                 </div>
               </m.div>
             </DecodeIn>
@@ -663,7 +681,11 @@ export function Work() {
                       key={project.title}
                       item={project}
                       indexLabel={`${pad2(index + 1)} / ${pad2(personalProjects.length)}`}
-                      className={collapseClass(index, false, PERSONAL_GRID_LIMITS)}
+                      className={collapseClass(
+                        index,
+                        false,
+                        PERSONAL_GRID_LIMITS,
+                      )}
                     />
                   ))}
                 </div>

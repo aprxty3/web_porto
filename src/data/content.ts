@@ -277,7 +277,7 @@ export const experiences: Experience[] = [
     tech: ["Flutter", "Android", "iOS"],
   },
   {
-    companyName: "PT Maju Berkah Adikarya",
+    companyName: "PT. Maju Berkah Adikarya",
     jobType: "Freelance",
     jobTitle: "Mobile Engineer",
     duration: "May 2024 - Dec 2024",
@@ -419,7 +419,7 @@ export const workProjects: Project[] = [
     links: [],
   },
   {
-    title: "AICare Marketplace API",
+    title: "AI Care Marketplace API",
     company: DSI,
     description:
       "Backend for a healthcare marketplace: medicine purchase, lab test booking and pharmacy fulfillment. Modular Clean Architecture with sub-100 ms catalog queries.",
@@ -435,7 +435,7 @@ export const workProjects: Project[] = [
     links: [{ label: "AI Care", href: AI_CARE }],
   },
   {
-    title: "Callink (Native Kotlin Compose version)",
+    title: "Callink (Kotlin Compose)",
     company: DSI,
     description:
       "Native Android rewrite of Callink with Jetpack Compose and the Matrix SDK, with federation and end-to-end encryption.",
@@ -444,7 +444,7 @@ export const workProjects: Project[] = [
     links: [{ label: "callink.id", href: CALLINK }],
   },
   {
-    title: "Callink (Flutter version)",
+    title: "Callink (Flutter)",
     company: DSI,
     description:
       "Chat app built on the RocketChat SDK with end-to-end encryption. Started as internal communication for the holding company, later prepared for public release.",
@@ -453,7 +453,7 @@ export const workProjects: Project[] = [
     links: [{ label: "callink.id", href: CALLINK }],
   },
   {
-    title: "Ai Care for Users",
+    title: "AI Care for Users",
     company: DSI,
     description:
       "Healthcare app with teleconsultation, medicine purchase, BMI calculator, menstrual tracking and health guides. DDD modular architecture with 50+ screens.",
@@ -462,7 +462,7 @@ export const workProjects: Project[] = [
     links: [{ label: "Website", href: AI_CARE }],
   },
   {
-    title: "Ai Care Partners",
+    title: "AI Care Partners",
     company: DSI,
     description:
       "App for doctors, pharmacists, clinics and hospitals: schedules, digital prescriptions, consultation queues and EMR review.",
@@ -505,7 +505,7 @@ export const workProjects: Project[] = [
   },
   {
     title: "Juber PPOB App",
-    company: "PT Maju Berkah Adikarya",
+    company: "PT. Maju Berkah Adikarya",
     description:
       "Migrated from React Native to Flutter with DDD Clean Architecture, using about 40% less memory with a smaller APK.",
     tech: ["Flutter", "DDD", "Firebase Auth", "FCM", "Remote Config"],
@@ -710,7 +710,7 @@ export const services: Service[] = [
   {
     service: "Mobile Development",
     description:
-      "Creating stellar user interfaces and mobile experiences using the latest technologies.",
+      "Android and iOS apps in Flutter and Kotlin Jetpack Compose, from the first screen to the store release.",
     tags: ["Flutter", "Kotlin", "Compose"],
   },
   {
@@ -728,23 +728,24 @@ export const services: Service[] = [
   {
     service: "Responsive Design",
     description:
-      "Designing apps that look and perform equally well on Android and iOS.",
+      "Layouts that look and work well on every Android and iOS screen size.",
     tags: ["Android", "iOS"],
   },
   {
     service: "UX Design",
     description:
-      "Building intuitive, user-centric designs that drive engagement and conversion.",
+      "Flow designs and interfaces shaped around how people actually use the product.",
     tags: ["UI/UX", "Flow designs"],
   },
   {
     service: "UX Research",
-    description: "Research the best practice design for the user experience",
+    description:
+      "Competitor research and reviews of the user experience to find what to fix first.",
     tags: ["UI/UX", "User experience"],
   },
   {
     service: "Godot Development",
-    description: "Developing 2D Game for PC/Mobile with Godot Game Engine",
+    description: "2D games for PC and mobile, built in Godot 4 with GDScript.",
     tags: ["Godot 4", "GDScript", "2D"],
   },
 ];
@@ -770,7 +771,7 @@ export const aboutStats = [
     value: `${workProjects.length + personalProjects.length + games.length}`,
   },
   {
-    label: "Companies worked with",
+    label: "Organizations worked with",
     value: `${new Set(experiences.map((e) => e.companyName)).size}`,
   },
 ];

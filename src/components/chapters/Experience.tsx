@@ -18,7 +18,7 @@ import { cn } from "@/lib/utils";
 
 /** Experience log grouped per company; a company with several roles is one entry. */
 export const experienceGroups = groupExperiences(experiences);
-export const experienceSummary = `${experienceGroups.length} COMPANIES · ${experiences.length} ROLES`;
+export const experienceSummary = `${experienceGroups.length} ORGANIZATIONS`;
 
 // The home page shows the most recent companies; the full log lives on /experience.
 const HOME_ENTRIES = 4;
@@ -242,11 +242,11 @@ export function Experience() {
 
           <div className="max-w-md space-y-3">
             <p className="text-muted-foreground text-sm leading-relaxed md:text-base">
-              I&apos;ve worked across startups, mid-sized engineering teams, and
-              independent freelance engagements since {careerStartYear}.
+              I&apos;ve worked with startups, mid-sized engineering teams and
+              freelance clients since {careerStartYear}.
             </p>
             <p className="hud-label text-muted-foreground text-[10px] md:text-[11px]">
-              LOG // LATEST ROLES · CLICK ROW TO EXPAND
+              LOG // LATEST 4 · OPEN A ROW FOR DETAILS
             </p>
           </div>
         </div>
@@ -266,9 +266,7 @@ export function Experience() {
             className="group border-line hud-label text-foreground hover:border-primary/60 hover:bg-surface hover:text-foreground h-11 w-full rounded-[2px] bg-transparent px-6 font-normal sm:w-auto"
           >
             <NextLink href="/experience">
-              <RollLabel
-                text={`VIEW FULL EXPERIENCE (${experienceGroups.length}) →`}
-              />
+              <RollLabel text="VIEW FULL EXPERIENCE →" />
             </NextLink>
           </Button>
         </div>

@@ -70,7 +70,7 @@ export function Identity() {
         ref={sectionRef}
         id="identity"
         aria-labelledby="identity-heading"
-        className="relative flex min-h-svh flex-col justify-between overflow-x-clip pt-16 pb-[20svh] sm:pt-20 md:pt-28 md:pb-[22svh] lg:pb-16 lg:sticky lg:top-0 lg:h-svh motion-reduce:lg:static motion-reduce:lg:h-auto"
+        className="relative flex min-h-svh flex-col justify-between overflow-x-clip pt-16 pb-[20svh] sm:pt-20 md:pt-28 md:pb-[22svh] lg:sticky lg:top-0 lg:h-svh lg:pb-16 motion-reduce:lg:static motion-reduce:lg:h-auto"
       >
         {/* The 3D scene is the backdrop behind the name on every screen size, never a separate block. */}
         <div
@@ -97,7 +97,7 @@ export function Identity() {
             <div className="hidden items-center gap-4 md:inline-flex">
               <span aria-hidden="true" className="bg-line h-px w-14" />
               <DecodeText
-                text="ID // SOFTWARE & AI ENGINEER"
+                text="ID // BASED IN INDONESIA"
                 durationMs={750}
                 className="hud-label text-muted-foreground"
               />
@@ -137,11 +137,11 @@ export function Identity() {
           </h1>
 
           <m.div style={{ opacity: copyOpacity, y: copyY }}>
-            <p className="text-foreground/90 mt-4 max-w-xl sm:mt-6 text-base leading-relaxed sm:text-lg md:mt-7 md:text-xl">
+            <p className="text-foreground/90 mt-4 max-w-xl text-base leading-relaxed sm:mt-6 sm:text-lg md:mt-7 md:text-xl">
               {heroTagline}
             </p>
 
-            <div className="mt-4 flex flex-wrap sm:mt-6 items-center gap-2">
+            <div className="mt-4 flex flex-wrap items-center gap-2 sm:mt-6">
               {heroStack.map((tech) => (
                 <Badge
                   key={tech}

@@ -42,11 +42,20 @@ export function formatLinkHost(href: string): string {
   }
 }
 
+// Store and code hosts read better by name ("PLAY STORE", "FRONTEND") than by hostname.
+const NAMED_HOSTS = new Set([
+  "PLAY.GOOGLE.COM",
+  "APPS.APPLE.COM",
+  "GITHUB.COM",
+]);
+
+/** Visible text for a project link: its hostname, or its label for store and code hosts. */
+export function linkText(link: Link): string {
+  const host = formatLinkHost(link.href);
+  return NAMED_HOSTS.has(host) ? link.label.toUpperCase() : host;
+}
+
 export function linkCaption(item: { links: Link[] }): string {
   const first = primaryLink(item);
-  if (!first) {
-    return "NO PUBLIC LINK";
-  }
-
-  return formatLinkHost(first.href);
+  return first ? linkText(first) : "NO PUBLIC LINK";
 }

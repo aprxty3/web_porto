@@ -13,7 +13,11 @@ import * as m from "motion/react-m";
 import { stackCategories, stackMarquee } from "@/data/content";
 import { cn } from "@/lib/utils";
 import { DecodeIn } from "@/components/motion/DecodeIn";
-import { ShowAllToggle, collapseClass, type CollapseLimits } from "@/components/Collapse";
+import {
+  ShowAllToggle,
+  collapseClass,
+  type CollapseLimits,
+} from "@/components/Collapse";
 import { ScrambleText } from "@/components/motion/ScrambleText";
 import { DecodeText } from "@/components/motion/DecodeText";
 
@@ -148,12 +152,12 @@ export function Stack() {
             className="bg-primary h-1.5 w-1.5 shrink-0"
           />
           <DecodeText
-            text="06 // DAILY DRIVERS"
+            text="06 // TECH STACK"
             className="hud-label text-muted-foreground"
           />
         </div>
         <h2 id="stack-heading" className="sr-only">
-          Daily Drivers and Tech Stack
+          Tech stack
         </h2>
       </div>
 
@@ -187,18 +191,10 @@ export function Stack() {
                 <span className="text-foreground">{category.name}</span>
               </h3>
 
-              <ul className="text-muted-foreground mt-4 flex flex-wrap items-center gap-x-2 gap-y-2 font-mono text-[11.5px] leading-relaxed tracking-[0.06em] uppercase">
-                {category.items.map((item, idx) => (
-                  <li key={item} className="inline-flex items-center gap-2">
+              <ul className="text-muted-foreground mt-4 flex flex-wrap gap-x-4 gap-y-2 font-mono text-[11.5px] leading-relaxed tracking-[0.06em] uppercase">
+                {category.items.map((item) => (
+                  <li key={item}>
                     <ScrambleText text={item} />
-                    {idx < category.items.length - 1 && (
-                      <span
-                        aria-hidden="true"
-                        className="text-muted-foreground/45"
-                      >
-                        ·
-                      </span>
-                    )}
                   </li>
                 ))}
               </ul>

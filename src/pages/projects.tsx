@@ -69,11 +69,13 @@ function ArchiveTabs() {
           <TabsTrigger
             key={tab.id}
             value={tab.id}
-            className="hud-label text-muted-foreground hover:text-foreground data-[state=active]:bg-primary data-[state=active]:text-primary-foreground min-h-11 gap-1.5 rounded-[2px] px-3 py-2 text-[10.5px] font-medium transition-colors data-[state=active]:shadow-none sm:px-4"
+            className="hud-label text-muted-foreground hover:text-foreground data-[state=active]:bg-primary data-[state=active]:text-primary-foreground min-h-11 gap-2 rounded-[2px] px-3 py-2 text-[10.5px] font-medium transition-colors data-[state=active]:shadow-none sm:px-4"
           >
             <span className="md:hidden">{tab.short}</span>
             <span className="max-md:hidden">{tab.label}</span>
-            <span>{pad2(tab.items.length)}</span>
+            <span className="tabular-nums opacity-60">
+              {pad2(tab.items.length)}
+            </span>
           </TabsTrigger>
         ))}
       </TabsList>

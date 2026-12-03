@@ -3,6 +3,7 @@ import { workProjects } from "@/data/content";
 import {
   FEATURED_WORK,
   linkCaption,
+  linkText,
   primaryLink,
   splitWork,
 } from "./projects";
@@ -53,5 +54,20 @@ describe("projects helpers", () => {
         links: [{ label: "Dashboard", href: "https://dexter.torcons.ai/" }],
       }),
     ).toBe("DEXTER.TORCONS.AI");
+  });
+
+  test("linkText names store and code hosts by label, others by hostname", () => {
+    expect(
+      linkText({
+        label: "Play Store",
+        href: "https://play.google.com/store/apps/details?id=x",
+      }),
+    ).toBe("PLAY STORE");
+    expect(
+      linkText({ label: "Frontend", href: "https://github.com/aprxty3/x" }),
+    ).toBe("FRONTEND");
+    expect(linkText({ label: "Chat", href: "https://chat.torcons.ai/" })).toBe(
+      "CHAT.TORCONS.AI",
+    );
   });
 });

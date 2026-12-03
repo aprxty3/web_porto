@@ -62,7 +62,7 @@ export function Contact() {
             <div className="inline-flex items-center gap-2.5">
               <span
                 aria-hidden="true"
-                className="h-1.5 w-1.5 shrink-0 bg-primary"
+                className="bg-primary h-1.5 w-1.5 shrink-0"
               />
               <DecodeText
                 text="07 // CONTACT"
@@ -70,14 +70,14 @@ export function Contact() {
               />
             </div>
 
-            <span className="hidden hud-label text-muted-foreground md:inline-flex">
+            <span className="hud-label text-muted-foreground hidden md:inline-flex">
               STATUS // AVAILABLE FOR WORK
             </span>
 
-            <span className="inline-flex items-center gap-2 hud-label text-foreground md:hidden">
+            <span className="hud-label text-foreground inline-flex items-center gap-2 md:hidden">
               <span
                 aria-hidden="true"
-                className="h-1.5 w-1.5 rounded-full bg-primary"
+                className="bg-primary h-1.5 w-1.5 rounded-full"
               />
               AVAILABLE FOR WORK
             </span>
@@ -89,16 +89,16 @@ export function Contact() {
             id="contact-heading"
             text={"LET'S BUILD\nSOMETHING."}
             accentPeriod
-            className="mt-5 font-display text-[clamp(3rem,13vw,4.5rem)] leading-[0.88] font-semibold tracking-[-0.04em] text-foreground uppercase md:mt-6 md:text-[clamp(4.75rem,8.4vw,8rem)]"
+            className="font-display text-foreground mt-5 text-[clamp(3rem,13vw,4.5rem)] leading-[0.88] font-semibold tracking-[-0.04em] uppercase md:mt-6 md:text-[clamp(4.75rem,8.4vw,8rem)]"
           />
 
           {/* Main 2-column content */}
           <div className="mt-10 grid grid-cols-1 gap-10 lg:mt-14 lg:grid-cols-12 lg:gap-12">
             <div className="flex flex-col justify-between lg:col-span-6">
               <div>
-                <p className="max-w-lg text-base leading-relaxed text-foreground/85 sm:text-lg">
+                <p className="text-foreground/85 max-w-lg text-base leading-relaxed sm:text-lg">
                   I&apos;m currently available for freelance work and open to
-                  discussing new projects across mobile, backend, and AI
+                  discussing new projects across mobile, backend and AI
                   engineering.
                 </p>
 
@@ -106,7 +106,7 @@ export function Contact() {
                   <Magnetic strength={0.25} className="w-full sm:w-auto">
                     <Button
                       asChild
-                      className="group h-12 w-full rounded-[2px] bg-primary px-6 hud-label font-medium text-primary-foreground hover:bg-primary/90 sm:w-auto"
+                      className="group bg-primary hud-label text-primary-foreground hover:bg-primary/90 h-12 w-full rounded-[2px] px-6 font-medium sm:w-auto"
                     >
                       <a href="mailto:d.ajiprasetyo43@gmail.com">
                         <RollLabel text="D.AJIPRASETYO43@GMAIL.COM →" />
@@ -117,7 +117,7 @@ export function Contact() {
                   <Button
                     asChild
                     variant="outline"
-                    className="group h-12 w-full rounded-[2px] border-foreground/20 bg-transparent px-6 hud-label font-normal text-foreground hover:border-primary/60 hover:bg-surface/60 hover:text-foreground sm:w-auto"
+                    className="group border-foreground/20 hud-label text-foreground hover:border-primary/60 hover:bg-surface/60 hover:text-foreground h-12 w-full rounded-[2px] bg-transparent px-6 font-normal sm:w-auto"
                   >
                     <a
                       href="https://t.me/Aprxty"
@@ -130,36 +130,38 @@ export function Contact() {
                 </div>
               </div>
 
-              <p className="mt-7 hud-label text-[10.5px] text-muted-foreground">
+              <p className="hud-label text-muted-foreground mt-7 text-[10.5px]">
                 BASE // INDONESIA (UTC+07:00)
               </p>
             </div>
 
             <div className="lg:col-span-6">
-              <p className="mb-3 hud-label text-[10.5px] text-muted-foreground">
+              <p className="hud-label text-muted-foreground mb-3 text-[10.5px]">
                 DIRECT CHANNELS // SOCIALS
               </p>
 
-              <ul className="border-t border-line">
+              <ul className="border-line border-t">
                 {SOCIAL_LINKS.map((social) => (
                   <li key={social.label}>
                     <a
                       href={social.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="group flex min-h-12 items-center justify-between gap-4 border-b border-line px-2 py-3.5 transition-colors hover:border-b-primary/45 hover:bg-surface/70 focus-visible:border-b-primary/45 focus-visible:bg-surface/70 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
+                      className="group border-line hover:border-b-primary/45 hover:bg-surface/70 focus-visible:border-b-primary/45 focus-visible:bg-surface/70 focus-visible:ring-ring flex min-h-12 items-center justify-between gap-4 border-b px-2 py-3.5 transition-colors focus-visible:ring-2 focus-visible:outline-hidden focus-visible:ring-inset"
                     >
-                      <span className="inline-flex items-center gap-4 hud-label text-[11px]">
+                      <span className="hud-label inline-flex items-center gap-4 text-[11px]">
                         <span className="text-primary">{social.code}</span>
                         <span className="text-foreground">{social.label}</span>
                       </span>
 
-                      <span className="inline-flex items-center gap-2.5 font-mono text-xs text-muted-foreground transition-colors group-hover:text-foreground group-focus-visible:text-foreground">
-                        <span className="hidden sm:inline">{social.handle}</span>
+                      <span className="text-muted-foreground group-hover:text-foreground group-focus-visible:text-foreground inline-flex items-center gap-2.5 font-mono text-xs transition-colors">
+                        <span className="hidden sm:inline">
+                          {social.handle}
+                        </span>
                         <span className="sm:hidden">{social.shortHandle}</span>
                         <span
                           aria-hidden="true"
-                          className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-primary group-focus-visible:translate-x-0.5 group-focus-visible:-translate-y-0.5 group-focus-visible:text-primary motion-reduce:transform-none"
+                          className="group-hover:text-primary group-focus-visible:text-primary transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-focus-visible:translate-x-0.5 group-focus-visible:-translate-y-0.5 motion-reduce:transform-none"
                         >
                           ↗
                         </span>
@@ -173,15 +175,15 @@ export function Contact() {
         </div>
 
         {/* Footer colophon */}
-        <footer className="mt-14 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-5 md:mt-20">
-          <p className="hud-label text-[10.5px] text-muted-foreground">
+        <footer className="border-line mt-14 flex flex-wrap items-center justify-between gap-4 border-t pt-5 md:mt-20">
+          <p className="hud-label text-muted-foreground text-[10.5px]">
             © {CURRENT_YEAR} AJI PRASETYO
           </p>
 
           <button
             type="button"
             onClick={() => scrollToId("identity")}
-            className="group inline-flex min-h-11 items-center hud-label text-[10.5px] text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
+            className="group hud-label text-muted-foreground hover:text-foreground focus-visible:ring-ring inline-flex min-h-11 items-center text-[10.5px] transition-colors focus-visible:ring-2 focus-visible:outline-hidden"
           >
             <RollLabel text="RETURN TO TOP ↑" />
           </button>
