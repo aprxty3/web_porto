@@ -71,7 +71,7 @@ export function Experience() {
               I&apos;ve worked across startups, mid-sized engineering teams, and
               independent freelance engagements since {careerStartYear}.
             </p>
-            <p className="hud-label text-[10px] text-muted-foreground/80 md:text-[11px]">
+            <p className="hud-label text-[10px] text-muted-foreground md:text-[11px]">
               LOG // SHOWING{" "}
               {String(visibleExperiences.length).padStart(2, "0")} OF{" "}
               {String(experiences.length).padStart(2, "0")} ENTRIES · CLICK ROW

@@ -250,7 +250,7 @@ function ProjectCard({
       <div className="flex items-center justify-between gap-2 px-4 py-2.5 hud-label text-[10px]">
         <span className="text-muted-foreground">{indexLabel}</span>
         {item.status && (
-          <span className="text-muted-foreground/90">{item.status}</span>
+          <span className="text-muted-foreground">{item.status}</span>
         )}
       </div>
 
@@ -525,7 +525,7 @@ export function Work() {
                             "shrink-0",
                             isActive
                               ? "text-primary"
-                              : "text-muted-foreground/70",
+                              : "text-muted-foreground",
                           )}
                         >
                           {pad2(index + 1)}

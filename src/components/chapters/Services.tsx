@@ -51,7 +51,7 @@ export function Services() {
               Here are some of the services I offer. If you have any questions,
               feel free to reach out.
             </p>
-            <p className="hud-label text-[10px] text-muted-foreground/80 md:text-[11px]">
+            <p className="hud-label text-[10px] text-muted-foreground md:text-[11px]">
               CAPABILITIES // {pad2(services.length)} SERVICES
             </p>
           </div>
