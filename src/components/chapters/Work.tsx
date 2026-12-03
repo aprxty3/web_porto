@@ -189,7 +189,7 @@ function FeaturedWorkBlock({
                     href={link.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-primary transition-colors hover:text-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
+                    className="inline-flex min-h-11 items-center gap-1 text-primary transition-colors hover:text-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring md:min-h-0"
                   >
                     <span>{formatLinkHost(link.href)}</span>
                     <span aria-hidden="true">↗</span>
@@ -300,19 +300,19 @@ function ProjectCard({
         )}
       </CardContent>
 
-      <CardFooter className="mt-auto flex flex-wrap items-center justify-between gap-x-3 gap-y-2 border-t border-line px-4 py-3 sm:px-5">
+      <CardFooter className="mt-auto flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-t border-line px-4 py-1.5 sm:px-5 md:gap-y-2 md:py-3">
         {primary ? (
           <a
             href={primary.href}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-8 items-center gap-1.5 hud-label text-[10.5px] text-primary transition-colors hover:text-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
+            className="inline-flex min-h-11 items-center gap-1.5 hud-label text-[10.5px] text-primary transition-colors hover:text-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring md:min-h-8"
           >
             <span>{caption}</span>
             <span aria-hidden="true">↗</span>
           </a>
         ) : (
-          <span className="inline-flex min-h-8 items-center hud-label text-[10.5px] text-muted-foreground">
+          <span className="inline-flex min-h-11 items-center hud-label text-[10.5px] text-muted-foreground md:min-h-8">
             {caption}
           </span>
         )}
@@ -325,7 +325,7 @@ function ProjectCard({
                 href={link.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-8 items-center gap-1 hud-label text-[10px] text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
+                className="inline-flex min-h-11 items-center gap-1 hud-label text-[10px] text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring md:min-h-8"
               >
                 <span>{link.label}</span>
                 <span aria-hidden="true">↗</span>
@@ -464,14 +464,14 @@ export function Work() {
               <TabsList className="grid h-auto w-full grid-cols-3 rounded-[2px] border border-line bg-surface/70 p-1 lg:inline-flex lg:w-auto">
                 <TabsTrigger
                   value="work"
-                  className="min-h-10 gap-1.5 rounded-[2px] px-3 py-2 hud-label text-[10.5px] font-medium text-muted-foreground transition-colors hover:text-foreground data-[state=active]:bg-primary data-[state=active]:text-primary-foreground data-[state=active]:shadow-none sm:px-4"
+                  className="min-h-11 gap-1.5 rounded-[2px] px-3 py-2 hud-label text-[10.5px] font-medium text-muted-foreground transition-colors hover:text-foreground data-[state=active]:bg-primary data-[state=active]:text-primary-foreground data-[state=active]:shadow-none sm:px-4"
                 >
                   <span>WORK</span>
                   <span>{pad2(workProjects.length)}</span>
                 </TabsTrigger>
                 <TabsTrigger
                   value="personal"
-                  className="min-h-10 gap-1.5 rounded-[2px] px-2.5 py-2 hud-label text-[10.5px] font-medium text-muted-foreground transition-colors hover:text-foreground data-[state=active]:bg-primary data-[state=active]:text-primary-foreground data-[state=active]:shadow-none sm:px-4"
+                  className="min-h-11 gap-1.5 rounded-[2px] px-2.5 py-2 hud-label text-[10.5px] font-medium text-muted-foreground transition-colors hover:text-foreground data-[state=active]:bg-primary data-[state=active]:text-primary-foreground data-[state=active]:shadow-none sm:px-4"
                 >
                   <span className="hidden sm:inline">
                     PERSONAL &amp; OPEN SOURCE
@@ -481,7 +481,7 @@ export function Work() {
                 </TabsTrigger>
                 <TabsTrigger
                   value="games"
-                  className="min-h-10 gap-1.5 rounded-[2px] px-3 py-2 hud-label text-[10.5px] font-medium text-muted-foreground transition-colors hover:text-foreground data-[state=active]:bg-primary data-[state=active]:text-primary-foreground data-[state=active]:shadow-none sm:px-4"
+                  className="min-h-11 gap-1.5 rounded-[2px] px-3 py-2 hud-label text-[10.5px] font-medium text-muted-foreground transition-colors hover:text-foreground data-[state=active]:bg-primary data-[state=active]:text-primary-foreground data-[state=active]:shadow-none sm:px-4"
                 >
                   <span>GAMES</span>
                   <span>{pad2(games.length)}</span>

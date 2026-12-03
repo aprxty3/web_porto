@@ -88,7 +88,7 @@ export function MobileMenu({
               e.preventDefault();
               handleNavigate("identity");
             }}
-            className="font-display text-lg font-semibold tracking-tight text-foreground"
+            className="inline-flex min-h-11 min-w-11 items-center font-display text-lg font-semibold tracking-tight text-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
           >
             AP<span className="text-primary">.</span>
           </a>

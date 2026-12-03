@@ -1,14 +1,3 @@
-import {
-  BrainCircuit,
-  Code2,
-  Eye,
-  Frame,
-  Gamepad2,
-  MonitorSmartphone,
-  Server,
-  type LucideIcon,
-} from "lucide-react";
-
 export type Link = { label: string; href: string };
 
 export type Project = {
@@ -33,7 +22,6 @@ export type Experience = {
 export type Service = {
   service: string;
   description: string;
-  icon: LucideIcon;
   tags?: string[];
 };
 
@@ -547,47 +535,40 @@ export const services: Service[] = [
     service: "Mobile Development",
     description:
       "Creating stellar user interfaces and mobile experiences using the latest technologies.",
-    icon: Code2,
     tags: ["Flutter", "Kotlin", "Compose"],
   },
   {
     service: "Backend Development",
     description:
       "Services in Go, Python and Rust with DDD, PostgreSQL, Redis and message queues.",
-    icon: Server,
     tags: ["Go", "Python", "Rust", "PostgreSQL"],
   },
   {
     service: "AI Engineering",
     description:
       "Pipelines for fine-tuning, quantizing and benchmarking large language models.",
-    icon: BrainCircuit,
     tags: ["PyTorch", "Apple MLX", "GGUF"],
   },
   {
     service: "Responsive Design",
     description:
       "Designing apps that look and perform equally well on Android and iOS.",
-    icon: MonitorSmartphone,
     tags: ["Android", "iOS"],
   },
   {
     service: "UX Design",
     description:
       "Building intuitive, user-centric designs that drive engagement and conversion.",
-    icon: Frame,
     tags: ["UI/UX", "Flow designs"],
   },
   {
     service: "UX Research",
     description: "Research the best practice design for the user experience",
-    icon: Eye,
     tags: ["UI/UX", "User experience"],
   },
   {
     service: "Godot Development",
     description: "Developing 2D Game for PC/Mobile with Godot Game Engine",
-    icon: Gamepad2,
     tags: ["Godot 4", "GDScript", "2D"],
   },
 ];

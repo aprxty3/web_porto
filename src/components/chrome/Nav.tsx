@@ -42,12 +42,12 @@ export function Nav({ activeChapter, inverted = false, right }: NavProps) {
           : "border-line bg-background/80 text-foreground",
       )}
     >
-      <div className="flex h-full items-center justify-between px-4 sm:px-6 md:px-8">
+      <div className="flex h-full items-center justify-between px-4 sm:px-6 md:px-5 lg:px-8">
         <a
           href="#identity"
           onClick={(e) => handleAnchorClick(e, "identity")}
           className={cn(
-            "inline-flex min-h-11 items-center font-display text-lg font-semibold tracking-tight transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring",
+            "inline-flex min-h-11 min-w-11 items-center font-display text-lg font-semibold tracking-tight transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring",
             inverted ? "text-inverted-foreground" : "text-foreground",
           )}
         >
@@ -55,7 +55,7 @@ export function Nav({ activeChapter, inverted = false, right }: NavProps) {
         </a>
 
         <nav aria-label="Primary navigation" className="hidden md:block">
-          <ul className="flex items-center gap-8">
+          <ul className="flex items-center gap-4 lg:gap-8">
             {NAV_LINKS.map((link) => {
               const isActive = activeChapterId === link.id;
               return (
@@ -85,7 +85,7 @@ export function Nav({ activeChapter, inverted = false, right }: NavProps) {
         </nav>
 
         {/* Desktop right area */}
-        <div className="hidden items-center gap-6 md:flex">
+        <div className="hidden items-center gap-3 md:flex lg:gap-6">
           {right}
           <span
             className={cn(

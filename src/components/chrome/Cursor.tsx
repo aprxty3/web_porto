@@ -52,6 +52,11 @@ export function Cursor({ inverted = false }: CursorProps) {
         const x = String(Math.max(0, Math.round(clientX))).padStart(4, "0");
         const y = String(Math.max(0, Math.round(clientY))).padStart(4, "0");
         coordRef.current.textContent = `X ${x} Y ${y}`;
+
+        // Flip readout inside the viewport when the pointer approaches right/bottom edges.
+        const flipX = clientX > window.innerWidth - 136;
+        const flipY = clientY > window.innerHeight - 48;
+        coordRef.current.style.transform = `translate3d(${flipX ? "calc(-100% - 24px)" : "0px"}, ${flipY ? "calc(-100% - 24px)" : "0px"}, 0)`;
       }
     };
 

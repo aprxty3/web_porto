@@ -27,6 +27,10 @@ bun run build   # static export to ./out
 
 All site content (experience, projects, games, services) lives in `src/data/content.ts`.
 
+## Stack
+
+Next.js 16 (Pages Router, static export), React 19, Tailwind CSS v4, shadcn/ui, Motion, Lenis, React Three Fiber (`three`, `@react-three/fiber`, `@react-three/drei`), and Web Audio API.
+
 ## Deploy
 
 Hosted on Vercel; see `vercel.json` for the install/build commands and response headers.

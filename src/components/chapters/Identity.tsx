@@ -27,11 +27,11 @@ export function Identity() {
       aria-labelledby="identity-heading"
       className="relative flex min-h-svh flex-col justify-between overflow-x-clip pt-20 pb-16 md:pt-28 md:pb-16"
     >
-      {/* Mobile stacks the scene slot above hero copy; desktop layers it behind the text in clear zones */}
+      {/* Mobile and narrow tablets stack the scene slot above hero copy; desktop layers it behind the text in clear zones */}
       <div
         data-hero-scene
         aria-hidden="true"
-        className="relative z-0 h-[210px] w-full shrink-0 sm:h-[225px] md:pointer-events-none md:absolute md:inset-0 md:h-auto"
+        className="relative z-0 h-[210px] w-full shrink-0 sm:h-[240px] md:h-[290px] lg:pointer-events-none lg:absolute lg:inset-0 lg:h-auto"
       >
         <HeroScene eventSourceRef={sectionRef} />
       </div>

@@ -69,7 +69,7 @@ function HeroPoster() {
         alt=""
         fill
         sizes="100vw"
-        className="object-cover object-top md:object-center"
+        className="object-cover object-top lg:object-center"
       />
     </div>
   );
@@ -91,7 +91,7 @@ export function HeroScene({ eventSourceRef }: HeroSceneProps) {
   const [canvasReady, setCanvasReady] = useState(false);
 
   useEffect(() => {
-    const mobileQuery = window.matchMedia("(max-width: 767px)");
+    const mobileQuery = window.matchMedia("(max-width: 1023px)");
     const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
 
     const evaluate = () => {
