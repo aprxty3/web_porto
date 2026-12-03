@@ -260,3 +260,18 @@ These replace the matching rules above.
 - Hero on phones/tablets (revision): the 3D scene is a full-bleed backdrop behind the name, like
   desktop. Cards are scattered around and behind the copy, dimmed, and the copy sits in the lower
   part of the screen; the mobile poster matches this layout.
+- Hero copy on phones and tablets is vertically centered and raised (bottom padding 20-22svh), so
+  the name and CTAs sit in the first viewport on a 375x664 iPhone 13 mini.
+- `/experiences` and `/project` redirect (308) to `/experience` and `/projects`.
+
+## Owner revisions (2026-12-04)
+
+- Experience log groups consecutive roles at the same company into one entry: the row shows the
+  company, total period, "N ROLES" and every title (latest first); opening it shows a timeline with
+  each role's title, dates, type, description and stack.
+- Experience adds two internships: Amazon Web Services (IoT Engineer, Oct 2019) and Bank Indonesia
+  (Tech Analyst, Jan-Feb 2019). Internships count toward the log, not toward years of experience.
+- Mobile job titles are all "Mobile Engineer".
+- Counts on the experience log and About metric read in organizations ("12 ORGANIZATIONS"), not
+  roles. "VIEW FULL EXPERIENCE" has no count.
+
