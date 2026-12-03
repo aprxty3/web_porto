@@ -231,3 +231,11 @@ These replace the matching rules above.
   SERVICES, CONTACT. The Work chapter is labelled "PROJECTS".
 - Work data order equals display order (Dexter, Torcons, Valgonic, ...), so numbering has no gaps.
 - Tablet featured blocks use equal, top-aligned columns.
+- Boot starts behind a "TAP TO START" screen (Enter works); the tap unlocks audio, then each
+  greeting is spoken in its own language (Web Speech API, falls back silently) while boot log lines
+  "type" in with key ticks, and the loader enters on its own when done. No sound toggle and no
+  continuous music: only the chime, voice, key ticks and a tick on every click.
+- Interactivity: desktop hero pins for ~70vh while the name splits apart, copy fades and the 3D
+  cards scatter; hovering the project index shows a screenshot that trails the pointer; titles,
+  tags and stack items re-decode on hover with a tick; a cursor spotlight reveals a background grid.
+- Stack data comes from the owner's repositories; evidence in `docs/revamp/stack-evidence.md`.
