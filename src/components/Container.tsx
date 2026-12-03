@@ -2,7 +2,11 @@ import Head from "next/head";
 import Link from "next/link";
 import {AnimatePresence, LazyMotion} from "motion/react";
 import * as m from "motion/react-m";
-import {cn, scrollTo} from "@/lib/utils";
+import {cn} from "@/lib/utils";
+import {
+    SmoothScrollProvider,
+    useSmoothScroll,
+} from "@/components/providers/SmoothScroll";
 import {useState, useEffect} from "react";
 import Footer from "@/components/Footer";
 import Preloader from "@/components/Preloader";
@@ -50,17 +54,18 @@ const navLinks = [
     {href: "#services", text: "Services"},
 ];
 
-function handleClick(e: React.MouseEvent<HTMLAnchorElement, MouseEvent>) {
-    const href = e.currentTarget.getAttribute("href");
-
-    if (href?.startsWith("#")) {
-        e.preventDefault();
-        const section = document.querySelector(href);
-        scrollTo(section);
-    }
-}
-
 function NavItem(props: NavProps) {
+    const {scrollToId} = useSmoothScroll();
+
+    function handleClick(e: React.MouseEvent<HTMLAnchorElement>) {
+        const href = e.currentTarget.getAttribute("href");
+
+        if (href?.startsWith("#")) {
+            e.preventDefault();
+            scrollToId(href);
+        }
+    }
+
     return (
         <m.li
             className={props.className}
@@ -118,6 +123,7 @@ export default function Container(props: ContainerProps) {
 
     return (
         <LazyMotion features={loadMotionFeatures} strict>
+            <SmoothScrollProvider>
             <Head>
                 <title>{meta.title}</title>
                 <meta name="robots" content="follow, index"/>
@@ -253,6 +259,7 @@ export default function Container(props: ContainerProps) {
             {/* Main content */}
             <main className={cn("container", props.className)}>{children}</main>
             <Footer/>
+            </SmoothScrollProvider>
         </LazyMotion>
     );
 }

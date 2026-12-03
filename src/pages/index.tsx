@@ -6,7 +6,8 @@ import { Button } from "@/components/ui/button";
 import { ChevronRight } from "lucide-react";
 import { TriangleDownIcon } from "@radix-ui/react-icons";
 import Link from "next/link";
-import { cn, scrollTo } from "@/lib/utils";
+import { cn } from "@/lib/utils";
+import { useSmoothScroll } from "@/components/providers/SmoothScroll";
 import Image from "next/image";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import VanillaTilt from "vanilla-tilt";
@@ -91,12 +92,7 @@ export default function Home() {
                   Get in touch <ChevronRight className="ml-1 h-4 w-4" />
                 </Button>
               </Link>
-              <Button
-                variant="outline"
-                onClick={() => scrollTo(document.querySelector("#about"))}
-              >
-                Learn more
-              </Button>
+              <LearnMoreButton />
             </span>
 
             <div className={cn(styles.scroll, isScrolled && styles["scroll--hidden"])}>
@@ -248,6 +244,15 @@ export default function Home() {
         </section>
       </div>
     </Container>
+  );
+}
+
+function LearnMoreButton() {
+  const { scrollToId } = useSmoothScroll();
+  return (
+    <Button variant="outline" onClick={() => scrollToId("about")}>
+      Learn more
+    </Button>
   );
 }
 
