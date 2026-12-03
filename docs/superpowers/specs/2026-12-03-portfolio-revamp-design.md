@@ -223,3 +223,11 @@ These replace the matching rules above.
   Source tab has the same SHOW ALL / SHOW LESS collapse as Work; featured work blocks sit side by
   side like desktop.
 - Stack categories: Mobile, Backend, AI Engineering, Data & DevOps, Web, Game Dev.
+- Long descriptions (featured blocks and cards) clamp to 4 lines with an accessible MORE / LESS
+  button (`aria-expanded`, `aria-controls`), shown only when the text overflows.
+- SHOW LESS keeps its button at the same place on screen instead of leaving the reader below the
+  collapsed list (Work, Personal & Open Source, Experience).
+- Top nav follows page order with labels matching the sections: ABOUT, EXPERIENCE, PROJECTS,
+  SERVICES, CONTACT. The Work chapter is labelled "PROJECTS".
+- Work data order equals display order (Dexter, Torcons, Valgonic, ...), so numbering has no gaps.
+- Tablet featured blocks use equal, top-aligned columns.
