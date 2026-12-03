@@ -165,7 +165,7 @@ export function Stack() {
 
       {/* Category matrix */}
       <div className="mx-auto mt-14 w-full px-6 sm:px-10 md:mt-20 md:px-14 lg:px-16">
-        <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-0">
+        <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-0 lg:gap-y-10">
           {stackCategories.map((category) => (
             <div
               key={category.code}

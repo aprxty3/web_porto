@@ -81,7 +81,6 @@ export const stackCategories: StackCategory[] = [
       "Go",
       "Python",
       "Rust",
-      "TypeScript",
       "FastAPI",
       "Echo",
       "Axum",
@@ -104,17 +103,24 @@ export const stackCategories: StackCategory[] = [
   },
   {
     code: "CAT.04",
-    name: "Data & Runtime",
+    name: "Data & DevOps",
     items: [
       "PostgreSQL",
       "pgvector",
       "Redis",
       "Docker Compose",
       "GitHub Actions",
-      "Next.js",
-      "React",
-      "Godot 4",
     ],
+  },
+  {
+    code: "CAT.05",
+    name: "Web",
+    items: ["TypeScript", "React", "Next.js", "Tailwind CSS"],
+  },
+  {
+    code: "CAT.06",
+    name: "Game Dev",
+    items: ["Godot 4", "GDScript"],
   },
 ];
 
@@ -262,7 +268,15 @@ export const workProjects: Project[] = [
     company: DSI,
     description:
       "Crypto trading platform that runs one frozen smart-beta rotation strategy on BTC, ETH, BNB, SOL, ADA, DOGE and XRP for user accounts. A Python research engine for backtesting and risk, a FastAPI and Celery backend, and a React dashboard with passkey sign-in. Paper and testnet only.",
-    tech: ["Python", "FastAPI", "Celery", "PostgreSQL", "Redis", "React 19", "TypeScript"],
+    tech: [
+      "Python",
+      "FastAPI",
+      "Celery",
+      "PostgreSQL",
+      "Redis",
+      "React 19",
+      "TypeScript",
+    ],
     image: "/assets/valgonic_dashboard.webp",
     status: "Closed source",
     links: [],
@@ -284,7 +298,14 @@ export const workProjects: Project[] = [
     company: DSI,
     description:
       "Backend for a healthcare marketplace: medicine purchase, lab test booking and pharmacy fulfillment. Modular Clean Architecture with sub-100 ms catalog queries.",
-    tech: ["Go 1.24", "PostgreSQL", "Redis", "RabbitMQ", "sql-migrate", "Docker Compose"],
+    tech: [
+      "Go 1.24",
+      "PostgreSQL",
+      "Redis",
+      "RabbitMQ",
+      "sql-migrate",
+      "Docker Compose",
+    ],
     image: "/assets/aicare_marketplace_api.webp",
     links: [{ label: "AI Care", href: AI_CARE }],
   },
@@ -365,7 +386,8 @@ export const workProjects: Project[] = [
     tech: ["Flutter", "DDD", "Firebase Auth", "FCM", "Remote Config"],
     image: "/assets/juber_web.webp",
     links: [{ label: "Website", href: "https://juber.co.id/juber/" }],
-  },  {
+  },
+  {
     title: "Muslim Fasting",
     company: "Muslim Fasting",
     description:
@@ -409,10 +431,19 @@ export const personalProjects: Project[] = [
     title: "Rotaria",
     description:
       "Open-access e-reader for public-domain literature: paginated paper-like reader, offline PWA, spoiler-free recaps and semantic quote search.",
-    tech: ["Rust", "Axum", "Leptos (WASM)", "PostgreSQL pgvector", "Redis Streams", "Python"],
+    tech: [
+      "Rust",
+      "Axum",
+      "Leptos (WASM)",
+      "PostgreSQL pgvector",
+      "Redis Streams",
+      "Python",
+    ],
     status: "In progress",
     image: "/assets/rotaria.webp",
-    links: [{ label: "GitHub", href: "https://github.com/aprxty3/project-baca" }],
+    links: [
+      { label: "GitHub", href: "https://github.com/aprxty3/project-baca" },
+    ],
   },
   {
     title: "OpenWar",
@@ -426,10 +457,21 @@ export const personalProjects: Project[] = [
     title: "Your Persona's",
     description:
       "AI psychological assessment (MBTI-style and GRIT) with Gemini essay evaluation, async PDF reports and 9:16 share cards. Frontend in Indonesian and English.",
-    tech: ["Go Echo", "DDD", "Asynq", "PostgreSQL + Atlas", "Redis", "Cloudflare R2", "Next.js 15"],
+    tech: [
+      "Go Echo",
+      "DDD",
+      "Asynq",
+      "PostgreSQL + Atlas",
+      "Redis",
+      "Cloudflare R2",
+      "Next.js 15",
+    ],
     image: "/assets/your_persona.webp",
     links: [
-      { label: "Backend", href: "https://github.com/aprxty3/your_persona_controller" },
+      {
+        label: "Backend",
+        href: "https://github.com/aprxty3/your_persona_controller",
+      },
       { label: "Frontend", href: "https://github.com/aprxty3/your_persona_ui" },
     ],
   },
@@ -443,7 +485,8 @@ export const personalProjects: Project[] = [
   },
   {
     title: "Linkto",
-    description: "Mobile-first link-in-bio SaaS for creators, SMEs and affiliates.",
+    description:
+      "Mobile-first link-in-bio SaaS for creators, SMEs and affiliates.",
     tech: ["Vue"],
     image: "/assets/linkto.webp",
     links: [{ label: "GitHub", href: "https://github.com/aprxty3/linkto" }],
@@ -469,14 +512,21 @@ export const personalProjects: Project[] = [
       "Cinema booking API with a 4-layer DDD structure, atomic seat reservation and conflict detection.",
     tech: ["Go 1.26", "Echo", "GORM", "JWT", "PostgreSQL 16"],
     image: "/assets/cinema_booking.webp",
-    links: [{ label: "GitHub", href: "https://github.com/aprxty3/test-backend-mkp" }],
+    links: [
+      { label: "GitHub", href: "https://github.com/aprxty3/test-backend-mkp" },
+    ],
   },
   {
     title: "Product Service REST API",
     description: "Product REST API with pagination, search and Swagger docs.",
     tech: ["Go 1.25", "PostgreSQL", "Clean Architecture", "Swagger"],
     image: "/assets/product_service_api.webp",
-    links: [{ label: "GitHub", href: "https://github.com/aprxty3/test-code-bit-group" }],
+    links: [
+      {
+        label: "GitHub",
+        href: "https://github.com/aprxty3/test-code-bit-group",
+      },
+    ],
   },
   {
     title: "Realtime Shooting Game",
@@ -574,7 +624,9 @@ export const services: Service[] = [
 ];
 
 export const careerStartYear = Math.min(
-  ...experiences.flatMap((e) => (e.duration.match(/\b20\d\d\b/g) ?? []).map(Number)),
+  ...experiences.flatMap((e) =>
+    (e.duration.match(/\b20\d\d\b/g) ?? []).map(Number),
+  ),
 );
 
 export function yearsActive(now: Date = new Date()): number {
