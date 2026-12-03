@@ -1,6 +1,7 @@
 import { useRef } from "react";
 import { useInView, useReducedMotion } from "motion/react";
 import * as m from "motion/react-m";
+import { useBootReady } from "@/components/boot/BootLoader";
 import { cn } from "@/lib/utils";
 
 export type RevealTextProps = {
@@ -24,6 +25,8 @@ export function RevealText({
 }: RevealTextProps) {
   const ref = useRef<HTMLHeadingElement & HTMLParagraphElement>(null);
   const isInView = useInView(ref, { once: true, amount: 0.1 });
+  const bootReady = useBootReady();
+  const active = isInView && bootReady;
   const reducedMotion = useReducedMotion();
   const Tag = as;
   const lines = text.split("\n");
@@ -43,7 +46,7 @@ export function RevealText({
               className="block motion-reduce:transform-none!"
               initial={{ y: "105%", opacity: 0 }}
               animate={
-                isInView
+                active
                   ? { y: "0%", opacity: 1 }
                   : { y: "105%", opacity: 0 }
               }

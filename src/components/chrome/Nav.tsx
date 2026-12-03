@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { CHAPTERS, type ChapterId } from "@/lib/chapters";
 import { RollLabel } from "@/components/motion/RollLabel";
 import { useSmoothScroll } from "@/components/providers/SmoothScroll";
+import { useSound } from "@/components/providers/SoundProvider";
 import { MobileMenu, type NavLinkItem } from "@/components/chrome/MobileMenu";
 import { cn } from "@/lib/utils";
 
@@ -20,6 +21,7 @@ const NAV_LINKS: readonly NavLinkItem[] = [
 
 export function Nav({ activeChapter, inverted = false, right }: NavProps) {
   const { scrollToId } = useSmoothScroll();
+  const { tick } = useSound();
   const clamped = Math.max(0, Math.min(CHAPTERS.length - 1, activeChapter));
   const activeChapterId: ChapterId = CHAPTERS[clamped]?.id ?? "identity";
 
@@ -61,6 +63,7 @@ export function Nav({ activeChapter, inverted = false, right }: NavProps) {
                   <a
                     href={`#${link.id}`}
                     aria-current={isActive ? "location" : undefined}
+                    onMouseEnter={tick}
                     onClick={(e) => handleAnchorClick(e, link.id)}
                     className={cn(
                       "group inline-flex items-center py-2 hud-label transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring",

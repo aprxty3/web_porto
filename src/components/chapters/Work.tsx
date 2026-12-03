@@ -24,6 +24,7 @@ import { DecodeText } from "@/components/motion/DecodeText";
 import { RevealText } from "@/components/motion/RevealText";
 import { RollLabel } from "@/components/motion/RollLabel";
 import { useSmoothScroll } from "@/components/providers/SmoothScroll";
+import { useSound } from "@/components/providers/SoundProvider";
 
 const INITIAL_VISIBLE_GRID_WORK = 6;
 const INDEX_STRIP_COUNT = 6;
@@ -345,6 +346,7 @@ export function Work() {
   const sectionRef = useRef<HTMLElement>(null);
   const reducedMotion = useReducedMotion();
   const { scrollToId } = useSmoothScroll();
+  const { tick } = useSound();
 
   const visibleRestWork = showAllWork
     ? REST_WORK_PROJECTS
@@ -386,6 +388,7 @@ export function Work() {
   }, [activeTab, showAllWork]);
 
   function handleTabChange(nextTab: string) {
+    tick();
     setHasSwitchedTab(true);
     setActiveTab(nextTab);
   }

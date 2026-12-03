@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useInView, useReducedMotion } from "motion/react";
 import * as m from "motion/react-m";
+import { useBootReady } from "@/components/boot/BootLoader";
 import { scrambleFrame } from "@/lib/scramble";
 import { cn } from "@/lib/utils";
 
@@ -19,11 +20,13 @@ export function DecodeText({
 }: DecodeTextProps) {
   const ref = useRef<HTMLSpanElement | null>(null);
   const isInView = useInView(ref, { once: true, amount: 0.2 });
+  const bootReady = useBootReady();
+  const active = isInView && bootReady;
   const reducedMotion = useReducedMotion();
   const [scrambled, setScrambled] = useState<string | null>(null);
 
   useEffect(() => {
-    if (!isInView || reducedMotion) {
+    if (!active || reducedMotion) {
       return;
     }
 
@@ -54,7 +57,7 @@ export function DecodeText({
     return () => {
       window.cancelAnimationFrame(frameId);
     };
-  }, [isInView, reducedMotion, text, durationMs]);
+  }, [active, reducedMotion, text, durationMs]);
 
   const shown = !reducedMotion && scrambled !== null ? scrambled : text;
 
@@ -63,7 +66,7 @@ export function DecodeText({
       ref={ref}
       className={cn("inline-block", className)}
       initial={{ opacity: 0 }}
-      animate={{ opacity: isInView ? 1 : 0 }}
+      animate={{ opacity: active ? 1 : 0 }}
       transition={{ duration: reducedMotion ? 0.25 : 0.18, ease: "easeOut" }}
     >
       <span className="sr-only">{text}</span>

@@ -1,12 +1,23 @@
-import type { ReactNode } from "react";
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
 import Head from "next/head";
-import { LazyMotion } from "motion/react";
+import { AnimatePresence, LazyMotion, useReducedMotion } from "motion/react";
 import { SmoothScrollProvider } from "@/components/providers/SmoothScroll";
+import { SoundProvider, useSound } from "@/components/providers/SoundProvider";
+import { BootLoader, BootReadyProvider } from "@/components/boot/BootLoader";
 import { HudFrame } from "@/components/chrome/HudFrame";
 import { Nav } from "@/components/chrome/Nav";
+import { SoundToggle } from "@/components/chrome/SoundToggle";
 import { StatusBar } from "@/components/chrome/StatusBar";
 import { Cursor } from "@/components/chrome/Cursor";
 import { useActiveChapter } from "@/components/chrome/useActiveChapter";
+import { shouldSkipBoot } from "@/lib/boot";
 import { CHAPTERS } from "@/lib/chapters";
 import { cn } from "@/lib/utils";
 
@@ -18,10 +29,37 @@ type ContainerProps = {
   navRight?: ReactNode;
 };
 
+type BootPhase = "active" | "exiting" | "done";
+
 const loadMotionFeatures = () =>
   import("@/lib/motion-features").then((mod) => mod.default);
 
 const SITE_URL = "https://aprxty.site";
+
+function safeSessionStorage(): Storage | undefined {
+  if (typeof window === "undefined") return undefined;
+  try {
+    return window.sessionStorage;
+  } catch {
+    return undefined;
+  }
+}
+
+function createBootReadiness(): Promise<unknown>[] {
+  if (typeof window === "undefined") return [];
+
+  const fontsReady: Promise<unknown> =
+    "fonts" in document ? document.fonts.ready : Promise.resolve();
+
+  const windowLoaded: Promise<unknown> =
+    document.readyState === "complete"
+      ? Promise.resolve()
+      : new Promise<void>((resolve) => {
+          window.addEventListener("load", () => resolve(), { once: true });
+        });
+
+  return [fontsReady, windowLoaded];
+}
 
 function ChromeShell({
   children,
@@ -34,9 +72,69 @@ function ChromeShell({
 }) {
   const activeChapter = useActiveChapter();
   const isInverted = CHAPTERS[activeChapter]?.id === "discipline";
+  const reducedMotion = useReducedMotion();
+  const { enable } = useSound();
+
+  const [bootPhase, setBootPhase] = useState<BootPhase>("active");
+  const [bootReady, setBootReady] = useState(false);
+  const revealTimerRef = useRef<number | null>(null);
+
+  const readiness = useMemo(() => createBootReadiness(), []);
+
+  useEffect(() => {
+    if (!shouldSkipBoot(safeSessionStorage())) {
+      return;
+    }
+
+    let cancelled = false;
+    queueMicrotask(() => {
+      if (cancelled) return;
+      setBootPhase("done");
+      setBootReady(true);
+    });
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      if (revealTimerRef.current !== null) {
+        window.clearTimeout(revealTimerRef.current);
+      }
+    };
+  }, []);
+
+  const handleBootEnter = useCallback(
+    (withSound: boolean) => {
+      if (withSound) {
+        void enable();
+      }
+      setBootPhase("exiting");
+
+      const delayMs = reducedMotion ? 80 : 260;
+      revealTimerRef.current = window.setTimeout(() => {
+        setBootReady(true);
+      }, delayMs);
+    },
+    [enable, reducedMotion],
+  );
+
+  const handleExitComplete = useCallback(() => {
+    setBootPhase("done");
+    setBootReady(true);
+  }, []);
+
+  const rightSlot = (
+    <>
+      <SoundToggle inverted={isInverted} />
+      {navRight}
+    </>
+  );
 
   return (
-    <>
+    <BootReadyProvider value={bootReady}>
       <a
         href="#identity"
         className="sr-only fixed top-6 left-6 z-[70] rounded-[2px] border border-primary bg-background px-4 py-2 hud-label text-foreground focus:not-sr-only focus:outline-hidden focus:ring-2 focus:ring-ring"
@@ -48,7 +146,7 @@ function ChromeShell({
       <Nav
         activeChapter={activeChapter}
         inverted={isInverted}
-        right={navRight}
+        right={rightSlot}
       />
 
       <main className={cn("relative z-10 w-full", className)}>
@@ -57,7 +155,19 @@ function ChromeShell({
 
       <StatusBar activeChapter={activeChapter} inverted={isInverted} />
       <Cursor inverted={isInverted} />
-    </>
+
+      {bootPhase !== "done" && (
+        <AnimatePresence onExitComplete={handleExitComplete}>
+          {bootPhase === "active" && (
+            <BootLoader
+              key="system-boot"
+              onEnter={handleBootEnter}
+              readiness={readiness}
+            />
+          )}
+        </AnimatePresence>
+      )}
+    </BootReadyProvider>
   );
 }
 
@@ -73,39 +183,41 @@ export default function Container(props: ContainerProps) {
 
   return (
     <LazyMotion features={loadMotionFeatures} strict>
-      <SmoothScrollProvider>
-        <Head>
-          <title>{meta.title}</title>
-          <meta name="robots" content="follow, index" />
-          <meta name="theme-color" content="#0E0C14" />
-          <meta content={meta.description} name="description" />
-          <link rel="canonical" href={`${SITE_URL}/`} />
-          <meta property="og:url" content={`${SITE_URL}/`} />
-          <meta property="og:type" content={meta.type} />
-          <meta property="og:site_name" content="Aprxty" />
-          <meta property="og:description" content={meta.description} />
-          <meta property="og:title" content={meta.title} />
-          <meta property="og:image" content={meta.image} />
-          <meta name="twitter:card" content="summary_large_image" />
-          <meta name="twitter:site" content="Aprxty" />
-          <meta name="twitter:title" content={meta.title} />
-          <meta name="twitter:description" content={meta.description} />
-          <meta name="twitter:image" content={meta.image} />
-          <link rel="manifest" href="/manifest.json" />
-          <link
-            rel="preload"
-            href="/fonts/ClashGrotesk-Variable.woff2"
-            as="font"
-            type="font/woff2"
-            crossOrigin="anonymous"
-          />
-          <link rel="apple-touch-icon" href="/icon-192x192.png" />
-        </Head>
+      <SoundProvider>
+        <SmoothScrollProvider>
+          <Head>
+            <title>{meta.title}</title>
+            <meta name="robots" content="follow, index" />
+            <meta name="theme-color" content="#0E0C14" />
+            <meta content={meta.description} name="description" />
+            <link rel="canonical" href={`${SITE_URL}/`} />
+            <meta property="og:url" content={`${SITE_URL}/`} />
+            <meta property="og:type" content={meta.type} />
+            <meta property="og:site_name" content="Aprxty" />
+            <meta property="og:description" content={meta.description} />
+            <meta property="og:title" content={meta.title} />
+            <meta property="og:image" content={meta.image} />
+            <meta name="twitter:card" content="summary_large_image" />
+            <meta name="twitter:site" content="Aprxty" />
+            <meta name="twitter:title" content={meta.title} />
+            <meta name="twitter:description" content={meta.description} />
+            <meta name="twitter:image" content={meta.image} />
+            <link rel="manifest" href="/manifest.json" />
+            <link
+              rel="preload"
+              href="/fonts/ClashGrotesk-Variable.woff2"
+              as="font"
+              type="font/woff2"
+              crossOrigin="anonymous"
+            />
+            <link rel="apple-touch-icon" href="/icon-192x192.png" />
+          </Head>
 
-        <ChromeShell className={className} navRight={navRight}>
-          {children}
-        </ChromeShell>
-      </SmoothScrollProvider>
+          <ChromeShell className={className} navRight={navRight}>
+            {children}
+          </ChromeShell>
+        </SmoothScrollProvider>
+      </SoundProvider>
     </LazyMotion>
   );
 }
