@@ -38,6 +38,8 @@ const variants = {
 const loadMotionFeatures = () =>
     import("@/lib/motion-features").then((mod) => mod.default);
 
+const SITE_URL = "https://aprxty.site";
+
 const navLinks = [
     {href: "#home", text: "Home"},
     {href: "#about", text: "About"},
@@ -86,7 +88,7 @@ export default function Container(props: ContainerProps) {
     const meta = {
         title: "Aprxty",
         description: "Software Engineer (Mobile & Backend Developer)",
-        image: "/assets/logo.webp",
+        image: `${SITE_URL}/assets/logo.webp`,
         type: "website",
         ...customMeta,
     };
@@ -111,6 +113,8 @@ export default function Container(props: ContainerProps) {
                 <meta name="robots" content="follow, index"/>
                 <meta name="theme-color" content="#7B82FE"/>
                 <meta content={meta.description} name="description"/>
+                <link rel="canonical" href={`${SITE_URL}/`}/>
+                <meta property="og:url" content={`${SITE_URL}/`}/>
                 <meta property="og:type" content={meta.type}/>
                 <meta property="og:site_name" content="Aprxty"/>
                 <meta property="og:description" content={meta.description}/>
