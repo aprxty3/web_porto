@@ -81,7 +81,7 @@ export function Identity() {
           <HeroScene eventSourceRef={sectionRef} />
         </div>
 
-        <div className="relative z-10 mx-auto flex w-full flex-1 flex-col justify-end px-6 sm:px-10 md:px-14 lg:justify-center lg:px-16">
+        <div className="relative z-10 mx-auto flex w-full flex-1 flex-col justify-center px-6 sm:px-10 md:px-14 lg:px-16">
           <div className="flex items-center justify-between gap-4 md:justify-start">
             <div className="inline-flex items-center gap-2.5">
               <span
