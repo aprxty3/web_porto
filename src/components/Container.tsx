@@ -70,12 +70,11 @@ function ChromeShell({
   const activeChapter = useActiveChapter();
   const isInverted = CHAPTERS[activeChapter]?.id === "discipline";
   const reducedMotion = useReducedMotion();
-  const { enable, state: soundState } = useSound();
+  const { enable } = useSound();
 
   const [bootPhase, setBootPhase] = useState<BootPhase>("active");
   const [bootReady, setBootReady] = useState(false);
   const revealTimerRef = useRef<number | null>(null);
-  const autoSoundPendingRef = useRef(true);
 
   const readiness = useMemo(() => createBootReadiness(), []);
 
@@ -98,32 +97,6 @@ function ChromeShell({
     },
     [reducedMotion],
   );
-
-  // Browsers only allow audio after a user gesture, so sound starts on the first click or key
-  // after boot.
-  useEffect(() => {
-    if (!autoSoundPendingRef.current) return;
-    // Once sound has started (or the visitor used the toggle), a later mute must stay muted.
-    if (soundState !== "off") {
-      autoSoundPendingRef.current = false;
-      return;
-    }
-    if (bootPhase === "active") return;
-
-    const start = () => {
-      autoSoundPendingRef.current = false;
-      void enable();
-      remove();
-    };
-    const remove = () => {
-      window.removeEventListener("pointerdown", start, true);
-      window.removeEventListener("keydown", start, true);
-    };
-
-    window.addEventListener("pointerdown", start, true);
-    window.addEventListener("keydown", start, true);
-    return remove;
-  }, [bootPhase, soundState, enable]);
 
   const handleExitComplete = useCallback(() => {
     setBootPhase("done");
@@ -164,6 +137,7 @@ function ChromeShell({
           {bootPhase === "active" && (
             <BootLoader
               key="system-boot"
+              onStart={() => void enable()}
               onEnter={handleBootEnter}
               readiness={readiness}
             />

@@ -21,6 +21,7 @@ import {
 } from "@/lib/boot";
 import { useSmoothScroll } from "@/components/providers/SmoothScroll";
 import { useSound } from "@/components/providers/SoundProvider";
+import { GREETINGS, speakGreeting } from "@/lib/audio/speech";
 import { cn } from "@/lib/utils";
 
 const BootReadyContext = createContext(true);
@@ -32,22 +33,15 @@ export function useBootReady(): boolean {
 }
 
 export type BootLoaderProps = {
+  /** Called on the start tap: the user gesture that unlocks audio. */
+  onStart: () => void;
   onEnter: () => void;
   readiness: Promise<unknown>[];
 };
 
 const AUTO_ENTER_DELAY_MS = 450;
-
-const GREETINGS = [
-  "Hello",
-  "Halo",
-  "Bonjour",
-  "Ciao",
-  "Olà",
-  "やあ",
-  "Hallå",
-  "Guten Tag",
-] as const;
+const MIN_GREETING_MS = 380;
+const KEYSTROKE_GAP_MS = 55;
 
 const CURTAIN_EASE = [0.76, 0, 0.24, 1] as const;
 const TOTAL_PROJECTS =
@@ -82,10 +76,10 @@ function BootCrosshair({ className }: { className: string }) {
   );
 }
 
-export function BootLoader({ onEnter, readiness }: BootLoaderProps) {
+export function BootLoader({ onStart, onEnter, readiness }: BootLoaderProps) {
   const reducedMotion = useReducedMotion();
   const { lenis } = useSmoothScroll();
-  const { supported: audioSupported } = useSound();
+  const { supported: audioSupported, tick } = useSound();
 
   const width = useSyncExternalStore(
     subscribeResize,
@@ -100,6 +94,8 @@ export function BootLoader({ onEnter, readiness }: BootLoaderProps) {
 
   const [progress, setProgress] = useState(0);
   const [greetingIndex, setGreetingIndex] = useState(0);
+  const [started, setStarted] = useState(false);
+  const [greetingsDone, setGreetingsDone] = useState(false);
   const [fontsLoaded, setFontsLoaded] = useState(false);
   const [runtimeReady, setRuntimeReady] = useState(false);
 
@@ -191,28 +187,45 @@ export function BootLoader({ onEnter, readiness }: BootLoaderProps) {
     };
   }, [readiness]);
 
-  // Cycle greetings across the boot window; stay static under prefers-reduced-motion.
+  // After the start tap, speak each greeting in its own language while it is on screen.
   useEffect(() => {
-    if (reducedMotion) {
-      return;
-    }
-    if (greetingIndex >= GREETINGS.length - 1) {
-      return;
-    }
-
-    const delayMs = greetingIndex === 0 ? 480 : 210;
-    const timer = window.setTimeout(() => {
-      setGreetingIndex((prev) => Math.min(GREETINGS.length - 1, prev + 1));
-    }, delayMs);
-
+    if (!started) return;
+    let cancelled = false;
+    void (async () => {
+      for (let index = 0; index < GREETINGS.length; index += 1) {
+        if (cancelled) return;
+        setGreetingIndex(index);
+        const greeting = GREETINGS[index];
+        if (!greeting) continue;
+        await Promise.all([
+          speakGreeting(greeting),
+          new Promise((resolve) => window.setTimeout(resolve, MIN_GREETING_MS)),
+        ]);
+      }
+      if (!cancelled) setGreetingsDone(true);
+    })();
     return () => {
-      window.clearTimeout(timer);
+      cancelled = true;
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
     };
-  }, [greetingIndex, reducedMotion]);
+  }, [started]);
+
+  // A short burst of key ticks as each boot log line "types" in.
+  useEffect(() => {
+    if (!started) return;
+    const timers = [0, 1, 2].map((n) => window.setTimeout(tick, n * KEYSTROKE_GAP_MS));
+    return () => timers.forEach((timer) => window.clearTimeout(timer));
+  }, [greetingIndex, started, tick]);
+
+  function handleStart() {
+    if (started) return;
+    onStart();
+    setStarted(true);
+  }
 
   // Hand off on its own once loading completes; a short hold lets the 100% state register.
   useEffect(() => {
-    if (!isComplete || enteredRef.current) return;
+    if (!isComplete || !greetingsDone || enteredRef.current) return;
     const timer = window.setTimeout(() => {
       enteredRef.current = true;
       onEnter();
@@ -220,14 +233,14 @@ export function BootLoader({ onEnter, readiness }: BootLoaderProps) {
     return () => {
       window.clearTimeout(timer);
     };
-  }, [isComplete, onEnter]);
+  }, [isComplete, greetingsDone, onEnter]);
 
   const initialPath = `M0 0 L${width} 0 L${width} ${height} Q${width / 2} ${height + 260} 0 ${height} L0 0`;
   const targetPath = `M0 0 L${width} 0 L${width} ${height} Q${width / 2} ${height} 0 ${height} L0 0`;
 
-  const displayGreeting = reducedMotion
-    ? GREETINGS[0]
-    : (GREETINGS[greetingIndex] ?? GREETINGS[0]);
+  const displayGreeting = (GREETINGS[greetingIndex] ?? GREETINGS[0])?.text ?? "Hello";
+  // Log lines reveal one per spoken greeting once started.
+  const logVisible = (order: number) => started && greetingIndex >= order;
 
   const bootLogs = [
     {
@@ -239,19 +252,19 @@ export function BootLoader({ onEnter, readiness }: BootLoaderProps) {
     {
       id: "index",
       ok: progress >= 18,
-      visible: progress >= 8,
+      visible: logVisible(1),
       text: `INDEX // ${TOTAL_PROJECTS} PROJECTS · ${pad2(TOTAL_ROLES)} ROLES · ${pad2(TOTAL_SERVICES)} SERVICES`,
     },
     {
       id: "fonts",
       ok: fontsLoaded || isComplete,
-      visible: progress >= 28,
+      visible: logVisible(2),
       text: "FONTS // CLASH GROTESK · GEIST · JETBRAINS MONO",
     },
     {
       id: "runtime",
       ok: runtimeReady || isComplete,
-      visible: progress >= 48,
+      visible: logVisible(3),
       text:
         runtimeReady || isComplete
           ? "RUNTIME // DOCUMENT READY · HERO SCENE READY"
@@ -260,9 +273,9 @@ export function BootLoader({ onEnter, readiness }: BootLoaderProps) {
     {
       id: "audio",
       ok: audioSupported,
-      visible: progress >= 68 || isComplete,
+      visible: logVisible(4),
       text: audioSupported
-        ? "AUDIO // WEB AUDIO SYNTH STANDBY"
+        ? "AUDIO // VOICE · KEY TICKS · CLICKS"
         : "AUDIO // WEB AUDIO UNAVAILABLE",
     },
   ];
@@ -285,7 +298,11 @@ export function BootLoader({ onEnter, readiness }: BootLoaderProps) {
               transition: { duration: 0.85, ease: CURTAIN_EASE, delay: 0.08 },
             }
       }
-      className="fixed inset-0 z-[80] flex flex-col bg-background text-foreground"
+      onClick={started ? undefined : handleStart}
+      className={cn(
+        "fixed inset-0 z-[80] flex flex-col bg-background text-foreground",
+        !started && "cursor-pointer",
+      )}
     >
       {/* Trailing curved curtain SVG for the signature exit lift */}
       {width > 0 && !reducedMotion && (
@@ -376,10 +393,26 @@ export function BootLoader({ onEnter, readiness }: BootLoaderProps) {
             </ul>
           </div>
 
-          <div className="mt-8 sm:mt-10">
+          <div className="mt-8 flex flex-col gap-3 sm:mt-10">
+            {/* Fixed slot: the start button leaves without shifting the hint below it. */}
+            <div className="min-h-12">
+              {!started && (
+                <button
+                  type="button"
+                  autoFocus
+                  onClick={(event) => {
+                    event.stopPropagation();
+                    handleStart();
+                  }}
+                  className="h-12 w-full rounded-[2px] bg-primary px-10 hud-label font-medium text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring sm:w-auto"
+                >
+                  TAP TO START
+                </button>
+              )}
+            </div>
             {/* Painted from the first frame so it never becomes a late LCP candidate. */}
             <p className="hud-label text-[10px] text-muted-foreground">
-              SOUND STARTS ON YOUR FIRST CLICK OR KEY
+              SOUND ON · TAP ANYWHERE OR PRESS ENTER
             </p>
           </div>
         </div>
@@ -388,9 +421,11 @@ export function BootLoader({ onEnter, readiness }: BootLoaderProps) {
         <div className="border-t border-line px-4 py-3.5 sm:px-6 md:px-8">
           <div className="flex items-center justify-between gap-4">
             <span className="hud-label text-[10.5px] text-muted-foreground">
-              {isComplete
-                ? "READY // ENTERING"
-                : "LOADING // SYSTEM CONSOLE"}
+              {!started
+                ? "STANDBY // AWAITING INPUT"
+                : isComplete && greetingsDone
+                  ? "READY // ENTERING"
+                  : "LOADING // SYSTEM CONSOLE"}
             </span>
             <span className="font-mono text-sm font-medium tracking-[0.14em] text-foreground tabular-nums">
               {String(progress).padStart(3, "0")}

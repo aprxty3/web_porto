@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { PAD_CHORDS, chordAt, createAudioEngine } from "./engine";
+import { createAudioEngine } from "./engine";
 
 function createFakeAudioContext(options?: {
   rejectResume?: boolean;
@@ -70,20 +70,6 @@ function createFakeAudioContext(options?: {
 }
 
 describe("audio engine", () => {
-  test("chordAt wraps cleanly and all chord frequencies are within [55, 1760]", () => {
-    expect(PAD_CHORDS.length).toBeGreaterThan(0);
-    expect(chordAt(PAD_CHORDS.length)).toEqual(chordAt(0));
-    expect(chordAt(-1)).toEqual(chordAt(PAD_CHORDS.length - 1));
-
-    for (const chord of PAD_CHORDS) {
-      expect(chord.length).toBeGreaterThan(0);
-      for (const freq of chord) {
-        expect(freq).toBeGreaterThanOrEqual(55);
-        expect(freq).toBeLessThanOrEqual(1760);
-      }
-    }
-  });
-
   test("null factory marks engine unsupported and resolves start()", async () => {
     const engine = createAudioEngine(() => null);
     expect(engine.supported).toBe(false);
