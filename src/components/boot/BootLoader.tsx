@@ -21,7 +21,7 @@ import {
 } from "@/lib/boot";
 import { useSmoothScroll } from "@/components/providers/SmoothScroll";
 import { useSound } from "@/components/providers/SoundProvider";
-import { GREETINGS, speakGreeting } from "@/lib/audio/speech";
+import { MatrixRain } from "@/components/boot/MatrixRain";
 import { cn } from "@/lib/utils";
 
 const BootReadyContext = createContext(true);
@@ -40,8 +40,8 @@ export type BootLoaderProps = {
 };
 
 const AUTO_ENTER_DELAY_MS = 450;
-const MIN_GREETING_MS = 380;
-const KEYSTROKE_GAP_MS = 55;
+const GREETING_INTERVAL_MS = 650;
+const GREETINGS = ["Hello", "Halo", "Bonjour", "Ciao", "Olá", "おはよう", "Hallå", "Guten Tag"] as const;
 
 const CURTAIN_EASE = [0.76, 0, 0.24, 1] as const;
 const TOTAL_PROJECTS =
@@ -79,7 +79,7 @@ function BootCrosshair({ className }: { className: string }) {
 export function BootLoader({ onStart, onEnter, readiness }: BootLoaderProps) {
   const reducedMotion = useReducedMotion();
   const { lenis } = useSmoothScroll();
-  const { supported: audioSupported, tick } = useSound();
+  const { supported: audioSupported } = useSound();
 
   const width = useSyncExternalStore(
     subscribeResize,
@@ -95,7 +95,6 @@ export function BootLoader({ onStart, onEnter, readiness }: BootLoaderProps) {
   const [progress, setProgress] = useState(0);
   const [greetingIndex, setGreetingIndex] = useState(0);
   const [started, setStarted] = useState(false);
-  const [greetingsDone, setGreetingsDone] = useState(false);
   const [fontsLoaded, setFontsLoaded] = useState(false);
   const [runtimeReady, setRuntimeReady] = useState(false);
 
@@ -187,35 +186,14 @@ export function BootLoader({ onStart, onEnter, readiness }: BootLoaderProps) {
     };
   }, [readiness]);
 
-  // After the start tap, speak each greeting in its own language while it is on screen.
+  // The greeting keeps cycling on its own, before and after the start tap, so the screen is alive.
   useEffect(() => {
-    if (!started) return;
-    let cancelled = false;
-    void (async () => {
-      for (let index = 0; index < GREETINGS.length; index += 1) {
-        if (cancelled) return;
-        setGreetingIndex(index);
-        const greeting = GREETINGS[index];
-        if (!greeting) continue;
-        await Promise.all([
-          speakGreeting(greeting),
-          new Promise((resolve) => window.setTimeout(resolve, MIN_GREETING_MS)),
-        ]);
-      }
-      if (!cancelled) setGreetingsDone(true);
-    })();
-    return () => {
-      cancelled = true;
-      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
-    };
-  }, [started]);
-
-  // A short burst of key ticks as each boot log line "types" in.
-  useEffect(() => {
-    if (!started) return;
-    const timers = [0, 1, 2].map((n) => window.setTimeout(tick, n * KEYSTROKE_GAP_MS));
-    return () => timers.forEach((timer) => window.clearTimeout(timer));
-  }, [greetingIndex, started, tick]);
+    if (reducedMotion) return;
+    const timer = window.setInterval(() => {
+      setGreetingIndex((prev) => (prev + 1) % GREETINGS.length);
+    }, GREETING_INTERVAL_MS);
+    return () => window.clearInterval(timer);
+  }, [reducedMotion]);
 
   function handleStart() {
     if (started) return;
@@ -225,7 +203,7 @@ export function BootLoader({ onStart, onEnter, readiness }: BootLoaderProps) {
 
   // Hand off on its own once loading completes; a short hold lets the 100% state register.
   useEffect(() => {
-    if (!isComplete || !greetingsDone || enteredRef.current) return;
+    if (!started || !isComplete || enteredRef.current) return;
     const timer = window.setTimeout(() => {
       enteredRef.current = true;
       onEnter();
@@ -233,14 +211,12 @@ export function BootLoader({ onStart, onEnter, readiness }: BootLoaderProps) {
     return () => {
       window.clearTimeout(timer);
     };
-  }, [isComplete, greetingsDone, onEnter]);
+  }, [started, isComplete, onEnter]);
 
   const initialPath = `M0 0 L${width} 0 L${width} ${height} Q${width / 2} ${height + 260} 0 ${height} L0 0`;
   const targetPath = `M0 0 L${width} 0 L${width} ${height} Q${width / 2} ${height} 0 ${height} L0 0`;
 
-  const displayGreeting = (GREETINGS[greetingIndex] ?? GREETINGS[0])?.text ?? "Hello";
-  // Log lines reveal one per spoken greeting once started.
-  const logVisible = (order: number) => started && greetingIndex >= order;
+  const displayGreeting = GREETINGS[greetingIndex] ?? GREETINGS[0];
 
   const bootLogs = [
     {
@@ -252,19 +228,19 @@ export function BootLoader({ onStart, onEnter, readiness }: BootLoaderProps) {
     {
       id: "index",
       ok: progress >= 18,
-      visible: logVisible(1),
+      visible: progress >= 8,
       text: `INDEX // ${TOTAL_PROJECTS} PROJECTS · ${pad2(TOTAL_ROLES)} ROLES · ${pad2(TOTAL_SERVICES)} SERVICES`,
     },
     {
       id: "fonts",
       ok: fontsLoaded || isComplete,
-      visible: logVisible(2),
+      visible: progress >= 28,
       text: "FONTS // CLASH GROTESK · GEIST · JETBRAINS MONO",
     },
     {
       id: "runtime",
       ok: runtimeReady || isComplete,
-      visible: logVisible(3),
+      visible: progress >= 48,
       text:
         runtimeReady || isComplete
           ? "RUNTIME // DOCUMENT READY · HERO SCENE READY"
@@ -273,9 +249,9 @@ export function BootLoader({ onStart, onEnter, readiness }: BootLoaderProps) {
     {
       id: "audio",
       ok: audioSupported,
-      visible: logVisible(4),
+      visible: progress >= 68,
       text: audioSupported
-        ? "AUDIO // VOICE · KEY TICKS · CLICKS"
+        ? "AUDIO // CHIME ON START · CLICK TICKS"
         : "AUDIO // WEB AUDIO UNAVAILABLE",
     },
   ];
@@ -324,6 +300,7 @@ export function BootLoader({ onStart, onEnter, readiness }: BootLoaderProps) {
 
       {/* Visible in the server HTML: a JS-driven fade-in would hold the first paint until hydration. */}
       <div className="relative m-2.5 flex flex-1 flex-col justify-between border border-line md:m-4">
+        <MatrixRain className="pointer-events-none absolute inset-0 h-full w-full opacity-35 [mask-image:radial-gradient(ellipse_at_center,transparent_15%,#000_75%)]" />
         <BootCrosshair className="top-0 left-0" />
         <BootCrosshair className="top-0 left-full" />
         <BootCrosshair className="top-full left-0" />
@@ -350,7 +327,7 @@ export function BootLoader({ onStart, onEnter, readiness }: BootLoaderProps) {
         </div>
 
         {/* Center stage: multilingual greeting + truthful boot log */}
-        <div className="mx-auto flex w-full max-w-4xl flex-1 flex-col justify-center px-5 py-8 sm:px-8 md:px-12">
+        <div className="relative mx-auto flex w-full max-w-4xl flex-1 flex-col justify-center px-5 py-8 sm:px-8 md:px-12">
           <div className="flex items-center gap-3">
             <span
               aria-hidden="true"
@@ -406,7 +383,7 @@ export function BootLoader({ onStart, onEnter, readiness }: BootLoaderProps) {
                   }}
                   className="h-12 w-full rounded-[2px] bg-primary px-10 hud-label font-medium text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring sm:w-auto"
                 >
-                  TAP TO START
+                  LET&apos;S START
                 </button>
               )}
             </div>
@@ -423,10 +400,16 @@ export function BootLoader({ onStart, onEnter, readiness }: BootLoaderProps) {
             <span className="hud-label text-[10.5px] text-muted-foreground">
               {!started
                 ? "STANDBY // AWAITING INPUT"
-                : isComplete && greetingsDone
+                : isComplete
                   ? "READY // ENTERING"
                   : "LOADING // SYSTEM CONSOLE"}
-            </span>
+                          {!started && (
+                <span
+                  aria-hidden="true"
+                  className="ml-1.5 inline-block h-3 w-1.5 animate-pulse bg-primary align-middle"
+                />
+              )}
+</span>
             <span className="font-mono text-sm font-medium tracking-[0.14em] text-foreground tabular-nums">
               {String(progress).padStart(3, "0")}
               <span className="text-primary">%</span>

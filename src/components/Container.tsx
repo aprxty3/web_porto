@@ -99,6 +99,15 @@ function ChromeShell({
     [reducedMotion],
   );
 
+  // The start tap is the user gesture that unlocks audio and, on iOS, motion sensors for the hero tilt.
+  const handleBootStart = useCallback(() => {
+    void enable();
+    const orientation = window.DeviceOrientationEvent as unknown as
+      | { requestPermission?: () => Promise<string> }
+      | undefined;
+    void orientation?.requestPermission?.().catch(() => undefined);
+  }, [enable]);
+
   const handleExitComplete = useCallback(() => {
     setBootPhase("done");
     setBootReady(true);
@@ -139,7 +148,7 @@ function ChromeShell({
           {bootPhase === "active" && (
             <BootLoader
               key="system-boot"
-              onStart={() => void enable()}
+              onStart={handleBootStart}
               onEnter={handleBootEnter}
               readiness={readiness}
             />
