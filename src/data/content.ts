@@ -27,12 +27,25 @@ export type Experience = {
   jobTitle: string;
   duration: string;
   description: string;
+  tech?: string[];
 };
 
 export type Service = {
   service: string;
   description: string;
   icon: LucideIcon;
+  tags?: string[];
+};
+
+export type Discipline = {
+  name: string;
+  tools: string[];
+};
+
+export type StackCategory = {
+  code: string;
+  name: string;
+  items: string[];
 };
 
 export type Game = {
@@ -41,6 +54,86 @@ export type Game = {
   image?: string;
   links: Link[];
 };
+
+export const heroTagline = "Software (Backend & Mobile) and AI Engineer.";
+
+export const heroStack: readonly string[] = [
+  "Flutter",
+  "Kotlin",
+  "Go",
+  "Python",
+  "Rust",
+  "TypeScript",
+];
+
+export const disciplines: Discipline[] = [
+  { name: "Mobile", tools: ["Flutter", "Compose"] },
+  { name: "Backend", tools: ["Go", "Python", "Rust"] },
+  { name: "AI Engineering", tools: ["Fine-tuning", "Serving"] },
+];
+
+export const stackCategories: StackCategory[] = [
+  {
+    code: "CAT.01",
+    name: "Mobile",
+    items: [
+      "Flutter",
+      "Dart",
+      "Kotlin",
+      "Jetpack Compose",
+      "Matrix SDK",
+      "Firebase",
+      "Floor SQLite",
+    ],
+  },
+  {
+    code: "CAT.02",
+    name: "Backend",
+    items: [
+      "Go",
+      "Python",
+      "Rust",
+      "TypeScript",
+      "FastAPI",
+      "Echo",
+      "Axum",
+      "RabbitMQ",
+      "NATS",
+      "Celery",
+    ],
+  },
+  {
+    code: "CAT.03",
+    name: "AI Engineering",
+    items: [
+      "PyTorch",
+      "Apple MLX",
+      "LoRA",
+      "QLoRA",
+      "GGUF quantization",
+      "Speech AI",
+    ],
+  },
+  {
+    code: "CAT.04",
+    name: "Data & Runtime",
+    items: [
+      "PostgreSQL",
+      "pgvector",
+      "Redis",
+      "Docker Compose",
+      "GitHub Actions",
+      "Next.js",
+      "React",
+      "Godot 4",
+    ],
+  },
+];
+
+export const stackMarquee: [string[], string[]] = [
+  ["Flutter", "Kotlin", "Go", "Python", "Rust", "TypeScript", "PyTorch"],
+  ["Apple MLX", "PostgreSQL", "Redis", "Docker", "FastAPI", "Next.js"],
+];
 
 const DSI = "PT. Digital Sekuriti Indonesia";
 const AI_CARE = "https://ai-care.id/";
@@ -58,10 +151,11 @@ export const experiences: Experience[] = [
   {
     companyName: DSI,
     jobType: "Full-time",
-    jobTitle: "Back End & AI Engineer",
+    jobTitle: "Software & AI Engineer",
     duration: "Apr 2025 - Present",
     description:
       "Architected a distributed LLM fine-tuning platform: a Go controller on Linux drives Python and Apple MLX workers on Apple Silicon over Server-Sent Events. Automated the pipeline from data preparation and Hugging Face weights to LoRA fine-tuning, model fusion, GGUF quantization and benchmarking, and cut training cost by moving work off cloud GPUs. Also built Go, PostgreSQL and Redis services for a healthcare marketplace and a sports media platform.",
+    tech: ["Go", "Python", "Apple MLX", "PostgreSQL", "Redis"],
   },
   {
     companyName: DSI,
@@ -70,6 +164,7 @@ export const experiences: Experience[] = [
     duration: "Dec 2021 - Present",
     description:
       "Built and published the AI Care healthcare apps for users and doctors in Flutter with GetX and DDD. Developed the Callink messaging app in Flutter, then rebuilt its Android client in Kotlin Jetpack Compose with the Matrix SDK. Created the Katherine STT and TTS speech module and open-sourced Flutter DDD starter boilerplates.",
+    tech: ["Flutter", "Kotlin", "Compose", "Matrix SDK"],
   },
   {
     companyName: "Muslim Fasting",
@@ -78,6 +173,7 @@ export const experiences: Experience[] = [
     duration: "Jun 2025 - Nov 2025",
     description:
       "Built the Muslim Fasting mobile app in Flutter for Android and iOS: fasting schedule calendar, donations, onboarding and user profile.",
+    tech: ["Flutter", "Android", "iOS"],
   },
   {
     companyName: "PT Maju Berkah Adikarya",
@@ -86,6 +182,7 @@ export const experiences: Experience[] = [
     duration: "May 2024 - Dec 2024",
     description:
       "Led the migration of the Juber PPOB app from React Native to Flutter with DDD Clean Architecture. Integrated Firebase Auth, FCM and Remote Config, and improved rendering while reducing APK size and memory use.",
+    tech: ["Flutter", "DDD", "Firebase Auth", "FCM"],
   },
   {
     companyName: "PT. Kiely Inovasi Pratama",
@@ -94,6 +191,7 @@ export const experiences: Experience[] = [
     duration: "Feb 2024 - May 2024",
     description:
       "Refactored the legacy Flutter codebase and resolved outdated dependencies to meet current Google Play and App Store rules, then shipped production builds of the sneaker and luxury goods authentication app.",
+    tech: ["Flutter", "Google Play", "App Store"],
   },
   {
     companyName: "CV. Karomap Semesta",
@@ -102,6 +200,7 @@ export const experiences: Experience[] = [
     duration: "Sep 2023 - Feb 2024",
     description:
       "Developed Padat Karya Mangrove, a GIS mobile app built with Flutter, GetX and Floor (SQLite): offline-first sync, Google Maps polygon drawing and geotagged camera captures with timestamp overlays.",
+    tech: ["Flutter", "GetX", "SQLite", "Google Maps"],
   },
   {
     companyName: "SWUSHD Kitchens Ltd, London",
@@ -110,6 +209,7 @@ export const experiences: Experience[] = [
     duration: "Mar 2023 - Jul 2023",
     description:
       "Built multi-vendor food ordering, table reservation and delivery flows in Flutter, integrated Stripe for multi-currency payments, and set up GitHub Actions CI for unit and widget tests.",
+    tech: ["Flutter", "Stripe", "GitHub Actions"],
   },
   {
     companyName: "Axar School",
@@ -118,6 +218,7 @@ export const experiences: Experience[] = [
     duration: "May 2021 - Nov 2021",
     description:
       "Researched and wrote teaching material for IoT and Flutter mobile development modules, taught them in class, and coordinated a team of four building the modules.",
+    tech: ["Flutter", "IoT"],
   },
   {
     companyName: "Axar School",
@@ -126,6 +227,7 @@ export const experiences: Experience[] = [
     duration: "Nov 2020 - Apr 2021",
     description:
       "Created learning modules for web development and Internet of Things programming classes.",
+    tech: ["Internet of Things"],
   },
   {
     companyName: "Diponegoro University",
@@ -134,6 +236,7 @@ export const experiences: Experience[] = [
     duration: "Aug 2020 - Dec 2020",
     description:
       "Supported the Directorate of Information Systems: optimized SEO for the university website, standardized the web presence of every faculty and department, migrated data to the new system and guided the next batch of interns.",
+    tech: ["SEO"],
   },
   {
     companyName: "Diponegoro University",
@@ -142,6 +245,7 @@ export const experiences: Experience[] = [
     duration: "May 2020 - Dec 2020",
     description:
       "Optimized SEO for the university website and helped Public Relations create articles, videos and podcasts for the Undip TV YouTube channel.",
+    tech: ["SEO"],
   },
   {
     companyName: "Gets id",
@@ -150,6 +254,7 @@ export const experiences: Experience[] = [
     duration: "Jul 2020 - Dec 2020",
     description:
       "Researched competitor products to define unique value, reviewed the UI/UX of the product, and created flow designs and stories for social media.",
+    tech: ["UI/UX"],
   },
 ];
 
@@ -443,51 +548,62 @@ export const services: Service[] = [
     description:
       "Creating stellar user interfaces and mobile experiences using the latest technologies.",
     icon: Code2,
+    tags: ["Flutter", "Kotlin", "Compose"],
   },
   {
     service: "Backend Development",
     description:
       "Services in Go, Python and Rust with DDD, PostgreSQL, Redis and message queues.",
     icon: Server,
+    tags: ["Go", "Python", "Rust", "PostgreSQL"],
   },
   {
-    service: "AI / LLM Infrastructure",
+    service: "AI Engineering",
     description:
       "Pipelines for fine-tuning, quantizing and benchmarking large language models.",
     icon: BrainCircuit,
+    tags: ["PyTorch", "Apple MLX", "GGUF"],
   },
   {
     service: "Responsive Design",
     description:
       "Designing apps that look and perform equally well on Android and iOS.",
     icon: MonitorSmartphone,
+    tags: ["Android", "iOS"],
   },
   {
     service: "UX Design",
     description:
       "Building intuitive, user-centric designs that drive engagement and conversion.",
     icon: Frame,
+    tags: ["UI/UX", "Flow designs"],
   },
   {
     service: "UX Research",
     description: "Research the best practice design for the user experience",
     icon: Eye,
+    tags: ["UI/UX", "User experience"],
   },
   {
     service: "Godot Development",
     description: "Developing 2D Game for PC/Mobile with Godot Game Engine",
     icon: Gamepad2,
+    tags: ["Godot 4", "GDScript", "2D"],
   },
 ];
 
-const careerStartYear = Math.min(
+export const careerStartYear = Math.min(
   ...experiences.flatMap((e) => (e.duration.match(/\b20\d\d\b/g) ?? []).map(Number)),
 );
+
+export function yearsActive(now: Date = new Date()): number {
+  return now.getFullYear() - careerStartYear;
+}
 
 export const aboutStats = [
   {
     label: "Years of experience",
-    value: `${new Date().getFullYear() - careerStartYear}+`,
+    value: `${yearsActive()}+`,
   },
   {
     label: "Projects handled",

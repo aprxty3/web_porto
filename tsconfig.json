@@ -18,6 +18,10 @@
       "dom.iterable",
       "ES2022"
     ],
+    "types": [
+      "bun",
+      "node"
+    ],
     "noEmit": true,
     "module": "ESNext",
     "moduleResolution": "Bundler",
