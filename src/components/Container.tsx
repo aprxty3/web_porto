@@ -1,10 +1,9 @@
 import Head from "next/head";
 import Link from "next/link";
-import {motion, AnimatePresence} from "framer-motion";
+import {motion, AnimatePresence} from "motion/react";
 import {cn, scrollTo} from "@/lib/utils";
 import {useState, useEffect} from "react";
 import Footer from "@/components/Footer";
-import {useRouter} from "next/router";
 import Preloader from "@/components/Preloader";
 import styles from "@/styles/Container.module.css";
 
@@ -48,7 +47,7 @@ const navLinks = [
 function handleClick(e: React.MouseEvent<HTMLAnchorElement, MouseEvent>) {
     const href = e.currentTarget.getAttribute("href");
 
-    if (href && href.startsWith("#")) {
+    if (href?.startsWith("#")) {
         e.preventDefault();
         const section = document.querySelector(href);
         scrollTo(section);
@@ -82,7 +81,6 @@ export default function Container(props: ContainerProps) {
     const [isLoading, setIsLoading] = useState<boolean>(true);
 
     const {children, ...customMeta} = props;
-    const router = useRouter();
     const meta = {
         title: "Aprxty",
         description: `Mobile Dev Engineer with FLutter and Kotlin.`,

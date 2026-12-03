@@ -16,14 +16,8 @@ import Link from "next/link";
 import {cn, scrollTo} from "@/lib/utils";
 import Image from "next/image";
 import {Card, CardContent, CardHeader, CardTitle} from "@/components/ui/card";
-import {
-    Carousel,
-    CarouselContent,
-    CarouselItem,
-    type CarouselApi,
-} from "@/components/ui/carousel";
 import VanillaTilt from "vanilla-tilt";
-import {motion} from "framer-motion";
+import {motion} from "motion/react";
 
 
 const projects = [
@@ -190,22 +184,11 @@ const gameProject = [
 export default function Home() {
     const refScrollContainer = useRef(null);
     const [isScrolled, setIsScrolled] = useState<boolean>(false);
-    const [carouselApi, setCarouselApi] = useState<CarouselApi | null>(null);
-    const [current, setCurrent] = useState<number>(0);
-    const [count, setCount] = useState<number>(0);
 
     // handle scroll
     useEffect(() => {
         const sections = document.querySelectorAll("section");
         const navLinks = document.querySelectorAll(".nav-link");
-
-        async function getLocomotive() {
-            const Locomotive = (await import("locomotive-scroll")).default;
-            new Locomotive({
-                el: refScrollContainer.current ?? new HTMLElement(),
-                smooth: true,
-            });
-        }
 
         function handleScroll() {
             let current = "";
@@ -228,24 +211,12 @@ export default function Home() {
             });
         }
 
-        void getLocomotive();
         window.addEventListener("scroll", handleScroll);
 
         return () => {
             window.removeEventListener("scroll", handleScroll);
         };
     }, []);
-
-    useEffect(() => {
-        if (!carouselApi) return;
-
-        setCount(carouselApi.scrollSnapList().length);
-        setCurrent(carouselApi.selectedScrollSnap() + 1);
-
-        carouselApi.on("select", () => {
-            setCurrent(carouselApi.selectedScrollSnap() + 1);
-        });
-    }, [carouselApi]);
 
     // card hover effect
     useEffect(() => {
@@ -441,7 +412,6 @@ export default function Home() {
                         </h2>
                         <p className="mt-1.5 text-base tracking-tight text-muted-foreground xl:text-lg">
                             I&apos;ve worked on a variety of jobs, from :
-                            {/* eslint-disable-next-line react/jsx-no-comment-textnodes */}
                         </p>
                         <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-2">
                             {experiences.map((experience, index) => (
@@ -492,10 +462,9 @@ export default function Home() {
                         </p>
 
                         <div className="mt-14">
-                            <Carousel setApi={setCarouselApi} className="w-full">
-                                <CarouselContent className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                                                            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
                                     {projects.map((project) => (
-                                        <CarouselItem key={project.title} className="flex justify-center">
+                                        <div key={project.title} className="flex justify-center">
                                             <Card id="tilt" className="w-full max-w-xs h-auto">
                                                 <CardHeader className="p-0">
                                                     <Link href={project.href} target="_blank" passHref>
@@ -526,10 +495,9 @@ export default function Home() {
                                                     </CardTitle>
                                                 </CardContent>
                                             </Card>
-                                        </CarouselItem>
+                                        </div>
                                     ))}
-                                </CarouselContent>
-                            </Carousel>
+                                </div>
                         </div>
                     </div>
                 </section>
@@ -568,9 +536,11 @@ export default function Home() {
                                     href={game.href}
                                     className="group block relative overflow-hidden rounded-lg shadow-lg transition transform hover:scale-105"
                                 >
-                                    <img
+                                    <Image
                                         src={game.image}
                                         alt={game.title}
+                                        width={600}
+                                        height={300}
                                         className="w-full h-48 object-cover"
                                     />
                                     <div
