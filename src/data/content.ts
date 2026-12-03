@@ -357,6 +357,24 @@ export const experiences: Experience[] = [
       "Researched competitor products to define unique value, reviewed the UI/UX of the product, and created flow designs and stories for social media.",
     tech: ["UI/UX"],
   },
+  {
+    companyName: "Amazon Web Services (AWS)",
+    jobType: "Internship",
+    jobTitle: "IoT Engineer",
+    duration: "Oct 2019",
+    description:
+      "Worked on machine learning and AI for IoT use cases, building a reinforcement learning prototype that runs on an IoT device.",
+    tech: ["IoT", "Machine Learning", "Reinforcement Learning"],
+  },
+  {
+    companyName: "Bank Indonesia",
+    jobType: "Internship",
+    jobTitle: "Tech Analyst",
+    duration: "Jan 2019 - Feb 2019",
+    description:
+      "Researched emerging technologies at the Central Bank of Indonesia and analyzed their impact on the micro and macro economy in Indonesia.",
+    tech: ["Research"],
+  },
 ];
 
 export const workProjects: Project[] = [
@@ -731,10 +749,11 @@ export const services: Service[] = [
   },
 ];
 
+// Internships are listed in the log but not counted as years of experience.
 export const careerStartYear = Math.min(
-  ...experiences.flatMap((e) =>
-    (e.duration.match(/\b20\d\d\b/g) ?? []).map(Number),
-  ),
+  ...experiences
+    .filter((e) => e.jobType !== "Internship")
+    .flatMap((e) => (e.duration.match(/\b20\d\d\b/g) ?? []).map(Number)),
 );
 
 export function yearsActive(now: Date = new Date()): number {

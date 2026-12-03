@@ -1,14 +1,15 @@
 import NextLink from "next/link";
 import Container from "@/components/Container";
-import { ExperienceLog } from "@/components/chapters/Experience";
+import {
+  ExperienceLog,
+  experienceGroups,
+  experienceSummary,
+} from "@/components/chapters/Experience";
 import { DecodeIn } from "@/components/motion/DecodeIn";
 import { DecodeText } from "@/components/motion/DecodeText";
 import { RevealText } from "@/components/motion/RevealText";
 import { RollLabel } from "@/components/motion/RollLabel";
 import { Button } from "@/components/ui/button";
-import { careerStartYear, experiences } from "@/data/content";
-
-const pad2 = (n: number) => String(n).padStart(2, "0");
 
 export default function ExperiencePage() {
   return (
@@ -38,7 +39,7 @@ export default function ExperiencePage() {
             className="bg-primary h-1.5 w-1.5 shrink-0"
           />
           <DecodeText
-            text={`LOG // ${pad2(experiences.length)} ENTRIES SINCE ${careerStartYear}`}
+            text={`LOG // ${experienceSummary}`}
             className="hud-label text-foreground/85"
           />
         </div>
@@ -52,13 +53,13 @@ export default function ExperiencePage() {
         />
 
         <p className="text-muted-foreground mt-6 mb-10 max-w-xl text-sm leading-relaxed md:text-base">
-          Every role since {careerStartYear}: startups, mid-sized engineering
-          teams and freelance work. Open a row for what I built there.
+          Every role and internship: startups, mid-sized engineering teams and
+          freelance work. Open a row for what I built there.
         </p>
 
         <h2 className="sr-only">All roles</h2>
         <DecodeIn>
-          <ExperienceLog entries={experiences} />
+          <ExperienceLog groups={experienceGroups} />
         </DecodeIn>
       </section>
     </Container>
