@@ -127,3 +127,31 @@ export function SmoothScrollProvider({ children }: { children: ReactNode }) {
 export function useSmoothScroll(): SmoothScrollContextValue {
   return useContext(SmoothScrollContext);
 }
+
+/**
+ * Runs a layout change (e.g. SHOW LESS) and then scrolls so `anchor` stays where it was on screen,
+ * instead of leaving the reader far below the collapsed content.
+ */
+export function useScrollAnchor() {
+  const { lenis } = useSmoothScroll();
+  return useCallback(
+    (anchor: HTMLElement | null, change: () => void) => {
+      const before = anchor?.getBoundingClientRect().top;
+      change();
+      if (!anchor || before === undefined) return;
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          const delta = anchor.getBoundingClientRect().top - before;
+          if (Math.abs(delta) < 1) return;
+          const target = window.scrollY + delta;
+          if (lenis) {
+            lenis.scrollTo(target, { immediate: true });
+          } else {
+            window.scrollTo({ top: target, behavior: "instant" });
+          }
+        });
+      });
+    },
+    [lenis],
+  );
+}

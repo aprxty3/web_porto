@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useReducedMotion } from "motion/react";
 import * as m from "motion/react-m";
 import { careerStartYear, experiences } from "@/data/content";
@@ -13,6 +13,7 @@ import { Button } from "@/components/ui/button";
 import { DecodeText } from "@/components/motion/DecodeText";
 import { RevealText } from "@/components/motion/RevealText";
 import { RollLabel } from "@/components/motion/RollLabel";
+import { useScrollAnchor } from "@/components/providers/SmoothScroll";
 
 const INITIAL_VISIBLE_EXPERIENCES = 4;
 const REVEAL_EASE = [0.22, 1, 0.36, 1] as const;
@@ -29,6 +30,8 @@ const archivedCompanies = Array.from(
 
 export function Experience() {
   const [showAll, setShowAll] = useState(false);
+  const showAllRef = useRef<HTMLButtonElement>(null);
+  const keepAnchored = useScrollAnchor();
   const reducedMotion = useReducedMotion();
 
   const visibleExperiences = showAll
@@ -221,8 +224,13 @@ export function Experience() {
             <Button
               type="button"
               variant="outline"
+              ref={showAllRef}
               aria-expanded={showAll}
-              onClick={() => setShowAll((prev) => !prev)}
+              onClick={() =>
+                showAll
+                  ? keepAnchored(showAllRef.current, () => setShowAll(false))
+                  : setShowAll(true)
+              }
               className="group h-11 w-full shrink-0 rounded-[2px] border-line bg-transparent px-6 hud-label font-normal text-foreground hover:border-primary/60 hover:bg-surface hover:text-foreground sm:w-auto"
             >
               <RollLabel
