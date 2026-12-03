@@ -12,6 +12,7 @@ import {
 import * as m from "motion/react-m";
 import { stackCategories, stackMarquee } from "@/data/content";
 import { cn } from "@/lib/utils";
+import { DecodeIn } from "@/components/motion/DecodeIn";
 import { ScrambleText } from "@/components/motion/ScrambleText";
 import { DecodeText } from "@/components/motion/DecodeText";
 
@@ -137,7 +138,10 @@ export function Stack() {
     >
       <div className="mx-auto w-full px-6 sm:px-10 md:px-14 lg:px-16">
         <div className="inline-flex items-center gap-2.5">
-          <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 bg-primary" />
+          <span
+            aria-hidden="true"
+            className="bg-primary h-1.5 w-1.5 shrink-0"
+          />
           <DecodeText
             text="06 // DAILY DRIVERS"
             className="hud-label text-muted-foreground"
@@ -164,18 +168,18 @@ export function Stack() {
 
       {/* Category matrix */}
       <div className="mx-auto mt-14 w-full px-6 sm:px-10 md:mt-20 md:px-14 lg:px-16">
-        <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-0 lg:gap-y-10">
+        <DecodeIn className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-0 lg:gap-y-10">
           {stackCategories.map((category) => (
             <div
               key={category.code}
-              className="border-l border-line pl-5 lg:px-6"
+              className="border-line border-l pl-5 lg:px-6"
             >
               <h3 className="hud-label text-[11px]">
                 <span className="text-primary">{category.code}</span>{" "}
                 <span className="text-foreground">{category.name}</span>
               </h3>
 
-              <ul className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-2 font-mono text-[11.5px] leading-relaxed tracking-[0.06em] text-muted-foreground uppercase">
+              <ul className="text-muted-foreground mt-4 flex flex-wrap items-center gap-x-2 gap-y-2 font-mono text-[11.5px] leading-relaxed tracking-[0.06em] uppercase">
                 {category.items.map((item, idx) => (
                   <li key={item} className="inline-flex items-center gap-2">
                     <ScrambleText text={item} />
@@ -192,7 +196,7 @@ export function Stack() {
               </ul>
             </div>
           ))}
-        </div>
+        </DecodeIn>
       </div>
     </section>
   );

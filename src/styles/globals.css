@@ -213,3 +213,11 @@
     display: none;
   }
 }
+
+/* ascii-reveal theme: accent cursor, mono glyphs, page surface behind images. */
+:root {
+  --ascii-accent: #9b87f5;
+  --ascii-flash: #9b87f5;
+  --ascii-font: var(--font-mono);
+  --ascii-surface: #0e0c14;
+}
