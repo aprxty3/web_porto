@@ -37,7 +37,7 @@ export function SoundToggle({ inverted = false }: SoundToggleProps) {
       aria-pressed={isOn}
       onClick={handleClick}
       className={cn(
-        "inline-flex min-h-11 items-center gap-2 rounded-[2px] border px-2.5 py-1.5 hud-label text-[10.5px] transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring md:min-h-8 md:px-3",
+        "inline-flex min-h-11 shrink-0 items-center gap-2 whitespace-nowrap rounded-[2px] border px-2.5 py-1.5 hud-label text-[10.5px] transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring md:min-h-8 md:px-3",
         inverted
           ? isOn
             ? "border-inverted-foreground/35 bg-inverted-foreground/5 text-inverted-foreground hover:border-inverted-foreground/60"

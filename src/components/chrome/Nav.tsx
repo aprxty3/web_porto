@@ -42,12 +42,13 @@ export function Nav({ activeChapter, inverted = false, right }: NavProps) {
           : "border-line bg-background/80 text-foreground",
       )}
     >
-      <div className="flex h-full items-center justify-between px-4 sm:px-6 md:px-5 lg:px-8">
+      {/* Equal side columns keep the links centred on the viewport regardless of side widths. */}
+      <div className="flex h-full items-center justify-between px-4 sm:px-6 md:grid md:grid-cols-[1fr_auto_1fr] md:gap-4 md:px-5 lg:px-8">
         <a
           href="#identity"
           onClick={(e) => handleAnchorClick(e, "identity")}
           className={cn(
-            "inline-flex min-h-11 min-w-11 items-center font-display text-lg font-semibold tracking-tight transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring",
+            "inline-flex min-h-11 min-w-11 items-center justify-self-start font-display text-lg font-semibold tracking-tight transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring",
             inverted ? "text-inverted-foreground" : "text-foreground",
           )}
         >
@@ -85,7 +86,7 @@ export function Nav({ activeChapter, inverted = false, right }: NavProps) {
         </nav>
 
         {/* Desktop right area */}
-        <div className="hidden items-center gap-3 md:flex lg:gap-6">
+        <div className="hidden items-center justify-self-end gap-3 md:flex lg:gap-6">
           {right}
           <span
             className={cn(
@@ -97,7 +98,8 @@ export function Nav({ activeChapter, inverted = false, right }: NavProps) {
               aria-hidden="true"
               className="h-1.5 w-1.5 rounded-full bg-primary"
             />
-            AVAILABLE FOR WORK
+            <span className="lg:hidden">AVAILABLE</span>
+            <span className="max-lg:hidden">AVAILABLE FOR WORK</span>
           </span>
         </div>
 
