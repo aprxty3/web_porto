@@ -88,7 +88,7 @@ export const experiences: Experience[] = [
       "Led the migration of the Juber PPOB app from React Native to Flutter with DDD Clean Architecture. Integrated Firebase Auth, FCM and Remote Config, and improved rendering while reducing APK size and memory use.",
   },
   {
-    companyName: "Checkervisor (PT. Kiely Inovasi Pratama)",
+    companyName: "PT. Kiely Inovasi Pratama",
     jobType: "Freelance",
     jobTitle: "Mobile Application Developer",
     duration: "Feb 2024 - May 2024",
@@ -155,13 +155,14 @@ export const experiences: Experience[] = [
 
 export const workProjects: Project[] = [
   {
-    title: "MLX Fine-Tune Studio (Project Dexter)",
+    title: "Project Dexter",
     company: DSI,
     description:
-      "Distributed orchestration for fine-tuning LLMs on Apple Silicon (Mac Mini M-series) clusters with Apple MLX, coordinated from a Linux controller over Server-Sent Events. The pipeline covers dataset ETL, Hugging Face safetensors pulls, QLoRA fine-tuning, weight fusion, GGUF 4/8-bit quantization and Ollama benchmarking. Hardened with SSRF and DNS rebinding defense via socket pinning, fail-fast startup validation and short-lived presigned MinIO/S3 URLs. Cut training cost by over 75% versus cloud GPUs.",
-    tech: ["Go 1.25", "Python 3.11", "Apple MLX", "SSE", "MinIO/S3", "Ollama"],
-    image: "/assets/mlx_fine_tune_studio.webp",
-    links: [],
+      "Training and fine-tuning framework for LLM, vision and multi-modal models, in active development. Runs on PyTorch and Apple MLX with LoRA, QLoRA and reinforcement learning, packs samples for faster training, quantizes to 4/8-bit with GGUF export, and ships a FastAPI and React dashboard.",
+    tech: ["Python", "PyTorch", "Apple MLX", "Go", "FastAPI", "React"],
+    image: "/assets/project_dexter.webp",
+    status: "In development",
+    links: [{ label: "Dashboard", href: "https://dexter.torcons.ai/" }],
   },
   {
     title: "AICare Marketplace API",
@@ -234,6 +235,7 @@ export const workProjects: Project[] = [
     tech: ["Flutter", "Android", "iOS"],
     image: "/assets/checkvisor.webp",
     links: [
+      { label: "Website", href: "https://checkervisor.id/" },
       {
         label: "Play Store",
         href: "https://play.google.com/store/apps/details?id=com.checkervisor.app",
@@ -247,7 +249,7 @@ export const workProjects: Project[] = [
       "Migrated from React Native to Flutter with DDD Clean Architecture, using about 40% less memory with a smaller APK.",
     tech: ["Flutter", "DDD", "Firebase Auth", "FCM", "Remote Config"],
     image: "/assets/juber_ppob.webp",
-    links: [],
+    links: [{ label: "Website", href: "https://juber.co.id/juber/" }],
   },  {
     title: "Muslim Fasting",
     company: "Muslim Fasting",
@@ -255,7 +257,16 @@ export const workProjects: Project[] = [
       "Flutter app for Android and iOS to plan Muslim fasting: schedule calendar, donations, onboarding and user profile.",
     tech: ["Flutter", "Dart", "table_calendar"],
     image: "/assets/muslim_fasting.webp",
-    links: [],
+    links: [
+      {
+        label: "Play Store",
+        href: "https://play.google.com/store/apps/details?id=com.muslim.fasting",
+      },
+      {
+        label: "App Store",
+        href: "https://apps.apple.com/id/app/muslim-fasting-tracker-alarm/id6504528287",
+      },
+    ],
   },
 
   {
@@ -287,14 +298,6 @@ export const personalProjects: Project[] = [
     status: "In progress",
     image: "/assets/rotaria.webp",
     links: [{ label: "GitHub", href: "https://github.com/aprxty3/project-baca" }],
-  },
-  {
-    title: "Craft Anything",
-    description: "Understand how any software works, and craft your own.",
-    tech: ["Rust"],
-    status: "In progress",
-    image: "/assets/craft_anything.webp",
-    links: [{ label: "GitHub", href: "https://github.com/aprxty3/craft-anything" }],
   },
   {
     title: "OpenWar",
@@ -346,16 +349,6 @@ export const personalProjects: Project[] = [
     links: [],
   },
   {
-    title: "Self-Improving Agent Skills",
-    description:
-      "Three-agent pipeline (Executor, Analyst, Mutator) on Google ADK and Gemini that optimizes agent skill prompts, streamed over SSE.",
-    tech: ["Google ADK", "Gemini", "FastAPI", "Next.js 15", "SSE"],
-    image: "/assets/self_improving_agent_skills.webp",
-    links: [
-      { label: "GitHub", href: "https://github.com/aprxty3/self-improving-agent-skills" },
-    ],
-  },
-  {
     title: "Cinema Booking Backend",
     description:
       "Cinema booking API with a 4-layer DDD structure, atomic seat reservation and conflict detection.",
@@ -369,13 +362,6 @@ export const personalProjects: Project[] = [
     tech: ["Go 1.25", "PostgreSQL", "Clean Architecture", "Swagger"],
     image: "/assets/product_service_api.webp",
     links: [{ label: "GitHub", href: "https://github.com/aprxty3/test-code-bit-group" }],
-  },
-  {
-    title: "GetX DDD Modular Boilerplate",
-    description: "Flutter boilerplate using GetX with a DDD modular structure.",
-    tech: ["Flutter", "GetX", "DDD"],
-    image: "/assets/getx_ddd_boilerplate.webp",
-    links: [{ label: "GitHub", href: "https://github.com/aprxty3/getx_with_ddd_modular" }],
   },
   {
     title: "Realtime Shooting Game",
