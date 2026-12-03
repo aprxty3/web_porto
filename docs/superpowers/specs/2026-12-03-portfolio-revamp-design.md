@@ -239,3 +239,13 @@ These replace the matching rules above.
   cards scatter; hovering the project index shows a screenshot that trails the pointer; titles,
   tags and stack items re-decode on hover with a tick; a cursor spotlight reveals a background grid.
 - Stack data comes from the owner's repositories; evidence in `docs/revamp/stack-evidence.md`.
+- Boot screen (revision 2): no spoken greetings. Before the tap the screen animates on its own
+  (greetings cycle, log lines type in, matrix rain on the edges, blinking standby caret); the
+  "LET'S START" tap plays the chime and also asks iOS for motion access for the hero tilt.
+- Hero on phones and tablets: 8 cards in two rows, steered by device tilt or drag with an idle
+  sway, and each card spins with a tick when tapped.
+- Projects and Stack decode in through ascii-reveal (terminal preset) as they scroll into view.
+- Long sections on small screens (progressive disclosure): the home page shows a selection and
+  `/projects` holds the full archive (tabs, hash-addressable). Work shows the two featured
+  projects on phones, 4 grid cards on tablets and 6 on desktop, then VIEW ALL PROJECTS.
+  Services and Stack show 2 items on phones and 4 on tablets with SHOW ALL; desktop shows all.
