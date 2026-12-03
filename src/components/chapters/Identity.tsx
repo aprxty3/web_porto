@@ -1,3 +1,4 @@
+import { useRef } from "react";
 import { heroStack, heroTagline } from "@/data/content";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -5,8 +6,10 @@ import { DecodeText } from "@/components/motion/DecodeText";
 import { RevealText } from "@/components/motion/RevealText";
 import { RollLabel } from "@/components/motion/RollLabel";
 import { useSmoothScroll } from "@/components/providers/SmoothScroll";
+import { HeroScene } from "@/components/scene/HeroScene";
 
 export function Identity() {
+  const sectionRef = useRef<HTMLElement>(null);
   const { scrollToId } = useSmoothScroll();
 
   function handleScrollLink(
@@ -19,16 +22,19 @@ export function Identity() {
 
   return (
     <section
+      ref={sectionRef}
       id="identity"
       aria-labelledby="identity-heading"
-      className="relative flex min-h-svh flex-col justify-between overflow-x-clip pt-20 pb-16 md:pt-24 md:pb-20"
+      className="relative flex min-h-svh flex-col justify-between overflow-x-clip pt-20 pb-16 md:pt-28 md:pb-16"
     >
-      {/* Reserved 3D scene slot (filled in Task 6); positioned above hero text on mobile so nothing overlaps */}
+      {/* Mobile stacks the scene slot above hero copy; desktop layers it behind the text in clear zones */}
       <div
         data-hero-scene
         aria-hidden="true"
-        className="relative z-0 h-[150px] w-full shrink-0 sm:h-[180px] md:pointer-events-none md:absolute md:inset-0 md:h-auto"
-      />
+        className="relative z-0 h-[210px] w-full shrink-0 sm:h-[225px] md:pointer-events-none md:absolute md:inset-0 md:h-auto"
+      >
+        <HeroScene eventSourceRef={sectionRef} />
+      </div>
 
       <div className="relative z-10 mx-auto flex w-full flex-1 flex-col justify-center px-6 sm:px-10 md:px-14 lg:px-16">
         <div className="flex items-center justify-between gap-4 md:justify-start">

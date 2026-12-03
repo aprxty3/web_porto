@@ -19,6 +19,8 @@ import { Cursor } from "@/components/chrome/Cursor";
 import { useActiveChapter } from "@/components/chrome/useActiveChapter";
 import { shouldSkipBoot } from "@/lib/boot";
 import { CHAPTERS } from "@/lib/chapters";
+import { canRunHeroScene, readDeviceEnv } from "@/lib/device";
+import { preloadHeroScene } from "@/components/scene/HeroScene";
 import { cn } from "@/lib/utils";
 
 type ContainerProps = {
@@ -58,7 +60,13 @@ function createBootReadiness(): Promise<unknown>[] {
           window.addEventListener("load", () => resolve(), { once: true });
         });
 
-  return [fontsReady, windowLoaded];
+  const checks: Promise<unknown>[] = [fontsReady, windowLoaded];
+
+  if (canRunHeroScene(readDeviceEnv())) {
+    checks.push(preloadHeroScene());
+  }
+
+  return checks;
 }
 
 function ChromeShell({

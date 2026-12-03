@@ -279,7 +279,10 @@ export function BootLoader({ onEnter, readiness }: BootLoaderProps) {
       id: "runtime",
       ok: runtimeReady || isComplete,
       visible: progress >= 48,
-      text: "RUNTIME // DOCUMENT READY · SCENE STANDBY",
+      text:
+        runtimeReady || isComplete
+          ? "RUNTIME // DOCUMENT READY · HERO SCENE READY"
+          : "RUNTIME // DOCUMENT READY · HERO SCENE LOADING",
     },
     {
       id: "audio",
