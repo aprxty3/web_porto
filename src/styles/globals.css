@@ -120,7 +120,7 @@
     }
   }
   body {
-    @apply bg-background text-foreground cursor-wait;
+    @apply bg-background text-foreground;
   }
   section {
     scroll-margin-top: 60px;
