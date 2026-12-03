@@ -26,7 +26,9 @@ import { RollLabel } from "@/components/motion/RollLabel";
 import { useSmoothScroll } from "@/components/providers/SmoothScroll";
 import { useSound } from "@/components/providers/SoundProvider";
 
-const INITIAL_VISIBLE_GRID_WORK = 6;
+// Collapsed card grids show 6 cards on 3-column desktop and 4 on 2-column tablet / 1-column mobile.
+const GRID_COLLAPSED_DESKTOP = 6;
+const GRID_COLLAPSED_COMPACT = 4;
 const INDEX_STRIP_COUNT = 6;
 const REVEAL_EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -83,13 +85,13 @@ function FeaturedWorkBlock({
     <article
       id={workItemId(workIndex)}
       data-work-index={workIndex}
-      className="scroll-mt-24 grid grid-cols-1 items-center gap-7 border-b border-line py-8 sm:py-10 lg:grid-cols-12 lg:gap-12 lg:py-14"
+      className="scroll-mt-24 grid grid-cols-1 items-center gap-7 border-b border-line py-8 sm:py-10 md:grid-cols-12 md:gap-8 lg:gap-12 lg:py-14"
     >
-      {/* Figure column: always first on mobile, alternates on desktop */}
+      {/* Figure column: first on mobile, alternates from tablet up */}
       <div
         className={cn(
-          "order-1 lg:col-span-7",
-          reversed ? "lg:order-1" : "lg:order-2",
+          "order-1 md:col-span-7",
+          reversed ? "md:order-1" : "md:order-2",
         )}
       >
         <div className="mb-2.5 flex items-center justify-between gap-4">
@@ -115,7 +117,7 @@ function FeaturedWorkBlock({
                   src={project.image}
                   alt={`${project.title} preview`}
                   fill
-                  sizes="(max-width: 1024px) 100vw, 58vw"
+                  sizes="(max-width: 767px) 100vw, 58vw"
                   className="object-cover object-top"
                 />
               </m.div>
@@ -131,8 +133,8 @@ function FeaturedWorkBlock({
       {/* Metadata & copy column */}
       <div
         className={cn(
-          "order-2 flex flex-col lg:col-span-5",
-          reversed ? "lg:order-2" : "lg:order-1",
+          "order-2 flex flex-col md:col-span-5",
+          reversed ? "md:order-2" : "md:order-1",
         )}
       >
         <div className="flex flex-wrap items-center gap-2.5 hud-label text-[11px]">
@@ -224,18 +226,85 @@ function FeaturedWorkBlock({
   );
 }
 
+function collapsedCardClass(index: number, expanded: boolean) {
+  return !expanded && index >= GRID_COLLAPSED_COMPACT ? "max-lg:hidden" : undefined;
+}
+
+function CountByBreakpoint({ compact, desktop }: { compact: number; desktop: number }) {
+  return (
+    <>
+      <span className="lg:hidden">{pad2(compact)}</span>
+      <span className="max-lg:hidden">{pad2(desktop)}</span>
+    </>
+  );
+}
+
+function GridToggle({
+  total,
+  noun,
+  buttonLabel,
+  expanded,
+  onToggle,
+}: {
+  total: number;
+  noun: string;
+  buttonLabel: string;
+  expanded: boolean;
+  onToggle: () => void;
+}) {
+  if (total <= GRID_COLLAPSED_COMPACT) return null;
+
+  return (
+    <div
+      className={cn(
+        "mt-7 flex flex-col gap-4 border-t border-line pt-6 sm:flex-row sm:items-center sm:justify-between",
+        total <= GRID_COLLAPSED_DESKTOP && "lg:hidden",
+      )}
+    >
+      <p className="hud-label text-[10px] leading-relaxed text-muted-foreground md:text-[11px]">
+        {expanded ? (
+          <>
+            SHOWING ALL {pad2(total)} {noun}
+          </>
+        ) : (
+          <>
+            +{" "}
+            <CountByBreakpoint
+              compact={total - GRID_COLLAPSED_COMPACT}
+              desktop={Math.max(0, total - GRID_COLLAPSED_DESKTOP)}
+            />{" "}
+            MORE {noun}
+          </>
+        )}
+      </p>
+
+      <Button
+        type="button"
+        variant="outline"
+        aria-expanded={expanded}
+        onClick={onToggle}
+        className="group h-11 w-full shrink-0 rounded-[2px] border-line bg-transparent px-6 hud-label font-normal text-foreground hover:border-primary/60 hover:bg-surface hover:text-foreground sm:w-auto"
+      >
+        <RollLabel text={expanded ? "SHOW LESS" : buttonLabel} />
+      </Button>
+    </div>
+  );
+}
+
 function ProjectCard({
   item,
   indexLabel,
   showTech = true,
   id,
   workIndex,
+  className,
 }: {
   item: CardItem;
   indexLabel: string;
   showTech?: boolean;
   id?: string;
   workIndex?: number;
+  className?: string;
 }) {
   const primary = primaryLink(item);
   const caption = linkCaption(item);
@@ -245,7 +314,10 @@ function ProjectCard({
     <Card
       id={id}
       data-work-index={workIndex}
-      className="group scroll-mt-24 flex h-full flex-col overflow-hidden rounded-[2px] border-line bg-surface/65 shadow-none transition-colors hover:border-primary/45"
+      className={cn(
+        "group scroll-mt-24 flex h-full flex-col overflow-hidden rounded-[2px] border-line bg-surface/65 shadow-none transition-colors hover:border-primary/45",
+        className,
+      )}
     >
       <div className="flex items-center justify-between gap-2 px-4 py-2.5 hud-label text-[10px]">
         <span className="text-muted-foreground">{indexLabel}</span>
@@ -342,6 +414,7 @@ export function Work() {
   const [activeTab, setActiveTab] = useState("work");
   const [hasSwitchedTab, setHasSwitchedTab] = useState(false);
   const [showAllWork, setShowAllWork] = useState(false);
+  const [showAllPersonal, setShowAllPersonal] = useState(false);
   const [activeWorkIndex, setActiveWorkIndex] = useState(0);
   const sectionRef = useRef<HTMLElement>(null);
   const reducedMotion = useReducedMotion();
@@ -350,8 +423,10 @@ export function Work() {
 
   const visibleRestWork = showAllWork
     ? REST_WORK_PROJECTS
-    : REST_WORK_PROJECTS.slice(0, INITIAL_VISIBLE_GRID_WORK);
-  const hiddenRestWork = REST_WORK_PROJECTS.slice(INITIAL_VISIBLE_GRID_WORK);
+    : REST_WORK_PROJECTS.slice(0, GRID_COLLAPSED_DESKTOP);
+  const visiblePersonal = showAllPersonal
+    ? personalProjects
+    : personalProjects.slice(0, GRID_COLLAPSED_DESKTOP);
 
   useEffect(() => {
     if (activeTab !== "work") return;
@@ -396,7 +471,8 @@ export function Work() {
   function handleIndexClick(targetIndex: number) {
     const id = workItemId(targetIndex);
     const element = document.getElementById(id);
-    if (element) {
+    // offsetParent is null when the card is hidden by the compact (tablet/mobile) collapse.
+    if (element && element.offsetParent !== null) {
       scrollToId(id);
       return;
     }
@@ -504,7 +580,8 @@ export function Work() {
                 aria-label="Work project index"
                 className="hidden items-center justify-between gap-4 border-y border-line py-3.5 md:flex"
               >
-                <div className="flex min-w-0 flex-1 items-center justify-between gap-4 pr-4 lg:gap-6 lg:pr-8">
+                {/* Three columns on tablet so titles are not truncated to a letter; one row on desktop. */}
+                <div className="grid min-w-0 flex-1 grid-cols-3 gap-x-4 gap-y-1 pr-4 lg:flex lg:items-center lg:justify-between lg:gap-6 lg:pr-8">
                   {INDEX_STRIP_ITEMS.map((project, index) => {
                     const isActive = activeWorkIndex === index;
                     return (
@@ -580,8 +657,16 @@ export function Work() {
                     </span>
                   </div>
                   <span className="hud-label text-[10px] text-muted-foreground">
-                    SHOWING {pad2(visibleRestWork.length)} OF{" "}
-                    {pad2(REST_WORK_PROJECTS.length)} REMAINING
+                    SHOWING{" "}
+                    {showAllWork ? (
+                      pad2(REST_WORK_PROJECTS.length)
+                    ) : (
+                      <CountByBreakpoint
+                        compact={Math.min(GRID_COLLAPSED_COMPACT, REST_WORK_PROJECTS.length)}
+                        desktop={Math.min(GRID_COLLAPSED_DESKTOP, REST_WORK_PROJECTS.length)}
+                      />
+                    )}{" "}
+                    OF {pad2(REST_WORK_PROJECTS.length)} REMAINING
                   </span>
                 </div>
 
@@ -589,7 +674,7 @@ export function Work() {
                   {visibleRestWork.map((project, idx) => {
                     const workIndex =
                       WORK_INDEX_BY_TITLE.get(project.title) ?? idx;
-                    const isExtra = idx >= INITIAL_VISIBLE_GRID_WORK;
+                    const isExtra = idx >= GRID_COLLAPSED_DESKTOP;
                     const card = (
                       <ProjectCard
                         key={project.title}
@@ -597,6 +682,7 @@ export function Work() {
                         workIndex={workIndex}
                         item={project}
                         indexLabel={`${pad2(workIndex + 1)} / ${pad2(workProjects.length)}`}
+                        className={collapsedCardClass(idx, showAllWork)}
                       />
                     );
 
@@ -604,7 +690,7 @@ export function Work() {
                       return card;
                     }
 
-                    const staggerIdx = idx - INITIAL_VISIBLE_GRID_WORK;
+                    const staggerIdx = idx - GRID_COLLAPSED_DESKTOP;
                     return (
                       <m.div
                         key={`extra-${project.title}`}
@@ -633,38 +719,13 @@ export function Work() {
                   })}
                 </div>
 
-                {hiddenRestWork.length > 0 && (
-                  <div className="mt-7 flex flex-col gap-4 border-t border-line pt-6 sm:flex-row sm:items-center sm:justify-between">
-                    <p className="hud-label text-[10px] leading-relaxed text-muted-foreground md:text-[11px]">
-                      {showAllWork ? (
-                        <>SHOWING ALL {workProjects.length} WORK PROJECTS</>
-                      ) : (
-                        <>
-                          + {pad2(hiddenRestWork.length)} MORE WORK PROJECTS ·{" "}
-                          {hiddenRestWork
-                            .map((project) => project.title.toUpperCase())
-                            .join(" · ")}
-                        </>
-                      )}
-                    </p>
-
-                    <Button
-                      type="button"
-                      variant="outline"
-                      aria-expanded={showAllWork}
-                      onClick={() => setShowAllWork((prev) => !prev)}
-                      className="group h-11 w-full shrink-0 rounded-[2px] border-line bg-transparent px-6 hud-label font-normal text-foreground hover:border-primary/60 hover:bg-surface hover:text-foreground sm:w-auto"
-                    >
-                      <RollLabel
-                        text={
-                          showAllWork
-                            ? "SHOW LESS"
-                            : `SHOW ALL WORK (${workProjects.length})`
-                        }
-                      />
-                    </Button>
-                  </div>
-                )}
+                <GridToggle
+                  total={REST_WORK_PROJECTS.length}
+                  noun="WORK PROJECTS"
+                  buttonLabel={`SHOW ALL WORK (${workProjects.length})`}
+                  expanded={showAllWork}
+                  onToggle={() => setShowAllWork((prev) => !prev)}
+                />
               </div>
             </m.div>
           </TabsContent>
@@ -694,14 +755,23 @@ export function Work() {
               </div>
 
               <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
-                {personalProjects.map((project, index) => (
+                {visiblePersonal.map((project, index) => (
                   <ProjectCard
                     key={project.title}
                     item={project}
                     indexLabel={`${pad2(index + 1)} / ${pad2(personalProjects.length)}`}
+                    className={collapsedCardClass(index, showAllPersonal)}
                   />
                 ))}
               </div>
+
+              <GridToggle
+                total={personalProjects.length}
+                noun="PROJECTS"
+                buttonLabel={`SHOW ALL PROJECTS (${personalProjects.length})`}
+                expanded={showAllPersonal}
+                onToggle={() => setShowAllPersonal((prev) => !prev)}
+              />
             </m.div>
           </TabsContent>
 
