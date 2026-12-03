@@ -332,13 +332,8 @@ export function BootLoader({ onEnter, readiness }: BootLoaderProps) {
         </svg>
       )}
 
-      {/* Inset HUD frame that draws in */}
-      <m.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: reducedMotion ? 0.2 : 0.45, ease: REVEAL_EASE }}
-        className="relative m-2.5 flex flex-1 flex-col justify-between border border-line md:m-4"
-      >
+      {/* Visible in the server HTML: a JS-driven fade-in would hold the first paint until hydration. */}
+      <div className="relative m-2.5 flex flex-1 flex-col justify-between border border-line md:m-4">
         <BootCrosshair className="top-0 left-0" />
         <BootCrosshair className="top-0 left-full" />
         <BootCrosshair className="top-full left-0" />
@@ -390,7 +385,8 @@ export function BootLoader({ onEnter, readiness }: BootLoaderProps) {
                   key={entry.id}
                   className={cn(
                     "flex items-baseline gap-3 transition-opacity duration-200",
-                    entry.visible ? "opacity-100" : "opacity-0",
+                    // Pending lines stay dimly painted so their reveal is not a new LCP candidate.
+                    entry.visible ? "opacity-100" : "opacity-25",
                   )}
                 >
                   <span
@@ -408,19 +404,20 @@ export function BootLoader({ onEnter, readiness }: BootLoaderProps) {
           </div>
 
           {/* Sound gate at 100 */}
-          <div className="mt-8 min-h-[112px] sm:mt-10 sm:min-h-[84px]">
-            {isComplete && (
-              <m.div
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={
-                  reducedMotion
-                    ? { opacity: { duration: 0.2 }, y: { duration: 0 } }
-                    : { duration: 0.35, ease: REVEAL_EASE }
-                }
-                className="flex flex-col gap-3 motion-reduce:transform-none!"
-              >
-                <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+          <div className="mt-8 flex flex-col gap-3 sm:mt-10">
+            {/* Fixed-height slot so the gate appears without shifting the hint below it. */}
+            <div className="min-h-[108px] sm:min-h-12">
+              {isComplete && (
+                <m.div
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={
+                    reducedMotion
+                      ? { opacity: { duration: 0.2 }, y: { duration: 0 } }
+                      : { duration: 0.35, ease: REVEAL_EASE }
+                  }
+                  className="flex flex-col gap-3 motion-reduce:transform-none! sm:flex-row sm:items-center"
+                >
                   <Button
                     ref={primaryButtonRef}
                     type="button"
@@ -437,13 +434,13 @@ export function BootLoader({ onEnter, readiness }: BootLoaderProps) {
                   >
                     ENTER SILENT
                   </Button>
-                </div>
-                <p className="hud-label text-[10px] text-muted-foreground">
-                  CLICK TO INITIALIZE SESSION · AUDIO REMAINS MUTED UNTIL
-                  ENABLED
-                </p>
-              </m.div>
-            )}
+                </m.div>
+              )}
+            </div>
+            {/* Painted from the first frame so it never becomes a late LCP candidate. */}
+            <p className="hud-label text-[10px] text-muted-foreground">
+              CLICK TO INITIALIZE SESSION · AUDIO REMAINS MUTED UNTIL ENABLED
+            </p>
           </div>
         </div>
 
@@ -471,7 +468,7 @@ export function BootLoader({ onEnter, readiness }: BootLoaderProps) {
             />
           </div>
         </div>
-      </m.div>
+      </div>
     </m.div>
   );
 }
