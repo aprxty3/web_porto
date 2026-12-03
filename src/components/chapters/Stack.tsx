@@ -149,18 +149,16 @@ export function Stack() {
 
       {/* Opposing marquee tracks */}
       <div className="mt-10 space-y-2 py-4 sm:mt-14 sm:space-y-4 sm:py-6">
-        <MarqueeTrack
-          items={stackMarquee[0]}
-          direction={-1}
-          active={isInView}
-        />
-        <MarqueeTrack
-          items={stackMarquee[1]}
-          direction={1}
-          invertStroke
-          initialOffsetPercent={-25}
-          active={isInView}
-        />
+        {stackMarquee.map((items, row) => (
+          <MarqueeTrack
+            key={row}
+            items={items}
+            direction={row % 2 === 0 ? -1 : 1}
+            invertStroke={row % 2 === 1}
+            initialOffsetPercent={row % 2 === 1 ? -25 : 0}
+            active={isInView}
+          />
+        ))}
       </div>
 
       {/* Category matrix */}

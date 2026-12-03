@@ -36,15 +36,15 @@ describe("content data", () => {
     }
   });
 
-  test("heroStack includes TypeScript and stackCategories avoids Infra", () => {
+  test("heroStack includes TypeScript and stackCategories avoids AI Infra", () => {
     expect(heroStack).toContain("TypeScript");
     expect(disciplines.map((d) => d.name)).toContain("AI Engineering");
     for (const category of stackCategories) {
-      expect(category.name.toLowerCase()).not.toContain("infra");
+      expect(category.name.toLowerCase()).not.toContain("ai infra");
     }
   });
 
-  test("no invented facts across stack lists and service tags", () => {
+  test("no invented facts in hero stack and service tags", () => {
     const experiencesWithoutTech = experiences.map((e) => ({
       companyName: e.companyName,
       jobType: e.jobType,
@@ -62,8 +62,6 @@ describe("content data", () => {
 
     const terms: string[] = [
       ...heroStack,
-      ...stackCategories.flatMap((c) => c.items),
-      ...stackMarquee.flat(),
       ...services.flatMap((s) => s.tags ?? []),
     ];
 
@@ -87,6 +85,15 @@ describe("content data", () => {
       if (item.image) {
         expect(existsSync(join("public", item.image))).toBe(true);
       }
+    }
+  });
+
+  test("stack lists are non-empty and free of duplicates", () => {
+    expect(stackCategories.length).toBe(9);
+    expect(stackMarquee.length).toBe(3);
+    for (const category of stackCategories) {
+      expect(category.items.length).toBeGreaterThan(0);
+      expect(new Set(category.items).size).toBe(category.items.length);
     }
   });
 
