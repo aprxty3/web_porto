@@ -5,7 +5,7 @@ import { useBootReady } from "@/components/boot/BootLoader";
 import { cn } from "@/lib/utils";
 
 export type RevealTextProps = {
-  as?: "h1" | "h2" | "h3" | "p";
+  as?: "h1" | "h2" | "h3" | "p" | "span";
   text: string;
   className?: string;
   delay?: number;
@@ -23,7 +23,7 @@ export function RevealText({
   id,
   accentPeriod = false,
 }: RevealTextProps) {
-  const ref = useRef<HTMLHeadingElement & HTMLParagraphElement>(null);
+  const ref = useRef<HTMLHeadingElement & HTMLParagraphElement & HTMLSpanElement>(null);
   const isInView = useInView(ref, { once: true, amount: 0.1 });
   const bootReady = useBootReady();
   const active = isInView && bootReady;
