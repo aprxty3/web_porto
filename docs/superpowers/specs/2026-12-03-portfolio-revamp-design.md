@@ -257,3 +257,6 @@ These replace the matching rules above.
 - Featured work blocks no longer have a VIEW PROJECT button; the LINKS row already links out.
 - Experience follows the same pattern: the home page shows the latest roles (2 on phones, 4 on
   tablet and desktop) and links to `/experience`, which lists all entries.
+- Hero on phones/tablets (revision): the 3D scene is a full-bleed backdrop behind the name, like
+  desktop. Cards are scattered around and behind the copy, dimmed, and the copy sits in the lower
+  part of the screen; the mobile poster matches this layout.
