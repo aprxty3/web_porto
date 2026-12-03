@@ -1,4 +1,6 @@
+import { useState } from "react";
 import { services } from "@/data/content";
+import { ShowAllToggle, collapseClass, type CollapseLimits } from "@/components/Collapse";
 import { Badge } from "@/components/ui/badge";
 import { DecodeText } from "@/components/motion/DecodeText";
 import { RevealText } from "@/components/motion/RevealText";
@@ -9,7 +11,11 @@ function pad2(n: number): string {
   return String(n).padStart(2, "0");
 }
 
+// Phones show 2 services and tablets 4 before SHOW ALL; desktop lists all seven.
+const SERVICE_LIMITS: CollapseLimits = { base: 2, md: 4, lg: Infinity };
+
 export function Services() {
+  const [showAll, setShowAll] = useState(false);
   const { scrollToId } = useSmoothScroll();
 
   function handleRowClick(event: React.MouseEvent<HTMLAnchorElement>) {
@@ -61,7 +67,7 @@ export function Services() {
         {/* Service rows */}
         <ul className="border-t border-line">
           {services.map((item, index) => (
-            <li key={item.service}>
+            <li key={item.service} className={collapseClass(index, showAll, SERVICE_LIMITS)}>
               <a
                 href="#contact"
                 onClick={handleRowClick}
@@ -108,6 +114,13 @@ export function Services() {
             </li>
           ))}
         </ul>
+        <ShowAllToggle
+          total={services.length}
+          limits={SERVICE_LIMITS}
+          label="SHOW ALL SERVICES"
+          expanded={showAll}
+          onToggle={() => setShowAll((prev) => !prev)}
+        />
       </div>
     </section>
   );

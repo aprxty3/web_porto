@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import {
   useAnimationFrame,
   useInView,
@@ -13,6 +13,7 @@ import * as m from "motion/react-m";
 import { stackCategories, stackMarquee } from "@/data/content";
 import { cn } from "@/lib/utils";
 import { DecodeIn } from "@/components/motion/DecodeIn";
+import { ShowAllToggle, collapseClass, type CollapseLimits } from "@/components/Collapse";
 import { ScrambleText } from "@/components/motion/ScrambleText";
 import { DecodeText } from "@/components/motion/DecodeText";
 
@@ -125,7 +126,11 @@ function MarqueeTrack({
   );
 }
 
+// Phones show 2 categories and tablets 4 before SHOW ALL; desktop shows all nine.
+const STACK_LIMITS: CollapseLimits = { base: 2, md: 4, lg: Infinity };
+
 export function Stack() {
+  const [showAll, setShowAll] = useState(false);
   const sectionRef = useRef<HTMLElement>(null);
   const isInView = useInView(sectionRef, { amount: 0.05 });
 
@@ -169,10 +174,13 @@ export function Stack() {
       {/* Category matrix */}
       <div className="mx-auto mt-14 w-full px-6 sm:px-10 md:mt-20 md:px-14 lg:px-16">
         <DecodeIn className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-0 lg:gap-y-10">
-          {stackCategories.map((category) => (
+          {stackCategories.map((category, index) => (
             <div
               key={category.code}
-              className="border-line border-l pl-5 lg:px-6"
+              className={cn(
+                "border-line border-l pl-5 lg:px-6",
+                collapseClass(index, showAll, STACK_LIMITS),
+              )}
             >
               <h3 className="hud-label text-[11px]">
                 <span className="text-primary">{category.code}</span>{" "}
@@ -197,6 +205,13 @@ export function Stack() {
             </div>
           ))}
         </DecodeIn>
+        <ShowAllToggle
+          total={stackCategories.length}
+          limits={STACK_LIMITS}
+          label="SHOW ALL STACK"
+          expanded={showAll}
+          onToggle={() => setShowAll((prev) => !prev)}
+        />
       </div>
     </section>
   );
