@@ -75,10 +75,6 @@
   }
 }
 
-html[data-boot="skip"] #boot {
-  display: none;
-}
-
 @utility container {
   margin-inline: auto;
   padding-inline: 1rem;

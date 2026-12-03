@@ -17,7 +17,6 @@ import { SoundToggle } from "@/components/chrome/SoundToggle";
 import { StatusBar } from "@/components/chrome/StatusBar";
 import { Cursor } from "@/components/chrome/Cursor";
 import { useActiveChapter } from "@/components/chrome/useActiveChapter";
-import { shouldSkipBoot } from "@/lib/boot";
 import { CHAPTERS } from "@/lib/chapters";
 import { canRunHeroScene, readDeviceEnv } from "@/lib/device";
 import { preloadHeroScene } from "@/components/scene/HeroScene";
@@ -37,15 +36,6 @@ const loadMotionFeatures = () =>
   import("@/lib/motion-features").then((mod) => mod.default);
 
 const SITE_URL = "https://aprxty.site";
-
-function safeSessionStorage(): Storage | undefined {
-  if (typeof window === "undefined") return undefined;
-  try {
-    return window.sessionStorage;
-  } catch {
-    return undefined;
-  }
-}
 
 function createBootReadiness(): Promise<unknown>[] {
   if (typeof window === "undefined") return [];
@@ -90,23 +80,6 @@ function ChromeShell({
   const readiness = useMemo(() => createBootReadiness(), []);
 
   useEffect(() => {
-    if (!shouldSkipBoot(safeSessionStorage())) {
-      return;
-    }
-
-    let cancelled = false;
-    queueMicrotask(() => {
-      if (cancelled) return;
-      setBootPhase("done");
-      setBootReady(true);
-    });
-
-    return () => {
-      cancelled = true;
-    };
-  }, []);
-
-  useEffect(() => {
     return () => {
       if (revealTimerRef.current !== null) {
         window.clearTimeout(revealTimerRef.current);
@@ -115,10 +88,8 @@ function ChromeShell({
   }, []);
 
   const handleBootEnter = useCallback(
-    (withSound: boolean) => {
-      if (withSound) {
-        void enable();
-      }
+    () => {
+      void enable();
       setBootPhase("exiting");
 
       const delayMs = reducedMotion ? 80 : 260;

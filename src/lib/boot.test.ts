@@ -1,11 +1,7 @@
 import { describe, expect, test } from "bun:test";
-import { BOOT_KEY, bootProgress, markBooted, shouldSkipBoot } from "./boot";
+import { bootProgress } from "./boot";
 
 describe("boot helpers", () => {
-  test("exports the expected session storage key", () => {
-    expect(BOOT_KEY).toBe("ap:booted");
-  });
-
   test("bootProgress enforces minimum duration, readiness gating, and hard cap", () => {
     expect(
       bootProgress({ elapsedMs: 0, readyCount: 0, readyTotal: 3 }),
@@ -61,35 +57,5 @@ describe("boot helpers", () => {
         maxMs: 4000,
       }),
     ).toBe(100);
-  });
-
-  test("shouldSkipBoot and markBooted handle missing and throwing storage safely", () => {
-    expect(shouldSkipBoot(undefined)).toBe(false);
-
-    const throwingStorage = {
-      getItem(): string | null {
-        throw new Error("Storage blocked");
-      },
-      setItem(): void {
-        throw new Error("Storage blocked");
-      },
-    };
-
-    expect(shouldSkipBoot(throwingStorage)).toBe(false);
-    expect(() => markBooted(throwingStorage)).not.toThrow();
-    expect(() => markBooted(undefined)).not.toThrow();
-
-    const store = new Map<string, string>();
-    const memoryStorage = {
-      getItem: (key: string) => store.get(key) ?? null,
-      setItem: (key: string, value: string) => {
-        store.set(key, value);
-      },
-    };
-
-    expect(shouldSkipBoot(memoryStorage)).toBe(false);
-    markBooted(memoryStorage);
-    expect(store.get(BOOT_KEY)).toBeTruthy();
-    expect(shouldSkipBoot(memoryStorage)).toBe(true);
   });
 });

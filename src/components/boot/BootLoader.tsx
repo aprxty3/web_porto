@@ -18,8 +18,6 @@ import {
 } from "@/data/content";
 import {
   bootProgress,
-  markBooted,
-  shouldSkipBoot,
 } from "@/lib/boot";
 import { Button } from "@/components/ui/button";
 import { useSmoothScroll } from "@/components/providers/SmoothScroll";
@@ -35,7 +33,7 @@ export function useBootReady(): boolean {
 }
 
 export type BootLoaderProps = {
-  onEnter: (withSound: boolean) => void;
+  onEnter: () => void;
   readiness: Promise<unknown>[];
 };
 
@@ -57,15 +55,6 @@ const TOTAL_PROJECTS =
   workProjects.length + personalProjects.length + games.length;
 const TOTAL_ROLES = experiences.length;
 const TOTAL_SERVICES = services.length;
-
-function safeSessionStorage(): Storage | undefined {
-  if (typeof window === "undefined") return undefined;
-  try {
-    return window.sessionStorage;
-  } catch {
-    return undefined;
-  }
-}
 
 const subscribeResize = (onChange: () => void) => {
   window.addEventListener("resize", onChange);
@@ -121,12 +110,8 @@ export function BootLoader({ onEnter, readiness }: BootLoaderProps) {
   const isComplete = progress >= 100;
   const uptime = pad2(yearsActive());
 
-  // Lock page scroll while the boot overlay is active (skip immediately on repeat session visits).
+  // Lock page scroll while the boot overlay is active.
   useEffect(() => {
-    if (shouldSkipBoot(safeSessionStorage())) {
-      return;
-    }
-
     const html = document.documentElement;
     const body = document.body;
     const prevHtmlOverflow = html.style.overflow;
@@ -145,10 +130,6 @@ export function BootLoader({ onEnter, readiness }: BootLoaderProps) {
 
   // Track readiness promises and drive the 000-100 progress counter with min duration and hard cap.
   useEffect(() => {
-    if (shouldSkipBoot(safeSessionStorage())) {
-      return;
-    }
-
     let cancelled = false;
     let readyCount = 0;
     const readyTotal = readiness.length;
@@ -214,7 +195,7 @@ export function BootLoader({ onEnter, readiness }: BootLoaderProps) {
 
   // Cycle greetings across the boot window; stay static under prefers-reduced-motion.
   useEffect(() => {
-    if (reducedMotion || shouldSkipBoot(safeSessionStorage())) {
+    if (reducedMotion) {
       return;
     }
     if (greetingIndex >= GREETINGS.length - 1) {
@@ -242,11 +223,10 @@ export function BootLoader({ onEnter, readiness }: BootLoaderProps) {
     };
   }, [isComplete]);
 
-  function handleChoice(withSound: boolean) {
+  function handleEnter() {
     if (enteredRef.current) return;
     enteredRef.current = true;
-    markBooted(safeSessionStorage());
-    onEnter(withSound);
+    onEnter();
   }
 
   const initialPath = `M0 0 L${width} 0 L${width} ${height} Q${width / 2} ${height + 260} 0 ${height} L0 0`;
@@ -403,10 +383,10 @@ export function BootLoader({ onEnter, readiness }: BootLoaderProps) {
             </ul>
           </div>
 
-          {/* Sound gate at 100 */}
+          {/* Enter gate at 100: the click is the user gesture that starts the audio. */}
           <div className="mt-8 flex flex-col gap-3 sm:mt-10">
             {/* Fixed-height slot so the gate appears without shifting the hint below it. */}
-            <div className="min-h-[108px] sm:min-h-12">
+            <div className="min-h-12">
               {isComplete && (
                 <m.div
                   initial={{ opacity: 0, y: 10 }}
@@ -421,25 +401,17 @@ export function BootLoader({ onEnter, readiness }: BootLoaderProps) {
                   <Button
                     ref={primaryButtonRef}
                     type="button"
-                    onClick={() => handleChoice(true)}
-                    className="h-12 w-full rounded-[2px] bg-primary px-7 hud-label font-medium text-primary-foreground hover:bg-primary/90 sm:w-auto"
+                    onClick={handleEnter}
+                    className="h-12 w-full rounded-[2px] bg-primary px-10 hud-label font-medium text-primary-foreground hover:bg-primary/90 sm:w-auto"
                   >
-                    ENTER WITH SOUND
-                  </Button>
-                  <Button
-                    type="button"
-                    variant="outline"
-                    onClick={() => handleChoice(false)}
-                    className="h-12 w-full rounded-[2px] border-foreground/20 bg-transparent px-7 hud-label font-normal text-foreground hover:border-primary/60 hover:bg-surface/60 hover:text-foreground sm:w-auto"
-                  >
-                    ENTER SILENT
+                    ENTER
                   </Button>
                 </m.div>
               )}
             </div>
             {/* Painted from the first frame so it never becomes a late LCP candidate. */}
             <p className="hud-label text-[10px] text-muted-foreground">
-              CLICK TO INITIALIZE SESSION · AUDIO REMAINS MUTED UNTIL ENABLED
+              CLICK TO ENTER · SOUND ON · MUTE ANYTIME FROM THE NAV
             </p>
           </div>
         </div>
