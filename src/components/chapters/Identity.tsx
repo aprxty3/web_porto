@@ -72,16 +72,16 @@ export function Identity() {
         aria-labelledby="identity-heading"
         className="relative flex min-h-svh flex-col justify-between overflow-x-clip pt-16 pb-10 sm:pt-20 sm:pb-16 md:pt-28 md:pb-16 lg:sticky lg:top-0 lg:h-svh motion-reduce:lg:static motion-reduce:lg:h-auto"
       >
-        {/* Mobile and narrow tablets stack the scene slot above hero copy; desktop layers it behind the text in clear zones */}
+        {/* The 3D scene is the backdrop behind the name on every screen size, never a separate block. */}
         <div
           data-hero-scene
           aria-hidden="true"
-          className="relative z-0 h-[clamp(180px,32svh,260px)] w-full shrink-0 sm:h-[300px] md:h-[340px] lg:pointer-events-none lg:absolute lg:inset-0 lg:h-auto"
+          className="pointer-events-none absolute inset-0 z-0"
         >
           <HeroScene eventSourceRef={sectionRef} />
         </div>
 
-        <div className="relative z-10 mx-auto flex w-full flex-1 flex-col justify-center px-6 sm:px-10 md:px-14 lg:px-16">
+        <div className="relative z-10 mx-auto flex w-full flex-1 flex-col justify-end px-6 sm:px-10 md:px-14 lg:justify-center lg:px-16">
           <div className="flex items-center justify-between gap-4 md:justify-start">
             <div className="inline-flex items-center gap-2.5">
               <span

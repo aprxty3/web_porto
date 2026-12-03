@@ -65,13 +65,13 @@ function HeroPoster() {
       data-hero-poster
       className="relative h-full w-full overflow-hidden"
     >
-      {/* Phones and tablets get the two-row layout they would see live, desktops the wide one. */}
+      {/* Phones and tablets get the scattered backdrop they would see live, desktops the wide one. */}
       <Image
         src="/assets/hero-poster-mobile.webp"
         alt=""
         fill
         sizes="100vw"
-        className="object-contain lg:hidden"
+        className="object-cover object-center lg:hidden"
       />
       <Image
         src="/assets/hero-poster.webp"

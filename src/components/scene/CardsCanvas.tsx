@@ -212,8 +212,10 @@ function TechCard({
     if (isMobile) {
       const slot = MOBILE_CARD_SLOTS[spec.label];
       const raw = slot ? slot.position : spec.position;
-      const xFit = Math.min(1, viewport.width / 6.2);
-      return [raw[0] * xFit, raw[1], raw[2]];
+      // Stretch the portrait-phone layout to the actual viewport (wider tablets spread further).
+      const xFit = Math.max(0.85, Math.min(2.4, viewport.width / 3.45));
+      const yFit = Math.max(0.8, Math.min(1.4, viewport.height / 5.85));
+      return [raw[0] * xFit, raw[1] * yFit, raw[2]];
     }
 
     const xFit = Math.min(1, viewport.width / 11.4);
@@ -268,13 +270,15 @@ function TechCard({
       );
 
       // Phones shrink the cards with the row so two rows of four never overlap.
-      const mobileBoost = isMobile ? Math.max(0.72, Math.min(1, viewport.width / 6.2)) : 1;
+      const mobileBoost = isMobile ? 0.82 : 1;
       const scale = tierStyle.scale * mobileBoost * (1 + h * 0.05);
       rootRef.current.scale.setScalar(scale);
     }
 
     const fade = Math.max(0.02, 1 - scroll * 0.95);
-    const effectiveOpacity = Math.min(1, (tierStyle.opacity + h * 0.25) * fade);
+    // On phones/tablets the cards sit behind the copy, so they are dimmed to read as a backdrop.
+    const backdrop = isMobile ? 0.55 : 1;
+    const effectiveOpacity = Math.min(1, (tierStyle.opacity * backdrop + h * 0.25) * fade);
 
     if (bodyMatRef.current) {
       bodyMatRef.current.opacity = effectiveOpacity * 0.9;
@@ -282,7 +286,7 @@ function TechCard({
     if (edgeMatRef.current) {
       edgeMatRef.current.opacity = Math.min(
         1,
-        (accented ? 0.72 : 0.34) * fade + h * 0.55,
+        (accented ? 0.72 : 0.34) * backdrop * fade + h * 0.55,
       );
       edgeMatRef.current.emissiveIntensity =
         (accented ? 0.55 : 0.2) + h * 1.15;
@@ -386,7 +390,7 @@ function CameraRig({
   isMobile: boolean;
   pointerRef: MutableRefObject<{ x: number; y: number }>;
 }) {
-  const targetZ = isMobile ? 4.6 : 10;
+  const targetZ = isMobile ? 9 : 10;
 
   useFrame((state, rawDelta) => {
     const dt = Math.min(rawDelta, 0.05);
@@ -493,7 +497,7 @@ export default function CardsCanvas({
         frameloop={active ? "always" : "never"}
         dpr={isMobile ? 1 : [1, 1.5]}
         camera={{
-          position: [0, 0, isMobile ? 4.6 : 10],
+          position: [0, 0, isMobile ? 9 : 10],
           fov: isMobile ? 36 : 40,
           near: 0.1,
           far: 40,
