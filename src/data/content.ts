@@ -261,7 +261,7 @@ export const experiences: Experience[] = [
   {
     companyName: DSI,
     jobType: "Full-time",
-    jobTitle: "Mobile Dev Engineer",
+    jobTitle: "Mobile Engineer",
     duration: "Dec 2021 - Present",
     description:
       "Built and published the AI Care healthcare apps for users and doctors in Flutter with GetX and DDD. Developed the Callink messaging app in Flutter, then rebuilt its Android client in Kotlin Jetpack Compose with the Matrix SDK. Created the Katherine STT and TTS speech module and open-sourced Flutter DDD starter boilerplates.",
@@ -279,7 +279,7 @@ export const experiences: Experience[] = [
   {
     companyName: "PT Maju Berkah Adikarya",
     jobType: "Freelance",
-    jobTitle: "Mobile Developer",
+    jobTitle: "Mobile Engineer",
     duration: "May 2024 - Dec 2024",
     description:
       "Led the migration of the Juber PPOB app from React Native to Flutter with DDD Clean Architecture. Integrated Firebase Auth, FCM and Remote Config, and improved rendering while reducing APK size and memory use.",
@@ -288,7 +288,7 @@ export const experiences: Experience[] = [
   {
     companyName: "PT. Kiely Inovasi Pratama",
     jobType: "Freelance",
-    jobTitle: "Mobile Application Developer",
+    jobTitle: "Mobile Engineer",
     duration: "Feb 2024 - May 2024",
     description:
       "Refactored the legacy Flutter codebase and resolved outdated dependencies to meet current Google Play and App Store rules, then shipped production builds of the sneaker and luxury goods authentication app.",
@@ -297,7 +297,7 @@ export const experiences: Experience[] = [
   {
     companyName: "CV. Karomap Semesta",
     jobType: "Freelance",
-    jobTitle: "Mobile Developer",
+    jobTitle: "Mobile Engineer",
     duration: "Sep 2023 - Feb 2024",
     description:
       "Developed Padat Karya Mangrove, a GIS mobile app built with Flutter, GetX and Floor (SQLite): offline-first sync, Google Maps polygon drawing and geotagged camera captures with timestamp overlays.",
@@ -306,7 +306,7 @@ export const experiences: Experience[] = [
   {
     companyName: "SWUSHD Kitchens Ltd, London",
     jobType: "Freelance",
-    jobTitle: "Mobile Developer",
+    jobTitle: "Mobile Engineer",
     duration: "Mar 2023 - Jul 2023",
     description:
       "Built multi-vendor food ordering, table reservation and delivery flows in Flutter, integrated Stripe for multi-currency payments, and set up GitHub Actions CI for unit and widget tests.",
