@@ -92,7 +92,6 @@ function FeaturedWorkBlock({
   });
   const imageY = useTransform(scrollYProgress, [0, 1], [-14, 14]);
   const imageScale = useTransform(scrollYProgress, [0, 1], [1.06, 1.0]);
-  const primary = primaryLink(project);
 
   return (
     <article
@@ -223,19 +222,6 @@ function FeaturedWorkBlock({
           className="text-foreground/80 mt-6 text-sm leading-relaxed sm:text-[15px]"
         />
 
-        {primary && (
-          <div className="mt-7">
-            <Button
-              asChild
-              variant="outline"
-              className="group border-line hud-label text-foreground hover:border-primary/60 hover:bg-surface hover:text-foreground h-11 w-full rounded-[2px] bg-transparent px-6 font-normal sm:w-auto"
-            >
-              <a href={primary.href} target="_blank" rel="noopener noreferrer">
-                <RollLabel text="VIEW PROJECT →" />
-              </a>
-            </Button>
-          </div>
-        )}
       </div>
     </article>
   );
