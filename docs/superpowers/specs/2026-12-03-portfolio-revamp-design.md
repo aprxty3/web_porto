@@ -249,3 +249,9 @@ These replace the matching rules above.
   `/projects` holds the full archive (tabs, hash-addressable). Work shows the two featured
   projects on phones, 4 grid cards on tablets and 6 on desktop, then VIEW ALL PROJECTS.
   Services and Stack show 2 items on phones and 4 on tablets with SHOW ALL; desktop shows all.
+- Low-end fallback narrowed to `deviceMemory <= 2` or `hardwareConcurrency <= 2`: iPhone Safari
+  reports 4 cores and no memory, and the old `<= 4` rule sent every iPhone to the static poster.
+  Phones/tablets that do get the poster now see a two-row mobile poster.
+- The boot shows on fresh loads and reloads only; returning to home from /projects (client
+  navigation or browser back) skips it, and sound then starts on the first gesture.
+- Featured work blocks no longer have a VIEW PROJECT button; the LINKS row already links out.
