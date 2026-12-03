@@ -33,6 +33,8 @@ type CardsCanvasProps = {
   eventSourceRef: RefObject<HTMLElement | null>;
   onReady?: () => void;
   onError?: () => void;
+  /** Fired when a card is clicked or tapped (used for the tick sound). */
+  onCardTap?: () => void;
 };
 
 function drawCardFace(
@@ -181,6 +183,7 @@ type TechCardProps = {
   index: number;
   isMobile: boolean;
   scrollProgressRef: MutableRefObject<number>;
+  onTap?: () => void;
 };
 
 function TechCard({
@@ -188,6 +191,7 @@ function TechCard({
   index,
   isMobile,
   scrollProgressRef,
+  onTap,
 }: TechCardProps) {
   const accented = spec.label === "RUST";
   const tierStyle = CARD_TIER_STYLE[spec.tier];
@@ -196,6 +200,9 @@ function TechCard({
 
   const [hovered, setHovered] = useState(false);
   const hoverProgressRef = useRef(0);
+  // A tap adds one full turn; the card eases toward it so taps feel physical, not snapped.
+  const spinTargetRef = useRef(0);
+  const spinRef = useRef(0);
   const rootRef = useRef<THREE.Group>(null);
   const bodyMatRef = useRef<THREE.MeshStandardMaterial>(null);
   const edgeMatRef = useRef<THREE.MeshStandardMaterial>(null);
@@ -205,7 +212,7 @@ function TechCard({
     if (isMobile) {
       const slot = MOBILE_CARD_SLOTS[spec.label];
       const raw = slot ? slot.position : spec.position;
-      const xFit = Math.min(1, viewport.width / 5.9);
+      const xFit = Math.min(1, viewport.width / 6.2);
       return [raw[0] * xFit, raw[1], raw[2]];
     }
 
@@ -235,6 +242,7 @@ function TechCard({
     const h = hoverProgressRef.current;
 
     const scroll = scrollProgressRef.current;
+    spinRef.current += (spinTargetRef.current - spinRef.current) * (1 - Math.exp(-5 * dt));
 
     if (rootRef.current) {
       const driftX =
@@ -254,11 +262,13 @@ function TechCard({
       rootRef.current.rotation.set(
         baseRotation[0] * (1 - h * 0.65) + scroll * 0.12,
         baseRotation[1] * (1 - h * 0.65) +
-          (basePosition[0] >= 0 ? 0.18 : -0.18) * scroll,
+          (basePosition[0] >= 0 ? 0.18 : -0.18) * scroll +
+          spinRef.current,
         baseRotation[2] * (1 - h * 0.45),
       );
 
-      const mobileBoost = isMobile ? 1.06 : 1;
+      // Phones shrink the cards with the row so two rows of four never overlap.
+      const mobileBoost = isMobile ? Math.max(0.72, Math.min(1, viewport.width / 6.2)) : 1;
       const scale = tierStyle.scale * mobileBoost * (1 + h * 0.05);
       rootRef.current.scale.setScalar(scale);
     }
@@ -298,6 +308,11 @@ function TechCard({
           args={[CARD_WIDTH, CARD_HEIGHT, CARD_DEPTH]}
           radius={CARD_RADIUS}
           smoothness={4}
+          onClick={(event) => {
+            event.stopPropagation();
+            spinTargetRef.current += Math.PI * 2;
+            onTap?.();
+          }}
           onPointerOver={
             isMobile
               ? undefined
@@ -377,8 +392,12 @@ function CameraRig({
     const dt = Math.min(rawDelta, 0.05);
     const lerpRate = 1 - Math.exp(-4.5 * dt);
 
-    const targetX = isMobile ? 0 : pointerRef.current.x * 0.5;
-    const targetY = isMobile ? 0 : pointerRef.current.y * 0.28;
+    const t = state.clock.elapsedTime;
+    // Touch screens get a slow idle sway on top of tilt/drag input so the scene never sits still.
+    const swayX = isMobile ? Math.sin(t * 0.45) * 0.18 : 0;
+    const swayY = isMobile ? Math.cos(t * 0.38) * 0.1 : 0;
+    const targetX = pointerRef.current.x * (isMobile ? 0.45 : 0.5) + swayX;
+    const targetY = pointerRef.current.y * (isMobile ? 0.3 : 0.28) + swayY;
 
     const cam = state.camera;
     cam.position.x += (targetX - cam.position.x) * lerpRate;
@@ -408,6 +427,7 @@ export default function CardsCanvas({
   eventSourceRef,
   onReady,
   onError,
+  onCardTap,
 }: CardsCanvasProps) {
   const pointerRef = useRef({ x: 0, y: 0 });
   const scrollProgressRef = useRef(0);
@@ -421,7 +441,6 @@ export default function CardsCanvas({
 
   useEffect(() => {
     const onPointerMove = (event: PointerEvent) => {
-      if (event.pointerType === "touch") return;
       const w = window.innerWidth || 1;
       const h = window.innerHeight || 1;
       pointerRef.current.x = (event.clientX / w) * 2 - 1;
@@ -436,12 +455,21 @@ export default function CardsCanvas({
       scrollProgressRef.current = Math.max(0, Math.min(1, raw));
     };
 
+    // Phone/tablet tilt steers the camera like the mouse does on desktop (iOS asks on the start tap).
+    const onOrientation = (event: DeviceOrientationEvent) => {
+      if (event.gamma === null || event.beta === null) return;
+      pointerRef.current.x = Math.max(-1, Math.min(1, event.gamma / 30));
+      pointerRef.current.y = Math.max(-1, Math.min(1, (45 - event.beta) / 30));
+    };
+
     updateScroll();
+    window.addEventListener("deviceorientation", onOrientation, { passive: true });
     window.addEventListener("pointermove", onPointerMove, { passive: true });
     window.addEventListener("scroll", updateScroll, { passive: true });
     window.addEventListener("resize", updateScroll, { passive: true });
 
     return () => {
+      window.removeEventListener("deviceorientation", onOrientation);
       window.removeEventListener("pointermove", onPointerMove);
       window.removeEventListener("scroll", updateScroll);
       window.removeEventListener("resize", updateScroll);
@@ -527,6 +555,7 @@ export default function CardsCanvas({
             index={index}
             isMobile={isMobile}
             scrollProgressRef={scrollProgressRef}
+            onTap={onCardTap}
           />
         ))}
 

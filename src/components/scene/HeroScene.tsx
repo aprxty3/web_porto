@@ -14,6 +14,7 @@ import { useReducedMotion } from "motion/react";
 import { useBootReady } from "@/components/boot/BootLoader";
 import { canRunHeroScene, readDeviceEnv } from "@/lib/device";
 import { cn } from "@/lib/utils";
+import { useSound } from "@/components/providers/SoundProvider";
 
 const LazyCardsCanvas = dynamic(() => import("./CardsCanvas"), {
   ssr: false,
@@ -80,6 +81,7 @@ type HeroSceneProps = {
 };
 
 export function HeroScene({ eventSourceRef }: HeroSceneProps) {
+  const { tick } = useSound();
   const bootReady = useBootReady();
   const reducedMotion = useReducedMotion();
   const containerRef = useRef<HTMLDivElement>(null);
@@ -179,6 +181,7 @@ export function HeroScene({ eventSourceRef }: HeroSceneProps) {
               active={active}
               isMobile={isMobile}
               eventSourceRef={eventSourceRef}
+              onCardTap={tick}
               onReady={handleSceneReady}
               onError={handleSceneError}
             />

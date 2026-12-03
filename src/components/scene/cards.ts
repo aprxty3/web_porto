@@ -66,34 +66,25 @@ export const MOBILE_CARD_LABELS: string[] = [
   "FLUTTER",
   "RUST",
   "GO",
+  "DOCKER",
   "TYPESCRIPT",
+  "PYTHON",
+  "POSTGRESQL",
 ];
 
-// Dedicated horizontal band layout for the mobile scene slot above the hero text.
+// Two staggered rows filling the scene slot above the hero text on phones and tablets.
 export const MOBILE_CARD_SLOTS: Record<
   string,
   { position: [number, number, number]; rotation: [number, number, number] }
 > = {
-  KOTLIN: {
-    position: [-2.35, 0.06, -0.95],
-    rotation: [0.04, 0.22, -0.08],
-  },
-  FLUTTER: {
-    position: [-1.12, 0.12, 0.35],
-    rotation: [0.04, 0.12, -0.05],
-  },
-  RUST: {
-    position: [0.06, -0.06, 0.65],
-    rotation: [0.04, -0.08, 0.04],
-  },
-  GO: {
-    position: [1.24, 0.1, 0.18],
-    rotation: [0.04, -0.14, -0.05],
-  },
-  TYPESCRIPT: {
-    position: [2.42, -0.02, -0.85],
-    rotation: [0.04, -0.22, 0.07],
-  },
+  KOTLIN: { position: [-1.9, 0.74, -0.6], rotation: [0.05, 0.22, -0.07] },
+  FLUTTER: { position: [-0.64, 0.8, 0.25], rotation: [0.04, 0.1, -0.04] },
+  RUST: { position: [0.62, 0.72, 0.55], rotation: [0.04, -0.08, 0.04] },
+  GO: { position: [1.88, 0.78, -0.4], rotation: [0.05, -0.2, 0.06] },
+  DOCKER: { position: [-2.5, -0.7, -1.05], rotation: [-0.04, 0.26, 0.06] },
+  TYPESCRIPT: { position: [-1.26, -0.74, 0.1], rotation: [-0.05, 0.12, -0.04] },
+  PYTHON: { position: [0.02, -0.68, 0.45], rotation: [-0.04, -0.04, 0.05] },
+  POSTGRESQL: { position: [1.28, -0.76, -0.2], rotation: [-0.05, -0.16, -0.06] },
 };
 
 export const CARD_TIER_STYLE: Record<

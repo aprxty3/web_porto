@@ -76,7 +76,7 @@ export function Identity() {
         <div
           data-hero-scene
           aria-hidden="true"
-          className="relative z-0 h-[210px] w-full shrink-0 sm:h-[240px] md:h-[290px] lg:pointer-events-none lg:absolute lg:inset-0 lg:h-auto"
+          className="relative z-0 h-[260px] w-full shrink-0 sm:h-[300px] md:h-[340px] lg:pointer-events-none lg:absolute lg:inset-0 lg:h-auto"
         >
           <HeroScene eventSourceRef={sectionRef} />
         </div>
