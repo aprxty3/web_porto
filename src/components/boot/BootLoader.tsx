@@ -379,7 +379,7 @@ export function BootLoader({ onEnter, readiness }: BootLoaderProps) {
           <div className="mt-8 sm:mt-10">
             {/* Painted from the first frame so it never becomes a late LCP candidate. */}
             <p className="hud-label text-[10px] text-muted-foreground">
-              SOUND STARTS ON YOUR FIRST CLICK OR KEY · MUTE ANYTIME FROM THE NAV
+              SOUND STARTS ON YOUR FIRST CLICK OR KEY
             </p>
           </div>
         </div>

@@ -126,7 +126,15 @@ export function SoundProvider({ children }: { children: ReactNode }) {
     engineRef.current?.tick();
   }, []);
 
-  const value = useMemo<SoundContextValue>(
+  // Every click gets a short tick once the soundtrack is running, so the page answers the pointer.
+  useEffect(() => {
+    if (state !== "on") return;
+    const onPointerDown = () => engineRef.current?.tick();
+    window.addEventListener("pointerdown", onPointerDown, true);
+    return () => window.removeEventListener("pointerdown", onPointerDown, true);
+  }, [state]);
+
+    const value = useMemo<SoundContextValue>(
     () => ({
       state,
       supported,

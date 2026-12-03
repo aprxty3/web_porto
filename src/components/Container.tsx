@@ -13,7 +13,6 @@ import { SoundProvider, useSound } from "@/components/providers/SoundProvider";
 import { BootLoader, BootReadyProvider } from "@/components/boot/BootLoader";
 import { HudFrame } from "@/components/chrome/HudFrame";
 import { Nav } from "@/components/chrome/Nav";
-import { SoundToggle } from "@/components/chrome/SoundToggle";
 import { StatusBar } from "@/components/chrome/StatusBar";
 import { Cursor } from "@/components/chrome/Cursor";
 import { useActiveChapter } from "@/components/chrome/useActiveChapter";
@@ -101,7 +100,7 @@ function ChromeShell({
   );
 
   // Browsers only allow audio after a user gesture, so sound starts on the first click or key
-  // after boot. Clicks on the sound toggle are left to the toggle itself.
+  // after boot.
   useEffect(() => {
     if (!autoSoundPendingRef.current) return;
     // Once sound has started (or the visitor used the toggle), a later mute must stay muted.
@@ -111,9 +110,7 @@ function ChromeShell({
     }
     if (bootPhase === "active") return;
 
-    const start = (event: Event) => {
-      const target = event.target as Element | null;
-      if (target?.closest("[data-sound-toggle]")) return;
+    const start = () => {
       autoSoundPendingRef.current = false;
       void enable();
       remove();
@@ -135,7 +132,6 @@ function ChromeShell({
 
   const rightSlot = (
     <>
-      <SoundToggle inverted={isInverted} />
       {navRight}
     </>
   );
