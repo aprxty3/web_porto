@@ -366,8 +366,9 @@ function ProjectCard({
           />
         </div>
 
+        {/* mt-auto pins the tag row to the card bottom so rows line up across the grid. */}
         {showTech && item.tech && item.tech.length > 0 && (
-          <div className="mt-4 flex flex-wrap gap-1.5 pt-1">
+          <div className="mt-auto flex flex-wrap gap-1.5 pt-5">
             {item.tech.map((tech) => (
               <Badge
                 key={tech}
