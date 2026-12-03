@@ -46,7 +46,7 @@ export function Identity() {
           <div className="hidden items-center gap-4 md:inline-flex">
             <span aria-hidden="true" className="h-px w-14 bg-line" />
             <DecodeText
-              text="ID // SOFTWARE ENGINEER"
+              text="ID // SOFTWARE & AI ENGINEER"
               durationMs={750}
               className="hud-label text-muted-foreground"
             />

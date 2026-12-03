@@ -54,3 +54,4 @@ yarn-error.log*
 # design references and review scratch
 design/reference/
 design/review/
+.playwright-mcp/

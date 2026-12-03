@@ -173,7 +173,8 @@
   }
 
   .text-stroke {
-    color: transparent;
-    -webkit-text-stroke: 1px rgba(236, 234, 243, 0.35);
+    color: var(--background);
+    -webkit-text-stroke: 2px rgba(236, 234, 243, 0.42);
+    paint-order: stroke fill;
   }
 }
