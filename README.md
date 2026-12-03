@@ -1,38 +1,32 @@
-## 🚀 Getting Started
+## Getting Started
 
 ### Prerequisites
-To get started with this portfolio, ensure that you have the following installed on your system:
-- Node.js
-- npm
+- [Bun](https://bun.sh) (version pinned in `package.json` `packageManager`)
 - git
 
-## 🛠️ Installation
-Follow the steps below to clone and run this project on your local system:
+## Installation
 
 ```bash
-# Clone the repository
-$ git clone https://github.com/aprxty3/web_porto.git
-
-# Navigate to the project directory
-$ cd portfolio
-
-# Remove current origin repository
-$ git remote remove origin
+git clone https://github.com/aprxty3/web_porto.git
+cd web_porto
+bun install
+bun run dev
 ```
 
-<br />
+Open `http://localhost:3000`.
 
-Then install the required dependencies:
+## Checks
+
 ```bash
-# Install dependencies
-$ npm install
-
-# Start the development server:
-$ npm run dev
+bun run lint
+bun run type-check
+bun run build   # static export to ./out
 ```
-Now, open your browser and navigate to `http://localhost:3000` to view your portfolio live.
 
+## Content
 
-## How do I deploy this?
+All site content (experience, projects, games, services) lives in `src/data/content.ts`.
 
-Follow our deployment guides for [Vercel](https://create.t3.gg/en/deployment/vercel), [Netlify](https://create.t3.gg/en/deployment/netlify) and [Docker](https://create.t3.gg/en/deployment/docker) for more information.
+## Deploy
+
+Hosted on Vercel; see `vercel.json` for the install/build commands and response headers.
