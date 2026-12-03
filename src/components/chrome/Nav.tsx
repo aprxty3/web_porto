@@ -30,6 +30,8 @@ export function Nav({ activeChapter, inverted = false, right }: NavProps) {
     event: React.MouseEvent<HTMLAnchorElement>,
     id: ChapterId,
   ) {
+    // On sub-pages (e.g. /projects) the chapter is not on this page: let the "/#id" link navigate home.
+    if (!document.getElementById(id)) return;
     event.preventDefault();
     scrollToId(id);
   }
@@ -45,8 +47,9 @@ export function Nav({ activeChapter, inverted = false, right }: NavProps) {
     >
       {/* Equal side columns keep the links centred on the viewport regardless of side widths. */}
       <div className="flex h-full items-center justify-between px-4 sm:px-6 md:grid md:grid-cols-[1fr_auto_1fr] md:gap-4 md:px-5 lg:px-8">
+        {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- hash link: scrolls on home, full load from sub-pages */}
         <a
-          href="#identity"
+          href="/#identity"
           onClick={(e) => handleAnchorClick(e, "identity")}
           className={cn(
             "inline-flex min-h-11 min-w-11 items-center justify-self-start font-display text-lg font-semibold tracking-tight transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring",
@@ -63,7 +66,7 @@ export function Nav({ activeChapter, inverted = false, right }: NavProps) {
               return (
                 <li key={link.id}>
                   <a
-                    href={`#${link.id}`}
+                    href={`/#${link.id}`}
                     aria-current={isActive ? "location" : undefined}
                     onMouseEnter={tick}
                     onClick={(e) => handleAnchorClick(e, link.id)}

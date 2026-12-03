@@ -39,8 +39,11 @@ export function MobileMenu({
   const reducedMotion = useReducedMotion();
   const uptime = String(yearsActive()).padStart(2, "0");
 
-  function handleNavigate(id: ChapterId) {
+  function handleNavigate(event: React.MouseEvent<HTMLAnchorElement>, id: ChapterId) {
     setOpen(false);
+    // Off the home page the "/#id" href navigates there instead.
+    if (!document.getElementById(id)) return;
+    event.preventDefault();
     // Wait a tick for Radix Dialog to release body scroll lock before scrolling.
     window.setTimeout(() => {
       scrollToId(id);
@@ -82,12 +85,10 @@ export function MobileMenu({
 
         {/* Top bar */}
         <div className="flex h-16 items-center justify-between border-b border-line px-6">
+          {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- hash link: scrolls on home, full load from sub-pages */}
           <a
-            href="#identity"
-            onClick={(e) => {
-              e.preventDefault();
-              handleNavigate("identity");
-            }}
+            href="/#identity"
+            onClick={(e) => handleNavigate(e, "identity")}
             className="inline-flex min-h-11 min-w-11 items-center font-display text-lg font-semibold tracking-tight text-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
           >
             AP<span className="text-primary">.</span>
@@ -130,12 +131,9 @@ export function MobileMenu({
                   className="motion-reduce:transform-none!"
                 >
                   <a
-                    href={`#${link.id}`}
+                    href={`/#${link.id}`}
                     aria-current={isActive ? "location" : undefined}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      handleNavigate(link.id);
-                    }}
+                    onClick={(e) => handleNavigate(e, link.id)}
                     className={cn(
                       "flex min-h-16 items-baseline justify-between py-4 transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring",
                       isActive

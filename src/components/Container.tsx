@@ -28,6 +28,10 @@ type ContainerProps = {
   description?: string;
   className?: string;
   navRight?: ReactNode;
+  /** Site path for canonical/OG URLs, e.g. "/projects". */
+  path?: string;
+  /** Sub-pages skip the boot loader and the home chapter status bar. */
+  variant?: "home" | "page";
 };
 
 type BootPhase = "active" | "exiting" | "done";
@@ -63,18 +67,21 @@ function ChromeShell({
   children,
   className,
   navRight,
+  variant = "home",
 }: {
   children: ReactNode;
   className?: string;
   navRight?: ReactNode;
+  variant?: "home" | "page";
 }) {
+  const isHome = variant === "home";
   const activeChapter = useActiveChapter();
   const isInverted = CHAPTERS[activeChapter]?.id === "discipline";
   const reducedMotion = useReducedMotion();
   const { enable } = useSound();
 
-  const [bootPhase, setBootPhase] = useState<BootPhase>("active");
-  const [bootReady, setBootReady] = useState(false);
+  const [bootPhase, setBootPhase] = useState<BootPhase>(isHome ? "active" : "done");
+  const [bootReady, setBootReady] = useState(!isHome);
   const revealTimerRef = useRef<number | null>(null);
 
   const readiness = useMemo(() => createBootReadiness(), []);
@@ -122,7 +129,7 @@ function ChromeShell({
   return (
     <BootReadyProvider value={bootReady}>
       <a
-        href="#identity"
+        href={isHome ? "#identity" : "#main"}
         className="sr-only fixed top-6 left-6 z-[70] rounded-[2px] border border-primary bg-background px-4 py-2 hud-label text-foreground focus:not-sr-only focus:outline-hidden focus:ring-2 focus:ring-ring"
       >
         Skip to content
@@ -136,11 +143,11 @@ function ChromeShell({
         right={rightSlot}
       />
 
-      <main className={cn("relative z-10 w-full", className)}>
+      <main id="main" className={cn("relative z-10 w-full", className)}>
         {children}
       </main>
 
-      <StatusBar activeChapter={activeChapter} inverted={isInverted} />
+      {isHome && <StatusBar activeChapter={activeChapter} inverted={isInverted} />}
       <Cursor inverted={isInverted} />
 
       {bootPhase !== "done" && (
@@ -160,7 +167,7 @@ function ChromeShell({
 }
 
 export default function Container(props: ContainerProps) {
-  const { children, className, navRight, ...customMeta } = props;
+  const { children, className, navRight, path = "/", variant, ...customMeta } = props;
   const meta = {
     title: "Aprxty",
     description: "Software Engineer (Mobile & Backend Developer)",
@@ -178,8 +185,8 @@ export default function Container(props: ContainerProps) {
             <meta name="robots" content="follow, index" />
             <meta name="theme-color" content="#0E0C14" />
             <meta content={meta.description} name="description" />
-            <link rel="canonical" href={`${SITE_URL}/`} />
-            <meta property="og:url" content={`${SITE_URL}/`} />
+            <link rel="canonical" href={`${SITE_URL}${path}`} />
+            <meta property="og:url" content={`${SITE_URL}${path}`} />
             <meta property="og:type" content={meta.type} />
             <meta property="og:site_name" content="Aprxty" />
             <meta property="og:description" content={meta.description} />
@@ -201,7 +208,7 @@ export default function Container(props: ContainerProps) {
             <link rel="apple-touch-icon" href="/icon-192x192.png" />
           </Head>
 
-          <ChromeShell className={className} navRight={navRight}>
+          <ChromeShell className={className} navRight={navRight} variant={variant}>
             {children}
           </ChromeShell>
         </SmoothScrollProvider>

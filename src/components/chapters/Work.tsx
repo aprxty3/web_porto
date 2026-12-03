@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import NextLink from "next/link";
+import { useRouter } from "next/router";
 import { useReducedMotion, useScroll, useTransform } from "motion/react";
 import * as m from "motion/react-m";
 import {
@@ -24,10 +26,10 @@ import { DecodeText } from "@/components/motion/DecodeText";
 import { RevealText } from "@/components/motion/RevealText";
 import { RollLabel } from "@/components/motion/RollLabel";
 import {
-  useScrollAnchor,
   useSmoothScroll,
 } from "@/components/providers/SmoothScroll";
 import { ClampText } from "@/components/ClampText";
+import { collapseClass, type CollapseLimits } from "@/components/Collapse";
 import { DecodeIn } from "@/components/motion/DecodeIn";
 import { ScrambleText } from "@/components/motion/ScrambleText";
 import {
@@ -36,9 +38,10 @@ import {
 } from "@/components/motion/CursorPreview";
 import { useSound } from "@/components/providers/SoundProvider";
 
-// Collapsed card grids show 6 cards on 3-column desktop and 4 on 2-column tablet / 1-column mobile.
-const GRID_COLLAPSED_DESKTOP = 6;
-const GRID_COLLAPSED_COMPACT = 4;
+// The home page shows a selection; the full archive lives on /projects.
+// Work: phones show only the two featured blocks, tablets 4 grid cards, desktop 6.
+const WORK_GRID_LIMITS: CollapseLimits = { base: 0, md: 4, lg: 6 };
+const PERSONAL_GRID_LIMITS: CollapseLimits = { base: 2, md: 4, lg: 6 };
 const INDEX_STRIP_COUNT = 6;
 const REVEAL_EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -238,86 +241,26 @@ function FeaturedWorkBlock({
   );
 }
 
-function collapsedCardClass(index: number, expanded: boolean) {
-  return !expanded && index >= GRID_COLLAPSED_COMPACT
-    ? "max-lg:hidden"
-    : undefined;
-}
-
-function CountByBreakpoint({
-  compact,
-  desktop,
-}: {
-  compact: number;
-  desktop: number;
-}) {
+function ViewAllLink({ hash, label }: { hash: string; label: string }) {
   return (
-    <>
-      <span className="lg:hidden">{pad2(compact)}</span>
-      <span className="max-lg:hidden">{pad2(desktop)}</span>
-    </>
-  );
-}
-
-function GridToggle({
-  total,
-  noun,
-  buttonLabel,
-  expanded,
-  onToggle,
-}: {
-  total: number;
-  noun: string;
-  buttonLabel: string;
-  expanded: boolean;
-  onToggle: () => void;
-}) {
-  const anchorRef = useRef<HTMLButtonElement>(null);
-  const keepAnchored = useScrollAnchor();
-
-  if (total <= GRID_COLLAPSED_COMPACT) return null;
-
-  return (
-    <div
-      className={cn(
-        "border-line mt-7 flex flex-col gap-4 border-t pt-6 sm:flex-row sm:items-center sm:justify-between",
-        total <= GRID_COLLAPSED_DESKTOP && "lg:hidden",
-      )}
-    >
-      <p className="hud-label text-muted-foreground text-[10px] leading-relaxed md:text-[11px]">
-        {expanded ? (
-          <>
-            SHOWING ALL {pad2(total)} {noun}
-          </>
-        ) : (
-          <>
-            +{" "}
-            <CountByBreakpoint
-              compact={total - GRID_COLLAPSED_COMPACT}
-              desktop={Math.max(0, total - GRID_COLLAPSED_DESKTOP)}
-            />{" "}
-            MORE {noun}
-          </>
-        )}
+    <div className="border-line mt-7 flex flex-col gap-4 border-t pt-6 sm:flex-row sm:items-center sm:justify-between">
+      <p className="hud-label text-muted-foreground text-[10px] md:text-[11px]">
+        FULL ARCHIVE // {pad2(workProjects.length + personalProjects.length + games.length)} PROJECTS
       </p>
-
       <Button
-        type="button"
+        asChild
         variant="outline"
-        ref={anchorRef}
-        aria-expanded={expanded}
-        onClick={() =>
-          expanded ? keepAnchored(anchorRef.current, onToggle) : onToggle()
-        }
-        className="group border-line hud-label text-foreground hover:border-primary/60 hover:bg-surface hover:text-foreground h-11 w-full shrink-0 rounded-[2px] bg-transparent px-6 font-normal sm:w-auto"
+        className="group border-line hud-label text-foreground hover:border-primary/60 hover:bg-surface hover:text-foreground h-11 w-full rounded-[2px] bg-transparent px-6 font-normal sm:w-auto"
       >
-        <RollLabel text={expanded ? "SHOW LESS" : buttonLabel} />
+        <NextLink href={`/projects#${hash}`}>
+          <RollLabel text={`${label} →`} />
+        </NextLink>
       </Button>
     </div>
   );
 }
 
-function ProjectCard({
+export function ProjectCard({
   item,
   indexLabel,
   showTech = true,
@@ -443,21 +386,16 @@ function ProjectCard({
 export function Work() {
   const [activeTab, setActiveTab] = useState("work");
   const [hasSwitchedTab, setHasSwitchedTab] = useState(false);
-  const [showAllWork, setShowAllWork] = useState(false);
-  const [showAllPersonal, setShowAllPersonal] = useState(false);
   const [preview, setPreview] = useState<PreviewItem | null>(null);
   const [activeWorkIndex, setActiveWorkIndex] = useState(0);
   const sectionRef = useRef<HTMLElement>(null);
   const reducedMotion = useReducedMotion();
   const { scrollToId } = useSmoothScroll();
   const { tick } = useSound();
+  const router = useRouter();
 
-  const visibleRestWork = showAllWork
-    ? REST_WORK_PROJECTS
-    : REST_WORK_PROJECTS.slice(0, GRID_COLLAPSED_DESKTOP);
-  const visiblePersonal = showAllPersonal
-    ? personalProjects
-    : personalProjects.slice(0, GRID_COLLAPSED_DESKTOP);
+  const visibleRestWork = REST_WORK_PROJECTS.slice(0, WORK_GRID_LIMITS.lg);
+  const visiblePersonal = personalProjects.slice(0, PERSONAL_GRID_LIMITS.lg);
 
   useEffect(() => {
     if (activeTab !== "work") return;
@@ -491,7 +429,7 @@ export function Work() {
       window.removeEventListener("scroll", updateActiveWork);
       window.removeEventListener("resize", updateActiveWork);
     };
-  }, [activeTab, showAllWork]);
+  }, [activeTab]);
 
   function handleTabChange(nextTab: string) {
     tick();
@@ -508,22 +446,8 @@ export function Work() {
       return;
     }
 
-    // Target card is collapsed behind SHOW ALL; expand first, then scroll.
-    setShowAllWork(true);
-    window.requestAnimationFrame(() => {
-      window.requestAnimationFrame(() => {
-        scrollToId(id);
-      });
-    });
-  }
-
-  function handleMoreWorkStripClick() {
-    if (!showAllWork) {
-      setShowAllWork(true);
-    }
-    window.requestAnimationFrame(() => {
-      scrollToId("work-compact-grid");
-    });
+    // Cards beyond the home selection live on the full archive page.
+    void router.push("/projects#work");
   }
 
   const tabTransition = reducedMotion
@@ -652,7 +576,7 @@ export function Work() {
                   {workProjects.length > INDEX_STRIP_COUNT && (
                     <button
                       type="button"
-                      onClick={handleMoreWorkStripClick}
+                      onClick={() => void router.push("/projects#work")}
                       className="hud-label text-muted-foreground hover:text-primary focus-visible:ring-ring shrink-0 py-1 text-[10.5px] transition-colors focus-visible:ring-2 focus-visible:outline-hidden"
                     >
                       +{pad2(workProjects.length - INDEX_STRIP_COUNT)} MORE WORK
@@ -683,7 +607,8 @@ export function Work() {
                   id="work-compact-grid"
                   className="scroll-mt-24 pt-12 md:pt-14"
                 >
-                  <div className="mb-6 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+                  {/* Phones only show the featured pair, so the grid heading would sit over nothing. */}
+                  <div className="mb-6 flex flex-col gap-2 max-md:hidden sm:flex-row sm:items-center sm:justify-between">
                     <div className="inline-flex items-center gap-2.5">
                       <span
                         aria-hidden="true"
@@ -694,22 +619,7 @@ export function Work() {
                       </span>
                     </div>
                     <span className="hud-label text-muted-foreground text-[10px]">
-                      SHOWING{" "}
-                      {showAllWork ? (
-                        pad2(REST_WORK_PROJECTS.length)
-                      ) : (
-                        <CountByBreakpoint
-                          compact={Math.min(
-                            GRID_COLLAPSED_COMPACT,
-                            REST_WORK_PROJECTS.length,
-                          )}
-                          desktop={Math.min(
-                            GRID_COLLAPSED_DESKTOP,
-                            REST_WORK_PROJECTS.length,
-                          )}
-                        />
-                      )}{" "}
-                      OF {pad2(REST_WORK_PROJECTS.length)} REMAINING
+                      {pad2(workProjects.length)} WORK PROJECTS
                     </span>
                   </div>
 
@@ -717,58 +627,20 @@ export function Work() {
                     {visibleRestWork.map((project, idx) => {
                       const workIndex =
                         WORK_INDEX_BY_TITLE.get(project.title) ?? idx;
-                      const isExtra = idx >= GRID_COLLAPSED_DESKTOP;
-                      const card = (
+                      return (
                         <ProjectCard
                           key={project.title}
                           id={workItemId(workIndex)}
                           workIndex={workIndex}
                           item={project}
                           indexLabel={`${pad2(workIndex + 1)} / ${pad2(workProjects.length)}`}
-                          className={collapsedCardClass(idx, showAllWork)}
+                          className={collapseClass(idx, false, WORK_GRID_LIMITS)}
                         />
-                      );
-
-                      if (!isExtra) {
-                        return card;
-                      }
-
-                      const staggerIdx = idx - GRID_COLLAPSED_DESKTOP;
-                      return (
-                        <m.div
-                          key={`extra-${project.title}`}
-                          initial={{ opacity: 0, y: 12 }}
-                          animate={{ opacity: 1, y: 0 }}
-                          transition={
-                            reducedMotion
-                              ? {
-                                  opacity: {
-                                    duration: 0.2,
-                                    delay: staggerIdx * 0.02,
-                                  },
-                                  y: { duration: 0 },
-                                }
-                              : {
-                                  duration: 0.35,
-                                  delay: staggerIdx * 0.04,
-                                  ease: REVEAL_EASE,
-                                }
-                          }
-                          className="h-full motion-reduce:transform-none!"
-                        >
-                          {card}
-                        </m.div>
                       );
                     })}
                   </div>
 
-                  <GridToggle
-                    total={REST_WORK_PROJECTS.length}
-                    noun="WORK PROJECTS"
-                    buttonLabel={`SHOW ALL WORK (${workProjects.length})`}
-                    expanded={showAllWork}
-                    onToggle={() => setShowAllWork((prev) => !prev)}
-                  />
+                  <ViewAllLink hash="work" label="VIEW ALL PROJECTS" />
                 </div>
               </m.div>
             </DecodeIn>
@@ -805,18 +677,12 @@ export function Work() {
                       key={project.title}
                       item={project}
                       indexLabel={`${pad2(index + 1)} / ${pad2(personalProjects.length)}`}
-                      className={collapsedCardClass(index, showAllPersonal)}
+                      className={collapseClass(index, false, PERSONAL_GRID_LIMITS)}
                     />
                   ))}
                 </div>
 
-                <GridToggle
-                  total={personalProjects.length}
-                  noun="PROJECTS"
-                  buttonLabel={`SHOW ALL PROJECTS (${personalProjects.length})`}
-                  expanded={showAllPersonal}
-                  onToggle={() => setShowAllPersonal((prev) => !prev)}
-                />
+                <ViewAllLink hash="personal" label="VIEW ALL PROJECTS" />
               </m.div>
             </DecodeIn>
           </TabsContent>
