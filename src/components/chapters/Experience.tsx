@@ -26,6 +26,41 @@ const HOME_LIMITS: CollapseLimits = { base: 2, md: 4, lg: 4 };
 
 const unique = <T,>(items: T[]) => [...new Set(items)];
 
+// Collapsed rows show a few stack tags; the rest are listed per role when the row is open.
+const ROW_TAGS = 3;
+
+const TAG_CLASS =
+  "border-line bg-background/60 text-muted-foreground rounded-[2px] px-1.5 py-0.5 font-mono text-[9.5px] font-normal tracking-[0.06em] uppercase";
+
+/** Date range that only breaks at the dash: one line on phones, start and end stacked from md up. */
+function Period({ value }: { value: string }) {
+  const [start, end] = value.split(" - ");
+  return (
+    <>
+      <span className="whitespace-nowrap md:block">{start}</span>
+      {end && <span className="whitespace-nowrap md:block"> – {end}</span>}
+    </>
+  );
+}
+
+function TagList({
+  terms,
+  className,
+}: {
+  terms: string[];
+  className?: string;
+}) {
+  return (
+    <span className={cn("flex flex-wrap gap-1", className)}>
+      {terms.map((term) => (
+        <Badge key={term} variant="outline" className={TAG_CLASS}>
+          {term}
+        </Badge>
+      ))}
+    </span>
+  );
+}
+
 /** Accordion log of experience entries, shared by the home chapter and the /experience page. */
 export function ExperienceLog({
   groups,
@@ -60,6 +95,7 @@ export function ExperienceLog({
             " · ",
           );
           const tech = unique(group.roles.flatMap((r) => r.tech ?? []));
+          const hiddenTags = tech.length - ROW_TAGS;
 
           return (
             <AccordionItem
@@ -71,92 +107,99 @@ export function ExperienceLog({
               )}
             >
               <AccordionTrigger className="group focus-visible:ring-ring w-full px-3 py-4 text-left hover:no-underline focus-visible:ring-2 focus-visible:outline-hidden focus-visible:ring-inset md:px-4 md:py-5 [&>svg:last-child]:hidden">
-                <div className="grid w-full grid-cols-[1fr_auto] items-start gap-x-4 gap-y-2 md:grid-cols-12 md:items-center md:gap-4">
-                  <span className="hud-label text-muted-foreground group-data-[state=open]:text-primary col-start-1 row-start-1 text-[11px] font-normal transition-colors md:col-span-2 md:col-start-auto md:row-start-auto">
-                    {group.period}
+                <span className="grid w-full grid-cols-[1fr_auto] items-start gap-x-4 gap-y-2 md:grid-cols-12 md:gap-4">
+                  <span className="hud-label text-muted-foreground group-data-[state=open]:text-primary col-start-1 row-start-1 text-[11px] leading-[22px] font-normal tabular-nums transition-colors md:col-span-2 md:col-start-auto md:row-start-auto">
+                    <Period value={group.period} />
                   </span>
 
-                  <div className="col-span-2 md:col-span-3">
-                    <span className="font-display text-foreground block text-base font-medium md:text-[17px]">
+                  <span className="col-span-2 block md:col-span-3">
+                    <span className="font-display text-foreground block text-base leading-[22px] font-medium md:text-[17px]">
                       <ScrambleText text={group.companyName} />
                     </span>
-                    <span className="hud-label text-muted-foreground mt-0.5 block text-[10px] font-normal">
-                      {multi
-                        ? `${group.roles.length} ROLES · ${jobTypes}`
-                        : jobTypes}
+                    <span className="hud-label text-muted-foreground mt-1 block text-[10px] font-normal">
+                      {multi ? `${group.roles.length} ROLES` : jobTypes}
                     </span>
-                  </div>
+                  </span>
 
-                  <span className="col-span-2 flex flex-col gap-1.5 md:col-span-3">
-                    {group.roles.map((r) => (
+                  <span className="col-span-2 flex flex-col md:col-span-3">
+                    {group.roles.map((r, roleIndex) => (
                       <span
                         key={`${r.jobTitle}-${r.duration}`}
-                        className="block"
-                      >
-                        <span className="text-foreground/90 block text-sm font-normal md:text-[15px]">
-                          {r.jobTitle}
-                        </span>
-                        {multi && (
-                          <span className="hud-label text-muted-foreground block text-[9.5px] font-normal">
-                            {r.duration}
-                          </span>
+                        className={cn(
+                          "block text-sm leading-[22px] font-normal md:text-[15px]",
+                          roleIndex === 0
+                            ? "text-foreground/90"
+                            : "text-muted-foreground",
                         )}
+                      >
+                        {r.jobTitle}
                       </span>
                     ))}
                   </span>
 
-                  <div className="col-span-2 flex flex-wrap gap-1 pt-1 md:col-span-3 md:pt-0">
+                  <span className="col-span-2 block md:col-span-3 md:pt-px">
                     {tech.length > 0 ? (
-                      tech.map((term) => (
-                        <Badge
-                          key={term}
-                          variant="outline"
-                          className="border-line bg-background/60 text-muted-foreground group-data-[state=open]:border-foreground/15 group-data-[state=open]:text-foreground/90 rounded-[2px] px-1.5 py-0.5 font-mono text-[9.5px] font-normal tracking-[0.06em] uppercase"
-                        >
-                          {term}
-                        </Badge>
-                      ))
+                      <TagList
+                        terms={[
+                          ...tech.slice(0, ROW_TAGS),
+                          ...(hiddenTags > 0 ? [`+${hiddenTags}`] : []),
+                        ]}
+                      />
                     ) : (
                       <span
                         aria-hidden="true"
-                        className="text-muted-foreground/40 hidden font-mono text-xs md:inline"
+                        className="text-muted-foreground/40 hidden font-mono text-xs leading-5 md:block"
                       >
                         —
                       </span>
                     )}
-                  </div>
+                  </span>
 
                   <span
                     aria-hidden="true"
-                    className="text-muted-foreground group-hover:text-foreground group-data-[state=open]:text-primary col-start-2 row-start-1 flex items-center justify-end font-mono text-sm transition-colors md:col-span-1 md:col-start-auto md:row-start-auto"
+                    className="text-muted-foreground group-hover:text-foreground group-data-[state=open]:text-primary col-start-2 row-start-1 text-right font-mono text-sm leading-[22px] transition-colors md:col-span-1 md:col-start-auto md:row-start-auto"
                   >
                     <span className="group-data-[state=open]:hidden">→</span>
                     <span className="hidden group-data-[state=open]:inline">
                       ↑
                     </span>
                   </span>
-                </div>
+                </span>
               </AccordionTrigger>
 
-              <AccordionContent className="px-3 pt-0 pb-5 md:px-4 md:pb-6">
+              <AccordionContent className="px-3 pt-0 pb-6 md:px-4 md:pb-7">
                 <div className="md:grid md:grid-cols-12 md:gap-4">
-                  <div className="space-y-5 md:col-span-8 md:col-start-3">
-                    {group.roles.map((r) => (
-                      <div
-                        key={`${r.jobTitle}-${r.duration}`}
-                        className={cn(multi && "border-line border-l pl-4")}
-                      >
-                        {multi && (
-                          <p className="hud-label text-foreground/85 mb-1.5 text-[10px]">
-                            {r.jobTitle} · {r.duration} · {r.jobType}
+                  {multi ? (
+                    <ol className="border-line relative space-y-7 border-l pl-5 md:col-span-8 md:col-start-3">
+                      {group.roles.map((r) => (
+                        <li
+                          key={`${r.jobTitle}-${r.duration}`}
+                          className="relative"
+                        >
+                          <span
+                            aria-hidden="true"
+                            className="bg-primary absolute top-[0.45em] -left-[calc(1.25rem+3.5px)] size-1.5"
+                          />
+                          <h4 className="font-display text-foreground text-[15px] leading-snug font-medium md:text-base">
+                            {r.jobTitle}
+                          </h4>
+                          <p className="hud-label text-muted-foreground mt-1 text-[10px] tabular-nums">
+                            {r.duration.replace(" - ", " – ")} · {r.jobType}
                           </p>
-                        )}
-                        <p className="text-foreground/80 text-sm leading-relaxed md:text-[15px] md:leading-relaxed">
-                          {r.description}
-                        </p>
-                      </div>
-                    ))}
-                  </div>
+                          <p className="text-foreground/80 mt-3 max-w-[65ch] text-sm leading-relaxed md:text-[15px]">
+                            {r.description}
+                          </p>
+                          {r.tech && r.tech.length > 0 && (
+                            <TagList terms={r.tech} className="mt-3" />
+                          )}
+                        </li>
+                      ))}
+                    </ol>
+                  ) : (
+                    <p className="text-foreground/80 max-w-[65ch] text-sm leading-relaxed md:col-span-8 md:col-start-3 md:text-[15px]">
+                      {group.roles[0]?.description}
+                    </p>
+                  )}
                 </div>
               </AccordionContent>
             </AccordionItem>
