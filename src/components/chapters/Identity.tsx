@@ -70,7 +70,7 @@ export function Identity() {
         ref={sectionRef}
         id="identity"
         aria-labelledby="identity-heading"
-        className="relative flex min-h-svh flex-col justify-between overflow-x-clip pt-16 pb-10 sm:pt-20 sm:pb-16 md:pt-28 md:pb-16 lg:sticky lg:top-0 lg:h-svh motion-reduce:lg:static motion-reduce:lg:h-auto"
+        className="relative flex min-h-svh flex-col justify-between overflow-x-clip pt-16 pb-[20svh] sm:pt-20 md:pt-28 md:pb-[22svh] lg:pb-16 lg:sticky lg:top-0 lg:h-svh motion-reduce:lg:static motion-reduce:lg:h-auto"
       >
         {/* The 3D scene is the backdrop behind the name on every screen size, never a separate block. */}
         <div
