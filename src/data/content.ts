@@ -155,14 +155,36 @@ export const experiences: Experience[] = [
 
 export const workProjects: Project[] = [
   {
-    title: "Project Dexter",
+    title: "Dexter",
     company: DSI,
     description:
       "Training and fine-tuning framework for LLM, vision and multi-modal models, in active development. Runs on PyTorch and Apple MLX with LoRA, QLoRA and reinforcement learning, packs samples for faster training, quantizes to 4/8-bit with GGUF export, and ships a FastAPI and React dashboard.",
     tech: ["Python", "PyTorch", "Apple MLX", "Go", "FastAPI", "React"],
-    image: "/assets/project_dexter.webp",
+    image: "/assets/dexter_dashboard.webp",
     status: "In development",
     links: [{ label: "Dashboard", href: "https://dexter.torcons.ai/" }],
+  },
+  {
+    title: "Valgonic",
+    company: DSI,
+    description:
+      "Crypto trading platform that runs one frozen smart-beta rotation strategy on BTC, ETH, BNB, SOL, ADA, DOGE and XRP for user accounts. A Python research engine for backtesting and risk, a FastAPI and Celery backend, and a React dashboard with passkey sign-in. Paper and testnet only.",
+    tech: ["Python", "FastAPI", "Celery", "PostgreSQL", "Redis", "React 19", "TypeScript"],
+    image: "/assets/valgonic_dashboard.webp",
+    status: "Closed source",
+    links: [],
+  },
+  {
+    title: "Torcons",
+    company: DSI,
+    description:
+      "Private AI assistant platform: chat with LLMs, web search, thinking mode, image and video generation, and notes in one workspace, with a business edition for teams.",
+    tech: ["LLM", "Web search", "Image generation", "Video generation"],
+    image: "/assets/torcons_web.webp",
+    links: [
+      { label: "Website", href: "https://torcons.ai/id/" },
+      { label: "Chat", href: "https://chat.torcons.ai/" },
+    ],
   },
   {
     title: "AICare Marketplace API",
@@ -248,7 +270,7 @@ export const workProjects: Project[] = [
     description:
       "Migrated from React Native to Flutter with DDD Clean Architecture, using about 40% less memory with a smaller APK.",
     tech: ["Flutter", "DDD", "Firebase Auth", "FCM", "Remote Config"],
-    image: "/assets/juber_ppob.webp",
+    image: "/assets/juber_web.webp",
     links: [{ label: "Website", href: "https://juber.co.id/juber/" }],
   },  {
     title: "Muslim Fasting",
@@ -256,7 +278,7 @@ export const workProjects: Project[] = [
     description:
       "Flutter app for Android and iOS to plan Muslim fasting: schedule calendar, donations, onboarding and user profile.",
     tech: ["Flutter", "Dart", "table_calendar"],
-    image: "/assets/muslim_fasting.webp",
+    image: "/assets/muslim_fasting_app.webp",
     links: [
       {
         label: "Play Store",
