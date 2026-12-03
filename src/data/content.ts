@@ -161,6 +161,7 @@ export const workProjects: Project[] = [
     description:
       "Distributed orchestration for fine-tuning LLMs on Apple Silicon (Mac Mini M-series) clusters with Apple MLX, coordinated from a Linux controller over Server-Sent Events. The pipeline covers dataset ETL, Hugging Face safetensors pulls, QLoRA fine-tuning, weight fusion, GGUF 4/8-bit quantization and Ollama benchmarking. Hardened with SSRF and DNS rebinding defense via socket pinning, fail-fast startup validation and short-lived presigned MinIO/S3 URLs. Cut training cost by over 75% versus cloud GPUs.",
     tech: ["Go 1.25", "Python 3.11", "Apple MLX", "SSE", "MinIO/S3", "Ollama"],
+    image: "/assets/mlx_fine_tune_studio.webp",
     links: [],
   },
   {
@@ -169,6 +170,7 @@ export const workProjects: Project[] = [
     description:
       "Backend for a healthcare marketplace: medicine purchase, lab test booking and pharmacy fulfillment. Modular Clean Architecture with sub-100 ms catalog queries.",
     tech: ["Go 1.24", "PostgreSQL", "Redis", "RabbitMQ", "sql-migrate", "Docker Compose"],
+    image: "/assets/aicare_marketplace_api.webp",
     links: [{ label: "AI Care on Play Store", href: AI_CARE_PLAY_STORE }],
   },
   {
@@ -177,6 +179,7 @@ export const workProjects: Project[] = [
     description:
       "Native Android rewrite of Callink with Jetpack Compose and the Matrix SDK, with federation and end-to-end encryption.",
     tech: ["Kotlin", "Jetpack Compose", "Matrix SDK", "E2EE"],
+    image: "/assets/callink_kotlin.webp",
     links: [{ label: "callink.id", href: CALLINK }],
   },
   {
@@ -217,6 +220,7 @@ export const workProjects: Project[] = [
     description:
       "Proprietary low-latency speech-to-text and text-to-speech SDK embedded in AI Care.",
     tech: ["Speech AI", "SDK"],
+    image: "/assets/katherine_speech_sdk.webp",
     links: [],
   },
   {
@@ -225,6 +229,7 @@ export const workProjects: Project[] = [
     description:
       "User API for a sports media and ticketing platform: match schedules, league standings and fan ticketing, documented with Swagger/OpenAPI.",
     tech: ["Go", "Clean Architecture", "Swagger/OpenAPI"],
+    image: "/assets/sports_ticketing_api.webp",
     links: [],
   },
   {
@@ -247,6 +252,7 @@ export const workProjects: Project[] = [
     description:
       "Migrated from React Native to Flutter with DDD Clean Architecture, using about 40% less memory with a smaller APK.",
     tech: ["Flutter", "DDD", "Firebase Auth", "FCM", "Remote Config"],
+    image: "/assets/juber_ppob.webp",
     links: [],
   },  {
     title: "Muslim Fasting",
@@ -254,6 +260,7 @@ export const workProjects: Project[] = [
     description:
       "Flutter app for Android and iOS to plan Muslim fasting: schedule calendar, donations, onboarding and user profile.",
     tech: ["Flutter", "Dart", "table_calendar"],
+    image: "/assets/muslim_fasting.webp",
     links: [],
   },
 
@@ -284,6 +291,7 @@ export const personalProjects: Project[] = [
       "Open-access e-reader for public-domain literature: paginated paper-like reader, offline PWA, spoiler-free recaps and semantic quote search.",
     tech: ["Rust", "Axum", "Leptos (WASM)", "PostgreSQL pgvector", "Redis Streams", "Python"],
     status: "In progress",
+    image: "/assets/rotaria.webp",
     links: [{ label: "GitHub", href: "https://github.com/aprxty3/project-baca" }],
   },
   {
@@ -291,6 +299,7 @@ export const personalProjects: Project[] = [
     description: "Understand how any software works, and craft your own.",
     tech: ["Rust"],
     status: "In progress",
+    image: "/assets/craft_anything.webp",
     links: [{ label: "GitHub", href: "https://github.com/aprxty3/craft-anything" }],
   },
   {
@@ -298,6 +307,7 @@ export const personalProjects: Project[] = [
     description:
       "API gateway for ticket wars and flash sales: virtual waiting room middleware and a distributed token bucket rate limiter on Redis Lua.",
     tech: ["Go", "Redis Lua", "NATS JetStream"],
+    image: "/assets/openwar.webp",
     links: [{ label: "GitHub", href: "https://github.com/aprxty3/openwar" }],
   },
   {
@@ -305,6 +315,7 @@ export const personalProjects: Project[] = [
     description:
       "AI psychological assessment (MBTI-style and GRIT) with Gemini essay evaluation, async PDF reports and 9:16 share cards. Frontend in Indonesian and English.",
     tech: ["Go Echo", "DDD", "Asynq", "PostgreSQL + Atlas", "Redis", "Cloudflare R2", "Next.js 15"],
+    image: "/assets/your_persona.webp",
     links: [
       { label: "Backend", href: "https://github.com/aprxty3/your_persona_controller" },
       { label: "Frontend", href: "https://github.com/aprxty3/your_persona_ui" },
@@ -322,12 +333,14 @@ export const personalProjects: Project[] = [
     title: "Linkto",
     description: "Mobile-first link-in-bio SaaS for creators, SMEs and affiliates.",
     tech: ["Vue"],
+    image: "/assets/linkto.webp",
     links: [{ label: "GitHub", href: "https://github.com/aprxty3/linkto" }],
   },
   {
     title: "TemanWA",
     description: "WhatsApp gateway with a web dashboard and REST API.",
     tech: ["Next.js 16", "PostgreSQL", "Baileys"],
+    image: "/assets/temanwa.webp",
     links: [{ label: "GitHub", href: "https://github.com/aprxty3/temanwa" }],
   },
   {
@@ -335,6 +348,7 @@ export const personalProjects: Project[] = [
     description:
       "Quantitative stock research and portfolio engine for the Indonesian market: GMM-based market regime detection, multi-factor scoring, Kelly position sizing, backtesting and LLM-assisted screening, with Telegram alerts.",
     tech: ["Python", "FastAPI", "scikit-learn", "pandas", "React 19", "Vite"],
+    image: "/assets/raksaka_finance.webp",
     links: [],
   },
   {
@@ -342,6 +356,7 @@ export const personalProjects: Project[] = [
     description:
       "Three-agent pipeline (Executor, Analyst, Mutator) on Google ADK and Gemini that optimizes agent skill prompts, streamed over SSE.",
     tech: ["Google ADK", "Gemini", "FastAPI", "Next.js 15", "SSE"],
+    image: "/assets/self_improving_agent_skills.webp",
     links: [
       { label: "GitHub", href: "https://github.com/aprxty3/self-improving-agent-skills" },
     ],
@@ -351,24 +366,28 @@ export const personalProjects: Project[] = [
     description:
       "Cinema booking API with a 4-layer DDD structure, atomic seat reservation and conflict detection.",
     tech: ["Go 1.26", "Echo", "GORM", "JWT", "PostgreSQL 16"],
+    image: "/assets/cinema_booking.webp",
     links: [{ label: "GitHub", href: "https://github.com/aprxty3/test-backend-mkp" }],
   },
   {
     title: "Product Service REST API",
     description: "Product REST API with pagination, search and Swagger docs.",
     tech: ["Go 1.25", "PostgreSQL", "Clean Architecture", "Swagger"],
+    image: "/assets/product_service_api.webp",
     links: [{ label: "GitHub", href: "https://github.com/aprxty3/test-code-bit-group" }],
   },
   {
     title: "GetX DDD Modular Boilerplate",
     description: "Flutter boilerplate using GetX with a DDD modular structure.",
     tech: ["Flutter", "GetX", "DDD"],
+    image: "/assets/getx_ddd_boilerplate.webp",
     links: [{ label: "GitHub", href: "https://github.com/aprxty3/getx_with_ddd_modular" }],
   },
   {
     title: "Realtime Shooting Game",
     description: "Shooting game with realtime state sync.",
     tech: ["Flutter Flame", "Supabase Realtime"],
+    image: "/assets/realtime_shooting_game.webp",
     links: [
       {
         label: "GitHub",
@@ -406,6 +425,7 @@ export const games: Game[] = [
     title: "War Perang Tactics",
     description:
       "Turn-based tactical RPG in Godot 4.7: 51 GDScript modules, AStarGrid2D pathfinding with Dijkstra movement fields, utility AI, fog of war and 320+ unit tests.",
+    image: "/assets/war_perang_tactics.webp",
     links: [
       {
         label: "GitHub",
