@@ -25,6 +25,8 @@ import { RevealText } from "@/components/motion/RevealText";
 import { RollLabel } from "@/components/motion/RollLabel";
 import { useScrollAnchor, useSmoothScroll } from "@/components/providers/SmoothScroll";
 import { ClampText } from "@/components/ClampText";
+import { ScrambleText } from "@/components/motion/ScrambleText";
+import { CursorPreview, type PreviewItem } from "@/components/motion/CursorPreview";
 import { useSound } from "@/components/providers/SoundProvider";
 
 // Collapsed card grids show 6 cards on 3-column desktop and 4 on 2-column tablet / 1-column mobile.
@@ -154,7 +156,7 @@ function FeaturedWorkBlock({
         </div>
 
         <h3 className="mt-3 font-display text-[clamp(2.25rem,5vw,3.5rem)] leading-[0.94] font-semibold tracking-[-0.03em] text-foreground uppercase">
-          {project.title}
+          <ScrambleText text={project.title} />
         </h3>
 
         <dl className="mt-6 divide-y divide-line border-y border-line">
@@ -350,7 +352,7 @@ function ProjectCard({
 
       <CardContent className="flex flex-1 flex-col p-4 sm:p-5">
         <h3 className="font-display text-lg leading-snug font-semibold text-foreground">
-          {item.title}
+          <ScrambleText text={item.title} />
         </h3>
 
         {item.company && (
@@ -375,7 +377,7 @@ function ProjectCard({
                 variant="outline"
                 className="rounded-[2px] border-line bg-background/60 px-2 py-0.5 font-mono text-[9.5px] font-normal tracking-[0.06em] text-muted-foreground uppercase"
               >
-                {tech}
+                <ScrambleText text={tech} />
               </Badge>
             ))}
           </div>
@@ -425,6 +427,7 @@ export function Work() {
   const [hasSwitchedTab, setHasSwitchedTab] = useState(false);
   const [showAllWork, setShowAllWork] = useState(false);
   const [showAllPersonal, setShowAllPersonal] = useState(false);
+  const [preview, setPreview] = useState<PreviewItem | null>(null);
   const [activeWorkIndex, setActiveWorkIndex] = useState(0);
   const sectionRef = useRef<HTMLElement>(null);
   const reducedMotion = useReducedMotion();
@@ -599,6 +602,8 @@ export function Work() {
                         key={project.title}
                         type="button"
                         onClick={() => handleIndexClick(index)}
+                        onPointerEnter={() => setPreview(project)}
+                        onPointerLeave={() => setPreview(null)}
                         title={project.title}
                         className={cn(
                           "inline-flex min-w-0 items-center gap-2 py-1 hud-label text-[10.5px] transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring",
@@ -823,6 +828,7 @@ export function Work() {
           </TabsContent>
         </Tabs>
       </div>
+      <CursorPreview item={preview} />
     </section>
   );
 }

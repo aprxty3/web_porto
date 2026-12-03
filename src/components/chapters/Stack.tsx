@@ -12,6 +12,7 @@ import {
 import * as m from "motion/react-m";
 import { stackCategories, stackMarquee } from "@/data/content";
 import { cn } from "@/lib/utils";
+import { ScrambleText } from "@/components/motion/ScrambleText";
 import { DecodeText } from "@/components/motion/DecodeText";
 
 type MarqueeTrackProps = {
@@ -177,7 +178,7 @@ export function Stack() {
               <ul className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-2 font-mono text-[11.5px] leading-relaxed tracking-[0.06em] text-muted-foreground uppercase">
                 {category.items.map((item, idx) => (
                   <li key={item} className="inline-flex items-center gap-2">
-                    <span>{item}</span>
+                    <ScrambleText text={item} />
                     {idx < category.items.length - 1 && (
                       <span
                         aria-hidden="true"

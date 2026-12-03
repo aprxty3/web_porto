@@ -2,6 +2,7 @@ import { services } from "@/data/content";
 import { Badge } from "@/components/ui/badge";
 import { DecodeText } from "@/components/motion/DecodeText";
 import { RevealText } from "@/components/motion/RevealText";
+import { ScrambleText } from "@/components/motion/ScrambleText";
 import { useSmoothScroll } from "@/components/providers/SmoothScroll";
 
 function pad2(n: number): string {
@@ -77,7 +78,7 @@ export function Services() {
                   </span>
 
                   <h3 className="col-start-2 row-start-1 font-display text-lg leading-snug font-medium text-foreground md:col-span-3 md:col-start-auto md:row-start-auto md:text-[21px]">
-                    {item.service}
+                    <ScrambleText text={item.service} />
                   </h3>
 
                   <p className="col-span-3 text-sm leading-relaxed text-muted-foreground transition-colors group-hover:text-foreground/85 group-focus-visible:text-foreground/85 md:col-span-4 md:text-[15px]">
@@ -91,7 +92,7 @@ export function Services() {
                         variant="outline"
                         className="rounded-[2px] border-line bg-background/60 px-2 py-0.5 font-mono text-[9.5px] font-normal tracking-[0.06em] text-muted-foreground uppercase transition-colors group-hover:border-foreground/20 group-hover:text-foreground/90 group-focus-visible:border-foreground/20 group-focus-visible:text-foreground/90"
                       >
-                        {tag}
+                        <ScrambleText text={tag} />
                       </Badge>
                     ))}
                   </div>

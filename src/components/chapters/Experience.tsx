@@ -13,6 +13,7 @@ import { Button } from "@/components/ui/button";
 import { DecodeText } from "@/components/motion/DecodeText";
 import { RevealText } from "@/components/motion/RevealText";
 import { RollLabel } from "@/components/motion/RollLabel";
+import { ScrambleText } from "@/components/motion/ScrambleText";
 import { useScrollAnchor } from "@/components/providers/SmoothScroll";
 
 const INITIAL_VISIBLE_EXPERIENCES = 4;
@@ -120,7 +121,7 @@ export function Experience() {
 
                     <div className="col-span-2 md:col-span-3">
                       <span className="block font-display text-base font-medium text-foreground md:text-[17px]">
-                        {exp.companyName}
+                        <ScrambleText text={exp.companyName} />
                       </span>
                       <span className="mt-0.5 block hud-label text-[10px] font-normal text-muted-foreground">
                         {exp.jobType}
