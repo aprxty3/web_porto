@@ -60,7 +60,7 @@ export default function SplineScene({ scene, poster }: { scene: string; poster: 
         src={poster}
         alt="3D scene preview"
         fill
-        priority
+        preload
         sizes="(min-width: 1280px) 690px, 100vw"
         className={cn(
           "object-cover transition-opacity duration-700",
