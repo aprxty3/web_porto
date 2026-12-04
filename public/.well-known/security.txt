@@ -1,0 +1,4 @@
+Contact: mailto:d.ajiprasetyo43@gmail.com
+Canonical: https://aprxty.site/.well-known/security.txt
+Preferred-Languages: en, id
+Expires: 2027-12-04T00:00:00.000Z
