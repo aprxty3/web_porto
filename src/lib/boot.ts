@@ -33,6 +33,9 @@ export function bootProgress({
 /** sessionStorage key set once the boot has run in this tab. */
 export const BOOT_KEY = "ap:booted";
 
+/** Pre-paint inline script in `_document.tsx`; pinned in CSP `script-src` by SHA-256 hash. */
+export const BOOT_SKIP_SCRIPT = `try{var n=performance.getEntriesByType("navigation")[0];if(n&&n.type==="back_forward"&&sessionStorage.getItem(${JSON.stringify(BOOT_KEY)}))document.documentElement.dataset.boot="skip"}catch(e){}`;
+
 /**
  * The boot loader is the intro to a visit: it shows on fresh loads and reloads, but not when the
  * visitor comes back to the home page from inside the site (client navigation or browser back).

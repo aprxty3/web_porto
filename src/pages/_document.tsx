@@ -1,7 +1,6 @@
 import { Head, Html, Main, NextScript } from "next/document";
-import { BOOT_KEY } from "@/lib/boot";
+import { BOOT_SKIP_SCRIPT } from "@/lib/boot";
 
-const BOOT_SKIP_SCRIPT = `try{var n=performance.getEntriesByType("navigation")[0];if(n&&n.type==="back_forward"&&sessionStorage.getItem(${JSON.stringify(BOOT_KEY)}))document.documentElement.dataset.boot="skip"}catch(e){}`;
 const BOOT_SKIP_STYLE = `html[data-boot="skip"] #boot{display:none}`;
 
 export default function Document() {
