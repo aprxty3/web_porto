@@ -21,7 +21,7 @@ Open `http://localhost:3000`.
 bun test
 bun run lint
 bun run type-check
-bun run build   # static export to ./out
+bun run build   # static export to ./out (webpack, zero inline chunk scripts)
 ```
 
 ## Pages
@@ -30,7 +30,14 @@ bun run build   # static export to ./out
 - `/projects` full project archive with Work, Personal & Open Source and Games tabs (`#work`, `#personal`, `#games`).
 - `/experience` full experience log.
 
-`/experiences` and `/project` redirect (308) to the pages above (`vercel.json`).
+`/experiences` and `/project` redirect (308) to the pages above (`vercel.json` and `public/_redirects`).
+
+## Security
+
+- **Response headers & strict CSP:** `vercel.json` (mirrored in `public/_headers` and `public/_redirects` for Cloudflare Pages parity) enforces HSTS preload, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `Cross-Origin-Opener-Policy`, `Cross-Origin-Resource-Policy`, `X-Permitted-Cross-Domain-Policies`, `Permissions-Policy`, and a hash-pinned `Content-Security-Policy` (`script-src 'self' 'sha256-...'` without `'unsafe-inline'`, using `BOOT_SKIP_SCRIPT` from `src/lib/boot.ts`).
+- **Disclosure:** RFC 9116 metadata is served at `public/.well-known/security.txt`.
+- **Regression tests:** `src/lib/security.test.ts` verifies `https:` links, header/CSP parity, and that `out/*.html` contains only CSP-allowlisted inline scripts.
+- **Edge & DNS protections (`aprxty.site`):** Vercel Firewall blocks common scanner probes and mutating HTTP methods, rate-limits IP bursts, and logs bots; `aprxty.site` DNS includes `SPF`, `DKIM`, and `DMARC` (`p=reject`) anti-spoofing records. See `docs/security/cloudflare-edge-hardening.md` if migrating to Cloudflare Pages/Proxy.
 
 ## Content
 
@@ -51,4 +58,4 @@ Design and the owner's later revisions: `docs/superpowers/specs/2026-12-03-portf
 
 ## Deploy
 
-Hosted on Vercel; see `vercel.json` for the install/build commands and response headers.
+Hosted on Vercel; see `vercel.json` for the install/build commands and response headers. Cloudflare Pages parity files (`public/_headers`, `public/_redirects`) are exported into `./out` on `bun run build`.
