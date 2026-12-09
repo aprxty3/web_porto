@@ -26,7 +26,7 @@ const HOME_LIMITS: CollapseLimits = { base: 2, md: 4, lg: 4 };
 
 const unique = <T,>(items: T[]) => [...new Set(items)];
 
-// Collapsed rows show a few stack tags; the rest are listed per role when the row is open.
+// Collapsed rows show a few stack tags; open multi-role rows list them per role instead.
 const ROW_TAGS = 3;
 
 const TAG_CLASS =
@@ -121,7 +121,13 @@ export function ExperienceLog({
                     </span>
                   </span>
 
-                  <span className="col-span-2 flex flex-col md:col-span-3">
+                  {/* Multi-role rows hide their title and stack summary when open: the per-role list below repeats both. */}
+                  <span
+                    className={cn(
+                      "col-span-2 flex flex-col md:col-span-3",
+                      multi && "group-data-[state=open]:hidden",
+                    )}
+                  >
                     {group.roles.map((r, roleIndex) => (
                       <span
                         key={`${r.jobTitle}-${r.duration}`}
@@ -137,7 +143,12 @@ export function ExperienceLog({
                     ))}
                   </span>
 
-                  <span className="col-span-2 block md:col-span-3 md:pt-px">
+                  <span
+                    className={cn(
+                      "col-span-2 block md:col-span-3 md:pt-px",
+                      multi && "group-data-[state=open]:hidden",
+                    )}
+                  >
                     {tech.length > 0 ? (
                       <TagList
                         terms={[
@@ -157,7 +168,7 @@ export function ExperienceLog({
 
                   <span
                     aria-hidden="true"
-                    className="text-muted-foreground group-hover:text-foreground group-data-[state=open]:text-primary col-start-2 row-start-1 text-right font-mono text-sm leading-[22px] transition-colors md:col-span-1 md:col-start-auto md:row-start-auto"
+                    className="text-muted-foreground group-hover:text-foreground group-data-[state=open]:text-primary col-start-2 row-start-1 text-right font-mono text-sm leading-[22px] transition-colors md:col-span-1 md:col-start-12 md:row-start-auto"
                   >
                     <span className="group-data-[state=open]:hidden">→</span>
                     <span className="hidden group-data-[state=open]:inline">
